@@ -79,6 +79,31 @@ jobs:
             -e "ssh -i $HOME/.ssh/sg_key -p $SG_PORT -o StrictHostKeyChecking=accept-new -o BatchMode=yes -o IdentitiesOnly=yes" \
             ./ "$SG_USER@$SG_HOST:$SG_PATH"
 
+      - name: Merge cache rules into the server's .htaccess
+        env:
+          SG_HOST: ${{ secrets.SG_HOST }}
+          SG_USER: ${{ secrets.SG_USER }}
+          SG_PORT: ${{ secrets.SG_PORT || '18765' }}
+          SG_PATH: ${{ secrets.SG_PATH || 'www/kva-transformer-quotes.com/public_html/' }}
+        run: |
+          SSH="ssh -i $HOME/.ssh/sg_key -p $SG_PORT -o StrictHostKeyChecking=accept-new -o BatchMode=yes -o IdentitiesOnly=yes"
+          # Keep SiteGround's own rules; only our marked block is replaced.
+          rsync -e "$SSH" "$SG_USER@$SG_HOST:${SG_PATH}.htaccess" /tmp/htaccess 2>/dev/null || : > /tmp/htaccess
+          cp /tmp/htaccess /tmp/htaccess.bak
+          sed -i '/^# BEGIN kva-site/,/^# END kva-site/d' /tmp/htaccess
+          { cat scripts/htaccess-block.conf; echo; cat /tmp/htaccess; } > /tmp/htaccess.new
+          if cmp -s /tmp/htaccess.new /tmp/htaccess.bak; then echo ".htaccess already up to date"; else
+            rsync -e "$SSH" /tmp/htaccess.bak "$SG_USER@$SG_HOST:${SG_PATH}.htaccess.before-kva-site"
+            rsync -e "$SSH" /tmp/htaccess.new "$SG_USER@$SG_HOST:${SG_PATH}.htaccess"
+            echo ".htaccess updated (previous copy saved as .htaccess.before-kva-site)"
+          fi
+          code=$(curl -s -o /dev/null -w '%{http_code}' "https://kva-transformer-quotes.com/?check=$GITHUB_RUN_ID")
+          if [ "$code" != "200" ]; then
+            echo "::error::Site returned $code after .htaccess change; restoring the previous .htaccess"
+            rsync -e "$SSH" /tmp/htaccess.bak "$SG_USER@$SG_HOST:${SG_PATH}.htaccess"; exit 1
+          fi
+          echo "Site OK ($code)"
+
       - name: Check the live site matches this deploy
         run: |
           base=https://kva-transformer-quotes.com

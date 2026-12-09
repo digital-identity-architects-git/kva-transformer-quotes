@@ -499,3 +499,5 @@ h3.section-title { font-size: clamp(1.7rem, 3vw, 2.25rem); font-weight: 750; col
   .nav.open .btn { margin-top: 14px; }
   .nav.open a[aria-current="page"]::after { display: none; }
 }
+.wide-figure { max-width: 1000px; margin: 40px auto 0; }
+.wide-figure img { box-shadow: none; border: 1px solid var(--line); }

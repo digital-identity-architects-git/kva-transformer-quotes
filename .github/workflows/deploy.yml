@@ -1,0 +1,59 @@
+name: Deploy to SiteGround
+
+# Runs on every push to main, or manually from the Actions tab.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-siteground
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check secrets
+        env:
+          SG_HOST: ${{ secrets.SG_HOST }}
+          SG_USER: ${{ secrets.SG_USER }}
+          SG_SSH_KEY: ${{ secrets.SG_SSH_KEY }}
+        run: |
+          missing=""
+          [ -n "$SG_HOST" ] || missing="$missing SG_HOST"
+          [ -n "$SG_USER" ] || missing="$missing SG_USER"
+          [ -n "$SG_SSH_KEY" ] || missing="$missing SG_SSH_KEY"
+          if [ -n "$missing" ]; then echo "::error::Missing repository secrets:$missing"; exit 1; fi
+
+      - name: Set up SSH key
+        env:
+          SG_SSH_KEY: ${{ secrets.SG_SSH_KEY }}
+          SG_SSH_PASSPHRASE: ${{ secrets.SG_SSH_PASSPHRASE }}
+        run: |
+          mkdir -p ~/.ssh && chmod 700 ~/.ssh
+          printf '%s\n' "$SG_SSH_KEY" > ~/.ssh/sg_key
+          chmod 600 ~/.ssh/sg_key
+          # SiteGround-generated keys have a passphrase: remove it on this throwaway runner only.
+          if [ -n "$SG_SSH_PASSPHRASE" ]; then
+            ssh-keygen -p -q -P "$SG_SSH_PASSPHRASE" -N "" -f ~/.ssh/sg_key
+          fi
+
+      - name: Upload site with rsync
+        env:
+          SG_HOST: ${{ secrets.SG_HOST }}
+          SG_USER: ${{ secrets.SG_USER }}
+          SG_PORT: ${{ secrets.SG_PORT || '18765' }}
+          SG_PATH: ${{ secrets.SG_PATH || 'www/kva-transformer-quotes.com/public_html/' }}
+        run: |
+          # No --delete: files SiteGround manages (.htaccess, .well-known, etc.) are left alone.
+          rsync -rlvz --checksum \
+            --exclude '.git*' --exclude '.github/' --exclude 'README.md' \
+            -e "ssh -i $HOME/.ssh/sg_key -p $SG_PORT -o StrictHostKeyChecking=accept-new" \
+            ./ "$SG_USER@$SG_HOST:$SG_PATH"
+
+      - name: Clean up key
+        if: always()
+        run: rm -f ~/.ssh/sg_key

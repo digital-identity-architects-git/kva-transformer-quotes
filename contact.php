@@ -5,7 +5,14 @@ $to   = 'info@kva-transformer-quotes.com';
 $from = 'info@kva-transformer-quotes.com';
 
 function back($status) {
-    header('Location: contact.html?status=' . $status . '#form', true, 303);
+    // Send visitors back to the page they came from (a size page or contact.html).
+    $page = 'contact.html';
+    $src = isset($_POST['source']) ? (string) $_POST['source'] : '';
+    if (preg_match('/^[a-z0-9-]+$/', $src) && is_file(__DIR__ . '/' . $src . '.html')) {
+        $page = $src . '.html';
+    }
+    $anchor = $page === 'contact.html' ? '#form' : '#quote';
+    header('Location: ' . $page . '?status=' . $status . $anchor, true, 303);
     exit;
 }
 
@@ -28,7 +35,7 @@ $name    = field('name');
 $email   = field('email');
 $message = isset($_POST['message']) ? mb_substr(trim((string) $_POST['message']), 0, 5000) : '';
 
-if ($name === '' || $message === '' || !filter_var($email, FILTER_VALIDATE_EMAIL)) {
+if ($name === '' || !filter_var($email, FILTER_VALIDATE_EMAIL) || ($message === '' && field('kva', 20) === '')) {
     back('error');
 }
 
@@ -43,6 +50,9 @@ $fields = [
     'Secondary voltage' => field('secondary_voltage', 40),
     'Project ZIP'       => field('zip', 10),
     'Needed by'         => field('timeline', 40),
+    'Type'              => field('type', 60),
+    'New/reconditioned' => field('condition', 60),
+    'Sent from page'    => field('source', 60),
 ];
 
 $body = "New request from kva-transformer-quotes.com\n\n";
@@ -51,7 +61,9 @@ foreach ($fields as $label => $value) {
         $body .= str_pad($label . ':', 20) . $value . "\n";
     }
 }
-$body .= "\nMessage:\n" . $message . "\n";
+if ($message !== '') {
+    $body .= "\nMessage:\n" . $message . "\n";
+}
 
 $subject = 'Quote request' . ($fields['kVA rating'] !== '' ? ' - ' . $fields['kVA rating'] . ' kVA' : '') . ' - ' . $name;
 $headers = [

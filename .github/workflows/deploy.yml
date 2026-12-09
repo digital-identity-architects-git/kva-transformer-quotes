@@ -60,7 +60,7 @@ jobs:
         run: |
           # No --delete: files SiteGround manages (.htaccess, .well-known, etc.) are left alone.
           rsync -rlvz --checksum \
-            --exclude '.git*' --exclude '.github/' --exclude 'README.md' \
+            --exclude '.git*' --exclude '.github/' --exclude 'README.md' --exclude 'reports/' \
             -e "ssh -i $HOME/.ssh/sg_key -p $SG_PORT -o StrictHostKeyChecking=accept-new -o BatchMode=yes -o IdentitiesOnly=yes" \
             ./ "$SG_USER@$SG_HOST:$SG_PATH"
 

@@ -87,3 +87,19 @@
   });
   calc();
 })();
+
+// Menu dropdown: click/tap support (hover and keyboard focus are handled in CSS)
+document.querySelectorAll('.dropdown-toggle').forEach(function (btn) {
+  btn.addEventListener('click', function (e) {
+    e.stopPropagation();
+    var dd = btn.closest('.dropdown');
+    var open = dd.classList.toggle('open');
+    btn.setAttribute('aria-expanded', open);
+  });
+});
+document.addEventListener('click', function () {
+  document.querySelectorAll('.dropdown.open').forEach(function (dd) {
+    dd.classList.remove('open');
+    dd.querySelector('.dropdown-toggle').setAttribute('aria-expanded', 'false');
+  });
+});

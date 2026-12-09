@@ -117,6 +117,24 @@ jobs:
           fi
           echo "Site OK ($code)"
 
+      - name: Check images on the server
+        env:
+          SG_HOST: ${{ secrets.SG_HOST }}
+          SG_USER: ${{ secrets.SG_USER }}
+          SG_PORT: ${{ secrets.SG_PORT || '18765' }}
+          SG_PATH: ${{ secrets.SG_PATH || 'www/kva-transformer-quotes.com/public_html/' }}
+        run: |
+          SSH="ssh -i $HOME/.ssh/sg_key -p $SG_PORT -o StrictHostKeyChecking=accept-new -o BatchMode=yes -o IdentitiesOnly=yes $SG_USER@$SG_HOST"
+          echo "Image files on the server:"
+          $SSH "cd $SG_PATH && find . -path ./.well-known -prune -o -type f \( -iname '*.webp' -o -iname '*.png' -o -iname '*.jpg' -o -iname '*.jpeg' \) -printf '%p  %s bytes\n'" | sed 's#^\./##' | sort | tee /tmp/server-images.txt
+          echo "Images referenced by pages but missing on the server:"
+          missing=0
+          for img in $(grep -rhoE 'assets/img/[A-Za-z0-9_/.-]+\.webp' --include='*.html' . | sort -u); do
+            grep -q "^$img " /tmp/server-images.txt || { echo "  MISSING $img"; missing=1; }
+          done
+          [ $missing = 0 ] && echo "  none"
+          true
+
       - name: Check the live site matches this deploy
         run: |
           base=https://kva-transformer-quotes.com

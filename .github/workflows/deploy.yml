@@ -53,6 +53,14 @@ jobs:
           echo "Key OK. Fingerprint (compare with SiteGround's SSH Keys Manager):"
           ssh-keygen -l -f /tmp/pub
 
+      - name: Check images are WebP (logo files excepted)
+        run: |
+          # Logo, favicon and Apple touch icon stay PNG; every other image must be .webp.
+          bad=$(grep -rhoE '[A-Za-z0-9_/.-]+\.(png|jpe?g|gif)' --include='*.html' --include='*.css' --include='*.xsl' . \
+                | grep -vE '(logo|logo-mark|favicon-48|apple-touch-icon)\.png$' | sort -u)
+          if [ -n "$bad" ]; then echo "::error::Non-WebP images referenced:"; echo "$bad"; exit 1; fi
+          echo "All non-logo images are WebP."
+
       - name: Build sitemap.xml
         run: python3 scripts/build_sitemap.py
 

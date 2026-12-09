@@ -37,9 +37,19 @@ jobs:
           printf '%s\n' "$SG_SSH_KEY" > ~/.ssh/sg_key
           chmod 600 ~/.ssh/sg_key
           # SiteGround-generated keys have a passphrase: remove it on this throwaway runner only.
-          if [ -n "$SG_SSH_PASSPHRASE" ]; then
-            ssh-keygen -p -q -P "$SG_SSH_PASSPHRASE" -N "" -f ~/.ssh/sg_key
+          if ! head -1 ~/.ssh/sg_key | grep -q -- '-----BEGIN'; then
+            echo "::error::SG_SSH_KEY does not start with a -----BEGIN line. Paste the whole private key."; exit 1
           fi
+          if [ -n "$SG_SSH_PASSPHRASE" ]; then
+            if ! ssh-keygen -p -q -P "$SG_SSH_PASSPHRASE" -N "" -f ~/.ssh/sg_key; then
+              echo "::error::SG_SSH_PASSPHRASE does not unlock SG_SSH_KEY."; exit 1
+            fi
+          fi
+          if ! ssh-keygen -y -P "" -f ~/.ssh/sg_key > /tmp/pub 2>/dev/null; then
+            echo "::error::SG_SSH_KEY is passphrase-protected or unreadable. Set SG_SSH_PASSPHRASE to the key's password."; exit 1
+          fi
+          echo "Key OK. Fingerprint (compare with SiteGround's SSH Keys Manager):"
+          ssh-keygen -l -f /tmp/pub
 
       - name: Upload site with rsync
         env:
@@ -51,7 +61,7 @@ jobs:
           # No --delete: files SiteGround manages (.htaccess, .well-known, etc.) are left alone.
           rsync -rlvz --checksum \
             --exclude '.git*' --exclude '.github/' --exclude 'README.md' \
-            -e "ssh -i $HOME/.ssh/sg_key -p $SG_PORT -o StrictHostKeyChecking=accept-new" \
+            -e "ssh -i $HOME/.ssh/sg_key -p $SG_PORT -o StrictHostKeyChecking=accept-new -o BatchMode=yes -o IdentitiesOnly=yes" \
             ./ "$SG_USER@$SG_HOST:$SG_PATH"
 
       - name: Clean up key

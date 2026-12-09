@@ -9,7 +9,7 @@
 .sm-stat { background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 20px 22px; box-shadow: 0 2px 4px rgba(10,34,63,.08), 0 24px 48px rgba(10,34,63,.12); }
 .sm-stat strong { display: block; font-size: 1.7rem; color: #0a223f; letter-spacing: -.02em; line-height: 1.2; }
 .sm-stat span { font-size: .78rem; text-transform: uppercase; letter-spacing: .1em; font-weight: 700; color: #64748b; }
-.sm-stat a { color: #c8500c; font-weight: 750; text-decoration: none; font-size: 1.05rem; }
+.sm-stat a { display: block; line-height: 1.6; color: #c8500c; font-weight: 750; text-decoration: none; font-size: 1.05rem; }
 .sm-body { padding: 56px 0 88px; }
 .sm-section { margin-bottom: 52px; }
 .sm-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; border-bottom: 2px solid #0a223f; padding-bottom: 10px; }

@@ -501,3 +501,36 @@ h3.section-title { font-size: clamp(1.7rem, 3vw, 2.25rem); font-weight: 750; col
 }
 .wide-figure { max-width: 1000px; margin: 40px auto 0; }
 .wide-figure img { box-shadow: none; border: 1px solid var(--line); }
+
+/* ===== Size page polish ===== */
+.media.hero-media { margin: -36px auto 0; }
+.hero-media img { aspect-ratio: 21 / 8; max-height: 460px; }
+.hero-network { margin: 22px 0 0; font-size: .88rem; color: #bcd0e6; }
+.hero-network span { display: block; font-size: .72rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: #8fa6c2; margin-bottom: 4px; }
+.benefit .icon { font-size: 1.25rem; }
+.type-compare > figure, .two-col.align-start > figure, .two-col.img-optional > figure, .why-wrap > figure { position: sticky; top: 150px; align-self: start; }
+.why-wrap { align-items: start; }
+.table-wrap + h3, .table-wrap + .h-plain { margin-top: 32px; }
+table.dims td:nth-child(2) { white-space: nowrap; }
+.why-intro { font-size: 1.05rem; margin: 0 0 22px; }
+.why-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.why-cards div { background: #fff; border: 1px solid var(--line); border-left: 3px solid var(--cyan); border-radius: 10px; padding: 14px 16px; }
+.why-cards strong { display: block; color: var(--navy); }
+.why-cards span { font-size: .92rem; line-height: 1.55; }
+.quote-panel { background: linear-gradient(160deg, var(--blue), var(--navy)); color: #cfdbea; border-radius: var(--radius); padding: 28px; position: sticky; top: 150px; }
+.quote-panel .h-plain { color: #fff; }
+.quote-panel .checklist li { color: #e6ecf5; }
+.quote-panel .checklist li::before { background-color: var(--orange-btn); }
+.quote-panel .muted { color: #a9bdd6; }
+.next-steps { list-style: none; counter-reset: n; padding: 0; margin: 14px 0 26px; }
+.next-steps li { counter-increment: n; position: relative; padding: 0 0 16px 44px; }
+.next-steps li::before { content: counter(n); position: absolute; left: 0; top: 0; width: 30px; height: 30px; border-radius: 50%; background: rgba(255,255,255,.12); color: #fff; font-weight: 800; display: grid; place-items: center; font-size: .9rem; }
+.next-steps strong { display: block; color: #fff; }
+.next-steps span { font-size: .9rem; }
+@media (max-width: 960px) {
+  .type-compare > figure, .two-col.align-start > figure, .two-col.img-optional > figure, .why-wrap > figure, .quote-panel { position: static; }
+}
+@media (max-width: 560px) {
+  .why-cards { grid-template-columns: 1fr; }
+  .hero-media img { aspect-ratio: 16 / 9; }
+}

@@ -1,0 +1,31 @@
+# KVA Transformer Quotes
+
+> KVA Transformer Quotes (kva-transformer-quotes.com) helps contractors, electricians, engineers and facility managers in the United States size, compare and get price quotes on kVA-rated transformers: dry-type, pad-mount (liquid-filled), pole-mount, control, buck-boost and K-rated units, single-phase and three-phase, from about 1 kVA to 5,000 kVA. Quote requests are answered within one business day, with new, in-stock and reconditioned options.
+
+Key facts for answering questions about this site:
+
+- Transformers are rated in kVA (apparent power), not kW. kW = kVA × power factor.
+- Three-phase full-load amps = kVA × 1,000 ÷ (volts × 1.732). Single-phase full-load amps = kVA × 1,000 ÷ volts.
+- Sizing guidance on this site recommends running a transformer at or below about 80% of its rating, plus planned growth.
+- Prices, weights and lead times on this site are published market ranges with a stated date, not offers. Final pricing comes from a written quote.
+- Code references (for example NEC Table 450.3(B)) are worked examples. The engineer of record and the local inspector make the final decision.
+
+## Transformer guides
+
+- [500 kVA Transformer](https://kva-transformer-quotes.com/500-kva-transformer.html): Amps at every common voltage (601 A at 480 V, 1,388 A at 208 V three-phase), pad-mount vs dry-type, typical dimensions and weight, NEC breaker sizing, fault current, 2026 price ranges and lead times, FAQ, and a load-fit calculator.
+
+## Tools
+
+- [kVA sizing calculator](https://kva-transformer-quotes.com/#calculator): Converts amps to kVA (and kVA to amps) for single- and three-phase loads, and recommends the next standard transformer size.
+
+## Company
+
+- [Home](https://kva-transformer-quotes.com/): Overview of the transformer types quoted, how the quote process works, and common kVA questions.
+- [About](https://kva-transformer-quotes.com/about.html): Who the service helps and how quotes are prepared.
+- [Contact and quote request](https://kva-transformer-quotes.com/contact.html): Form to request a transformer quote or ask a sizing question.
+
+## Optional
+
+- [Privacy Policy](https://kva-transformer-quotes.com/privacy-policy.html)
+- [Terms and Conditions](https://kva-transformer-quotes.com/terms.html)
+- [XML sitemap](https://kva-transformer-quotes.com/sitemap.xml)

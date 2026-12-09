@@ -15,6 +15,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0  # full history, so the sitemap gets real last-modified dates
 
       - name: Check secrets
         env:
@@ -51,6 +53,19 @@ jobs:
           echo "Key OK. Fingerprint (compare with SiteGround's SSH Keys Manager):"
           ssh-keygen -l -f /tmp/pub
 
+      - name: Build sitemap.xml
+        run: python3 scripts/build_sitemap.py
+
+      - name: Version CSS and JS links (cache busting)
+        run: |
+          # Stamps each asset link with a short hash of the file, e.g. styles.css?v=1a2b3c4d,
+          # so browsers and SiteGround's cache always fetch the new file after a change.
+          for f in assets/*.css assets/*.js; do
+            h=$(sha1sum "$f" | cut -c1-8)
+            sed -i "s#\(${f}\)\"#\1?v=${h}\"#g" *.html
+          done
+          grep -ho 'assets/[a-z-]*\.\(css\|js\)?v=[0-9a-f]*' *.html | sort | uniq -c
+
       - name: Upload site with rsync
         env:
           SG_HOST: ${{ secrets.SG_HOST }}
@@ -60,7 +75,7 @@ jobs:
         run: |
           # No --delete: files SiteGround manages (.htaccess, .well-known, etc.) are left alone.
           rsync -rlvz --checksum \
-            --exclude '.git*' --exclude '.github/' --exclude 'README.md' --exclude 'reports/' \
+            --exclude '.git*' --exclude '.github/' --exclude 'README.md' --exclude 'reports/' --exclude 'scripts/' \
             -e "ssh -i $HOME/.ssh/sg_key -p $SG_PORT -o StrictHostKeyChecking=accept-new -o BatchMode=yes -o IdentitiesOnly=yes" \
             ./ "$SG_USER@$SG_HOST:$SG_PATH"
 

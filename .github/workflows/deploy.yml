@@ -133,10 +133,12 @@ jobs:
             grep -q "^$img " /tmp/server-images.txt || { echo "  MISSING $img"; missing=1; }
           done
           [ $missing = 0 ] && echo "  none"
-          echo "Image dimensions:"
-          for img in $(grep -rhoE 'assets/img/[A-Za-z0-9_/.-]+\.webp' --include='*.html' . | sort -u); do
-            curl -s "https://kva-transformer-quotes.com/$img" -o /tmp/img && echo "  $img: $(file -b /tmp/img)"
-          done
+          echo "Image dimensions (read-only copy on this runner):"
+          mkdir -p /tmp/srvimg
+          rsync -rt --include='*/' --include='*.webp' --exclude='*' \
+            -e "ssh -i $HOME/.ssh/sg_key -p $SG_PORT -o StrictHostKeyChecking=accept-new -o BatchMode=yes -o IdentitiesOnly=yes" \
+            "$SG_USER@$SG_HOST:${SG_PATH}assets/img/" /tmp/srvimg/
+          for f in $(cd /tmp/srvimg && find . -name '*.webp' | sort); do echo "  ${f#./}: $(file -b /tmp/srvimg/$f)"; done
           true
 
       - name: Check the live site matches this deploy

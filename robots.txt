@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://kva-transformer-quotes.com/sitemap.xml

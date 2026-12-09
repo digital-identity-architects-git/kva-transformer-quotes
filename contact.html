@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Us &amp; Request a Quote | kVA Transformer Quotes</title>
+  <meta name="description" content="Request a quote on a kVA transformer or ask a sizing question. We reply within one business day.">
+  <link rel="canonical" href="https://kva-transformer-quotes.com/contact.html">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="logo" href="index.html">
+      <img src="assets/favicon.svg" width="28" height="28" alt="">
+      <span>kVA Transformer <strong>Quotes</strong></span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="contact.html" aria-current="page">Contact</a>
+      <a class="btn btn-small" href="contact.html#form">Get a Quote</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="page-hero">
+    <div class="container">
+      <h1>Contact Us</h1>
+      <p>Request a quote or ask a question. We reply within one business day.</p>
+    </div>
+  </section>
+
+  <section class="container contact-grid">
+    <div class="card" id="form">
+      <h2>Request a Quote</h2>
+      <p class="muted">Fields marked * are required. The more detail you share, the more accurate the quote.</p>
+      <div id="form-status" hidden></div>
+      <form action="contact.php" method="post" class="quote-form" id="contact-form">
+        <div class="row">
+          <label>Name*<input name="name" required autocomplete="name"></label>
+          <label>Company<input name="company" autocomplete="organization"></label>
+        </div>
+        <div class="row">
+          <label>Email*<input name="email" type="email" required autocomplete="email"></label>
+          <label>Phone<input name="phone" type="tel" autocomplete="tel"></label>
+        </div>
+        <div class="row">
+          <label>kVA rating<input name="kva" inputmode="decimal" placeholder="e.g. 75"></label>
+          <label>Phase
+            <select name="phase">
+              <option value="">Select&hellip;</option>
+              <option>Three-phase</option>
+              <option>Single-phase</option>
+              <option>Not sure</option>
+            </select>
+          </label>
+        </div>
+        <div class="row">
+          <label>Primary voltage<input name="primary_voltage" placeholder="e.g. 480V"></label>
+          <label>Secondary voltage<input name="secondary_voltage" placeholder="e.g. 208Y/120V"></label>
+        </div>
+        <div class="row">
+          <label>Project ZIP code<input name="zip" inputmode="numeric" autocomplete="postal-code"></label>
+          <label>Needed by
+            <select name="timeline">
+              <option>ASAP</option>
+              <option>Within 2 weeks</option>
+              <option>Within 1&ndash;3 months</option>
+              <option>Budget pricing only</option>
+              <option>General question</option>
+            </select>
+          </label>
+        </div>
+        <label>Message*<textarea name="message" rows="5" required placeholder="Transformer type, enclosure (NEMA 1/3R), quantity, new vs. reconditioned, or any question you have."></textarea></label>
+        <label class="hp" aria-hidden="true">Leave blank<input name="website" tabindex="-1" autocomplete="off"></label>
+        <button class="btn btn-block" type="submit">Send Request</button>
+        <p class="fine">By submitting, you agree to our <a href="privacy-policy.html">Privacy Policy</a>. We use your details only to respond to you.</p>
+      </form>
+    </div>
+
+    <aside>
+      <h2>Contact information</h2>
+      <ul class="info-list">
+        <li><strong>Email</strong><a href="mailto:info@kva-transformer-quotes.com">info@kva-transformer-quotes.com</a></li>
+        <li><strong>Response time</strong>We reply to quote requests within one business day.</li>
+        <li><strong>Not sure of your size?</strong>Use the <a href="index.html#calculator">kVA calculator</a>, or just tell us your voltage and load in amps.</li>
+      </ul>
+    </aside>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <p>&copy; <span id="year"></span> kVA Transformer Quotes</p>
+    <nav class="footer-links" aria-label="Footer">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+      <a href="privacy-policy.html">Privacy Policy</a>
+      <a href="terms.html">Terms &amp; Conditions</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="assets/script.js"></script>
+</body>
+</html>

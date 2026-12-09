@@ -51,24 +51,6 @@ jobs:
           echo "Key OK. Fingerprint (compare with SiteGround's SSH Keys Manager):"
           ssh-keygen -l -f /tmp/pub
 
-      - name: Diagnose SSH login
-        env:
-          SG_HOST: ${{ secrets.SG_HOST }}
-          SG_USER: ${{ secrets.SG_USER }}
-          SG_PORT: ${{ secrets.SG_PORT || '18765' }}
-        run: |
-          case "$SG_USER" in
-            u[0-9]*-*) echo "SG_USER format looks like a SiteGround SSH username (u12345-...)";;
-            *@*) echo "::warning::SG_USER contains @. It should be the SSH username (u12345-...), not an email.";;
-            *) echo "::warning::SG_USER does not look like a SiteGround SSH username (u12345-...). Length: ${#SG_USER}";;
-          esac
-          [ "$SG_USER" = "$(echo "$SG_USER" | tr -d '[:space:]')" ] || echo "::warning::SG_USER has spaces or line breaks in it."
-          [ "$SG_HOST" = "$(echo "$SG_HOST" | tr -d '[:space:]')" ] || echo "::warning::SG_HOST has spaces or line breaks in it."
-          case "$SG_HOST" in *://*|*/*) echo "::warning::SG_HOST should be a bare hostname, without https:// or a path.";; esac
-          echo "SG_HOST resolves to: $(getent hosts "$SG_HOST" | awk '{print $1}' | head -1)"
-          ssh -v -i ~/.ssh/sg_key -p "$SG_PORT" -o BatchMode=yes -o IdentitiesOnly=yes -o StrictHostKeyChecking=accept-new \
-            "$SG_USER@$SG_HOST" true 2>&1 | grep -E "Authenticat|Offering|Server accepts|publickey|denied|Connection established|remote software" || true
-
       - name: Upload site with rsync
         env:
           SG_HOST: ${{ secrets.SG_HOST }}

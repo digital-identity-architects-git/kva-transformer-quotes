@@ -106,8 +106,12 @@ jobs:
             rsync -e "$SSH" /tmp/htaccess.new "$SG_USER@$SG_HOST:${SG_PATH}.htaccess"
             echo ".htaccess updated (previous copy saved as .htaccess.before-kva-site)"
           fi
-          code=$(curl -s -o /dev/null -w '%{http_code}' "https://kva-transformer-quotes.com/?check=$GITHUB_RUN_ID")
-          if [ "$code" != "200" ]; then
+          # A broken .htaccess gives a 5xx. SiteGround's bot check can answer 202, which is fine.
+          for i in 1 2 3; do
+            code=$(curl -s -o /dev/null -w '%{http_code}' "https://kva-transformer-quotes.com/?check=$GITHUB_RUN_ID-$i")
+            case "$code" in 5*|000) sleep 5;; *) break;; esac
+          done
+          if [ "${code:0:1}" = "5" ] || [ "$code" = "000" ]; then
             echo "::error::Site returned $code after .htaccess change; restoring the previous .htaccess"
             rsync -e "$SSH" /tmp/htaccess.bak "$SG_USER@$SG_HOST:${SG_PATH}.htaccess"; exit 1
           fi

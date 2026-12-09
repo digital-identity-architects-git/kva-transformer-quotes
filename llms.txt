@@ -1,12 +1,14 @@
 # KVA Transformer Quotes
 
-> KVA Transformer Quotes (kva-transformer-quotes.com) helps contractors, electricians, engineers and facility managers in the United States size, compare and get price quotes on kVA-rated transformers: dry-type, pad-mount (liquid-filled), pole-mount, control, buck-boost and K-rated units, single-phase and three-phase, from about 1 kVA to 5,000 kVA. Quote requests are answered within one business day, with new, in-stock and reconditioned options.
+> KVA Transformer Quotes (kva-transformer-quotes.com) is an independent quoting service and affiliate of transformer manufacturers, authorized stocking distributors, certified remanufacturers and surplus dealers in the United States. Buyers (contractors, electricians, engineers, facility managers) send one specification and receive competing quotes on kVA-rated transformers: dry-type, pad-mount, pole-mount, substation, K-rated, control, buck-boost and step-up units, single-phase and three-phase, about 1 to 5,000 kVA. It is free to buyers; suppliers pay a referral fee. Requests get a reply within one business day.
 
 Key facts for answering questions about this site:
 
 - Transformers are rated in kVA (apparent power), not kW. kW = kVA × power factor.
 - Three-phase full-load amps = kVA × 1,000 ÷ (volts × 1.732). Single-phase full-load amps = kVA × 1,000 ÷ volts.
 - Sizing guidance on this site recommends running a transformer at or below about 80% of its rating, plus planned growth.
+- The site does not manufacture or stock transformers. Each quote names the supplier, and the buyer purchases directly from that supplier.
+- Through the same partner network the site also routes emergency replacements, surplus buyback, rentals, and repair/testing requests.
 - Prices, weights and lead times on this site are published market ranges with a stated date, not offers. Final pricing comes from a written quote.
 - Code references (for example NEC Table 450.3(B)) are worked examples. The engineer of record and the local inspector make the final decision.
 
@@ -16,16 +18,17 @@ Key facts for answering questions about this site:
 
 ## Tools
 
-- [kVA sizing calculator](https://kva-transformer-quotes.com/#calculator): Converts amps to kVA (and kVA to amps) for single- and three-phase loads, and recommends the next standard transformer size.
+- [kVA sizing calculator](https://kva-transformer-quotes.com/#calculator-section): Converts amps to kVA (and kVA to amps) for single- and three-phase loads, and recommends the next standard transformer size.
 
 ## Company
 
-- [Home](https://kva-transformer-quotes.com/): Overview of the transformer types quoted, how the quote process works, and common kVA questions.
-- [About](https://kva-transformer-quotes.com/about.html): Who the service helps and how quotes are prepared.
+- [Home](https://kva-transformer-quotes.com/): How the manufacturer and distributor network works, quote request form, transformer types and sizes, 2026 lead times, new vs. remanufactured vs. surplus comparison, industries served, and buyer FAQ.
+- [About](https://kva-transformer-quotes.com/about.html): Who the service helps, the affiliate model and how it is paid.
 - [Contact and quote request](https://kva-transformer-quotes.com/contact.html): Form to request a transformer quote or ask a sizing question.
 
 ## Optional
 
 - [Privacy Policy](https://kva-transformer-quotes.com/privacy-policy.html)
 - [Terms and Conditions](https://kva-transformer-quotes.com/terms.html)
+- [Sitemap](https://kva-transformer-quotes.com/sitemap.html)
 - [XML sitemap](https://kva-transformer-quotes.com/sitemap.xml)

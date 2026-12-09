@@ -5,12 +5,39 @@
   const y = $('year');
   if (y) y.textContent = new Date().getFullYear();
 
+  // Mobile menu
+  const nav = document.querySelector('.nav');
+  const headerInner = document.querySelector('.header-inner');
+  if (nav && headerInner) {
+    const btn = document.createElement('button');
+    btn.className = 'menu-toggle';
+    btn.type = 'button';
+    btn.setAttribute('aria-label', 'Menu');
+    btn.setAttribute('aria-expanded', 'false');
+    btn.innerHTML = '<span></span>';
+    headerInner.appendChild(btn);
+    btn.addEventListener('click', () => {
+      const open = nav.classList.toggle('open');
+      btn.setAttribute('aria-expanded', open);
+    });
+    nav.addEventListener('click', (e) => { if (e.target.closest('a')) { nav.classList.remove('open'); btn.setAttribute('aria-expanded', 'false'); } });
+  }
+
   // Contact page: prefill from calculator link and show form status
   const form = $('contact-form');
   if (form) {
     const params = new URLSearchParams(location.search);
     if (params.get('kva')) form.elements.kva.value = params.get('kva');
     if (params.get('phase')) form.elements.phase.value = params.get('phase');
+    const topics = {
+      emergency: 'EMERGENCY: failed transformer, need the fastest available replacement. Nameplate details: ',
+      sell: 'I have a transformer to sell (surplus or removed). Size, voltages, condition and location: ',
+      rental: 'Looking for a rental or temporary power transformer. Size, voltages and how long: ',
+      repair: 'Need repair, testing or oil analysis. Unit details and issue: ',
+      partner: 'We are a manufacturer / distributor / remanufacturer interested in joining the network. Company, products and service area: '
+    };
+    const topic = topics[params.get('topic')];
+    if (topic && form.elements.message && !form.elements.message.value) form.elements.message.value = topic;
     const status = params.get('status');
     const box = $('form-status');
     if (box && status === 'sent') {
@@ -23,6 +50,19 @@
       box.hidden = false;
     }
   }
+
+  // Home page: size chips and type cards fill the quote form
+  document.querySelectorAll('[data-kva], [data-type]').forEach((el) => {
+    el.addEventListener('click', () => {
+      if (!form) return;
+      if (el.dataset.kva) form.elements.kva.value = el.dataset.kva;
+      if (el.dataset.phase) form.elements.phase.value = el.dataset.phase;
+      if (el.dataset.type) form.elements.type.value = el.dataset.type;
+      document.querySelectorAll('.chip.picked').forEach((c) => c.classList.remove('picked'));
+      if (el.classList.contains('chip')) el.classList.add('picked');
+      setTimeout(() => form.elements.name.focus({ preventScroll: true }), 500);
+    });
+  });
 
   // Home page: kVA calculator
   if (!$('c-result')) return;

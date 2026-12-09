@@ -62,7 +62,7 @@ jobs:
           # so browsers and SiteGround's cache always fetch the new file after a change.
           for f in assets/*.css assets/*.js; do
             h=$(sha1sum "$f" | cut -c1-8)
-            sed -i "s#\(${f}\)\"#\1?v=${h}\"#g" *.html
+            sed -i "s#\(${f}\)\"#\1?v=${h}\"#g" *.html sitemap.xsl
           done
           grep -ho 'assets/[a-z-]*\.\(css\|js\)?v=[0-9a-f]*' *.html | sort | uniq -c
 
@@ -110,6 +110,9 @@ jobs:
           for path in /500-kva-transformer.html /sitemap.xml /llms.txt; do
             echo "== $path"; curl -sS -o /dev/null -D - "$base$path?nocache=$GITHUB_RUN_ID" | grep -iE '^(HTTP|content-type|cache-control|x-proxy-cache|x-cache|age|last-modified)'
           done
+          echo "CSS link a browser gets for / and /500-kva-transformer.html (no query string):"
+          curl -sS "$base/" | grep -o 'assets/styles.css[^"]*' | head -1
+          curl -sS "$base/500-kva-transformer.html" | grep -o 'assets/styles.css[^"]*' | head -1
           html=$(curl -sS "$base/500-kva-transformer.html?nocache=$GITHUB_RUN_ID")
           echo "CSS/JS links served in live HTML:"; echo "$html" | grep -o 'assets/[a-z-]*\.\(css\|js\)[^"]*' | sort -u
           for f in assets/styles.css assets/size-tools.js assets/script.js; do

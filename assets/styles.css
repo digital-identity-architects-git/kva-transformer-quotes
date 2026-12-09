@@ -337,3 +337,9 @@ table.compare td:nth-child(2) { font-weight: 400; color: var(--text); }
   .benefit-grid, .price-grid, .tool-grid, .tool-grid.two, .custom-amps { grid-template-columns: 1fr; }
   .hero-media { margin-top: -24px; }
 }
+
+/* Collapse layouts when an image slot has no image yet */
+.type-compare:not(:has(figure)), .why-wrap:not(:has(figure)), .two-col.img-optional:not(:has(figure)) { grid-template-columns: 1fr; }
+.why-wrap:not(:has(figure)) > div { max-width: 820px; }
+.size-page .toc { margin-top: 0; }
+.size-page .hero-media + .toc { margin-top: 40px; }

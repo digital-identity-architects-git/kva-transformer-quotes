@@ -21,7 +21,7 @@
       <p>
         <xsl:choose>
             <xsl:when test="s:loc='https://kva-transformer-quotes.com/'">Get kVA transformer quotes from a network of manufacturers, stocking distributors and remanufacturers. One request, competing prices and lead times on dry-type, pad-mount and pole-mount units, 1 to 5,000 kVA. Free to you.</xsl:when>
-            <xsl:when test="s:loc='https://kva-transformer-quotes.com/500-kva-transformer.html'">Everything you need to buy a 500 kVA transformer: amps at every voltage, pad-mount vs dry-type, dimensions and weight, breaker sizing, price ranges, lead times and a free quote.</xsl:when>
+            <xsl:when test="s:loc='https://kva-transformer-quotes.com/500-kva-transformer.html'">500 kVA transformer guide: amps, size, weight, cable sizing, installation and 2026 prices. Compare 500 kVA transformer quotes from manufacturers and distributors, free.</xsl:when>
             <xsl:when test="s:loc='https://kva-transformer-quotes.com/contact.html'">Request a quote on a kVA transformer or ask a sizing question. We reply within one business day.</xsl:when>
             <xsl:when test="s:loc='https://kva-transformer-quotes.com/about.html'">Learn about kVA Transformer Quotes: help sizing, selecting and pricing dry-type, pad-mount and control transformers.</xsl:when>
             <xsl:when test="s:loc='https://kva-transformer-quotes.com/sitemap.html'">Every page on kVA Transformer Quotes, grouped by topic.</xsl:when>

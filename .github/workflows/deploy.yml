@@ -91,9 +91,10 @@ jobs:
           rsync -e "$SSH" "$SG_USER@$SG_HOST:${SG_PATH}.htaccess" /tmp/htaccess 2>/dev/null || : > /tmp/htaccess
           cp /tmp/htaccess /tmp/htaccess.bak
           sed -i '/^# BEGIN kva-site/,/^# END kva-site/d' /tmp/htaccess
+          sed -i '/./,$!d' /tmp/htaccess   # drop leading blank lines so reruns are identical
           { cat scripts/htaccess-block.conf; echo; cat /tmp/htaccess; } > /tmp/htaccess.new
           if cmp -s /tmp/htaccess.new /tmp/htaccess.bak; then echo ".htaccess already up to date"; else
-            rsync -e "$SSH" /tmp/htaccess.bak "$SG_USER@$SG_HOST:${SG_PATH}.htaccess.before-kva-site"
+            rsync -e "$SSH" --ignore-existing /tmp/htaccess.bak "$SG_USER@$SG_HOST:${SG_PATH}.htaccess.before-kva-site"
             rsync -e "$SSH" /tmp/htaccess.new "$SG_USER@$SG_HOST:${SG_PATH}.htaccess"
             echo ".htaccess updated (previous copy saved as .htaccess.before-kva-site)"
           fi

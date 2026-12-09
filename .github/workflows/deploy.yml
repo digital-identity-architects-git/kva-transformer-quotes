@@ -79,6 +79,20 @@ jobs:
             -e "ssh -i $HOME/.ssh/sg_key -p $SG_PORT -o StrictHostKeyChecking=accept-new -o BatchMode=yes -o IdentitiesOnly=yes" \
             ./ "$SG_USER@$SG_HOST:$SG_PATH"
 
+      - name: Check the live site matches this deploy
+        run: |
+          base=https://kva-transformer-quotes.com
+          for path in /500-kva-transformer.html /sitemap.xml /llms.txt; do
+            echo "== $path"; curl -sS -o /dev/null -D - "$base$path?nocache=$GITHUB_RUN_ID" | grep -iE '^(HTTP|content-type|cache-control|x-proxy-cache|x-cache|age|last-modified)'
+          done
+          html=$(curl -sS "$base/500-kva-transformer.html?nocache=$GITHUB_RUN_ID")
+          echo "CSS/JS links served in live HTML:"; echo "$html" | grep -o 'assets/[a-z-]*\.\(css\|js\)[^"]*' | sort -u
+          for f in assets/styles.css assets/size-tools.js assets/script.js; do
+            live=$(curl -sS "$base/$f?nocache=$GITHUB_RUN_ID" | sha1sum | cut -c1-8); local=$(sha1sum "$f" | cut -c1-8)
+            echo "$f local=$local live=$live $([ "$live" = "$local" ] && echo MATCH || echo MISMATCH)"
+            echo "   headers without cache-buster:"; curl -sS -o /dev/null -D - "$base/$f" | grep -iE '^(HTTP|cache-control|x-proxy-cache|x-cache|age|last-modified|content-length)' | sed 's/^/   /'
+          done
+
       - name: Clean up key
         if: always()
         run: rm -f ~/.ssh/sg_key

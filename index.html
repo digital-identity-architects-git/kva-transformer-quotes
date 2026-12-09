@@ -10,7 +10,10 @@
   <meta property="og:description" content="Quotes on dry-type, pad-mount and control transformers, plus a free kVA sizing calculator.">
   <meta property="og:url" content="https://kva-transformer-quotes.com/">
   <meta property="og:type" content="website">
-  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/favicon-48.png" type="image/png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <meta property="og:image" content="https://kva-transformer-quotes.com/assets/og-image.png">
+  <meta name="theme-color" content="#0a223f">
   <link rel="stylesheet" href="assets/styles.css">
 </head>
 <body>
@@ -18,8 +21,8 @@
 <header class="site-header">
   <div class="container header-inner">
     <a class="logo" href="index.html">
-      <img src="assets/favicon.svg" width="28" height="28" alt="">
-      <span>kVA Transformer <strong>Quotes</strong></span>
+      <img src="assets/logo-mark.png" width="50" height="56" alt="">
+      <span class="logo-text"><strong>KVA</strong><span>Transformer Quotes</span></span>
     </a>
     <nav class="nav" aria-label="Main">
       <a href="index.html" aria-current="page">Home</a>
@@ -43,7 +46,10 @@
           <li>Help sizing kVA from amps, voltage and phase</li>
           <li>No obligation. Just a quote.</li>
         </ul>
-        <a class="btn" href="contact.html#form">Request a Quote</a>
+        <div class="hero-actions">
+          <a class="btn" href="contact.html#form">Request a Quote</a>
+          <a class="btn btn-outline" href="about.html">About Us</a>
+        </div>
       </div>
 
       <div class="card" id="calculator">
@@ -82,8 +88,18 @@
     </div>
   </section>
 
+  <section class="trust" aria-label="At a glance">
+    <div class="container trust-grid">
+      <div class="trust-item"><strong>1&ndash;5,000 kVA</strong><span>Standard ratings quoted</span></div>
+      <div class="trust-item"><strong>1&#8209;Phase &amp; 3&#8209;Phase</strong><span>Low and medium voltage</span></div>
+      <div class="trust-item"><strong>Dry &amp; Liquid-Filled</strong><span>Indoor and outdoor units</span></div>
+      <div class="trust-item"><strong>1 Business Day</strong><span>Quote response time</span></div>
+    </div>
+  </section>
+
   <section class="section" id="types">
     <div class="container">
+      <span class="kicker">Products</span>
       <h2 class="section-title">Transformers We Quote</h2>
       <p class="section-sub">Standard sizes from 15 to 5,000 kVA three-phase and 1 to 250 kVA single-phase.</p>
       <div class="cards">
@@ -117,7 +133,9 @@
 
   <section class="section alt" id="how">
     <div class="container">
+      <span class="kicker">Process</span>
       <h2 class="section-title">How It Works</h2>
+      <p class="section-sub">From specs to delivery in three simple steps.</p>
       <ol class="steps">
         <li><strong>Send your specs.</strong> kVA, voltages, phase and timeline. If you're unsure, give us the load and we'll help size it.</li>
         <li><strong>Get pricing.</strong> We send options covering new and in-stock units, lead times and freight.</li>
@@ -128,7 +146,9 @@
 
   <section class="section" id="faq">
     <div class="container narrow">
+      <span class="kicker">FAQ</span>
       <h2 class="section-title">Common Questions</h2>
+      <div class="faq">
       <details>
         <summary>What does kVA mean?</summary>
         <p>kVA (kilovolt-amperes) is apparent power, the voltage times the current a transformer can carry. Transformers are rated in kVA rather than kW because the heat that limits them depends on current, whatever the load's power factor.</p>
@@ -145,12 +165,16 @@
         <summary>Should I choose dry-type or liquid-filled?</summary>
         <p>Dry-type units suit indoor and smaller commercial loads, with no oil to contain. Liquid-filled (pad-mount) units suit outdoor, high-kVA and utility applications, and they're usually more efficient at larger sizes.</p>
       </details>
+      </div>
     </div>
   </section>
 
   <section class="cta">
     <div class="container cta-inner">
-      <h2>Ready for pricing?</h2>
+      <div>
+        <h2>Ready for pricing?</h2>
+        <p>Send your specs and get a clear quote, usually within one business day.</p>
+      </div>
       <a class="btn btn-light" href="contact.html#form">Request a Quote</a>
     </div>
   </section>

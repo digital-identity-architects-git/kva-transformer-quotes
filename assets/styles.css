@@ -584,3 +584,11 @@ table.data.chart tr.has-guide td:first-child { font-weight: 800; color: var(--na
 .quick-title span { display: block; font-size: .85rem; font-weight: 500; margin-top: 2px; }
 .quick-title { color: var(--navy); }
 .quick-grid strong { white-space: normal; overflow-wrap: anywhere; font-size: 1.08rem; }
+
+/* Persona routes under the size-page hero: "start with your job" */
+.route { list-style: none; margin: 22px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; max-width: 980px; }
+.route a { display: block; height: 100%; padding: 12px 14px; border: 1px solid rgba(255,255,255,.18); border-radius: 10px; color: #fff; font-weight: 700; font-size: .92rem; line-height: 1.3; text-decoration: none; background: rgba(255,255,255,.04); transition: border-color .15s, background .15s; }
+.route a:hover, .route a:focus-visible { border-color: var(--cyan, #1aa8d4); background: rgba(26,168,212,.12); }
+.route span { display: block; font-weight: 500; font-size: .8rem; color: #bcd0e6; margin-bottom: 2px; }
+@media (max-width: 900px) { .route { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.price-card > .h-plain { margin: 0 0 8px; }

@@ -98,16 +98,22 @@ for p in list(pages()) + [Path("scripts/sitemap-page.html")]:
     if re.search(r'<footer class="site-footer">.*?</footer>', out, re.S):
         out = re.sub(r'<footer class="site-footer">.*?</footer>', lambda m: ftr, out, count=1, flags=re.S)
     else:
-        out = out.replace("</main>", "</main>\n\n" + ftr, 1) if "</main>" in out else out.replace("</body>", ftr + "\n</body>", 1)
+        # At body level, after everything else, so it never lands inside a page's layout wrapper
+        out = out.replace("</body>", "\n" + ftr + "\n</body>", 1)
     # The shared script runs the mobile menu, dropdown and footer year
-    if '/assets/script.js' not in out:
-        out = out.replace("</body>", '<script src="/assets/script.js"></script>\n</body>', 1)
-    if 'href="/assets/styles.css"' not in out:
-        out = out.replace("</head>", '  <link rel="stylesheet" href="/assets/styles.css">\n</head>', 1)
+    # It must come after the footer (it fills in the footer year)
+    tag = '<script src="/assets/script.js"></script>'
+    if tag in out and out.index(tag) < out.index('<footer class="site-footer">'):
+        out = out.replace(tag + "\n", "", 1).replace(tag, "", 1)
+    if tag not in out:
+        out = out.replace("</body>", tag + "\n</body>", 1)
+    # Pages with their own design (no styles.css) get only the scoped header/footer styles
+    if 'href="/assets/styles.css"' not in out and 'href="/assets/chrome.css"' not in out:
+        out = out.replace("</head>", '<link rel="stylesheet" href="/assets/chrome.css">\n</head>', 1)
     out = re.sub(r'  <script data-fresh>.*?</script>\n', '', out)
     out = out.replace("</head>", FRESH + "</head>", 1)
     out = re.sub(r'  <!-- site-head:start -->.*?<!-- site-head:end -->\n', '', out, flags=re.S)
-    out = re.sub(r'(<meta charset="UTF-8">\n)', lambda m: m.group(1) + HEAD_TAGS, out, count=1)
+    out = re.sub(r'(<meta charset="utf-8">\n)', lambda m: m.group(1) + HEAD_TAGS, out, count=1, flags=re.I)
     if out != src:
         changed.append(str(p))
         if not check: p.write_text(out, encoding="utf-8")

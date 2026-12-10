@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KVA Site Architecture Plan</title>
+<meta name="claude:search" content="A site architecture plan for a kVA transformer quote website, rebuilt around a /sizes/ folder hierarchy: size hubs, size spokes and size FAQ pages, plus type, voltage, tool, Learn and industry sections. Includes the URL scheme, navigation, the size chart, page types, a build order ranked by search value, and three mind maps. Reads like an engineering drawing set with a blueprint-style tree diagram.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Sans+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: an engineer's decision memo, blunt and specific.
+   IDEA: an electrical drawing set: numbered sheets, a title block, one-line style trees.
+   PICTURE: mind maps drawn as one-line diagrams, with /sizes/ as the main bus.
+   COLOUR and TYPE: the client's brand (navy #0a223f, orange #c8500c, cyan #1aa8d4) on white; IBM Plex.
+   LAYOUT: verdict band with key figures, then one sheet per decision, roadmap last. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1626);--ink:light-dark(#0a223f,#e7eef7);--txt:light-dark(#36475e,#b9c6d8);--mut:light-dark(#66768c,#8fa0b8);--line:light-dark(#dbe3ee,#22344d);--soft:light-dark(#f4f7fb,#102036);--or:light-dark(#c8500c,#ff8a4c);--cy:light-dark(#0f86ad,#4cc3e8);--card:light-dark(#fff,#0f1d31)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--txt);font:16px/1.6 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{color:var(--ink);font-family:"IBM Plex Sans Condensed","IBM Plex Sans",sans-serif;line-height:1.08;text-wrap:balance;margin:0 0 .4em}
+h1{font-size:clamp(34px,5vw,52px)}h2{font-size:clamp(26px,3.2vw,36px)}h3{font-size:19px;font-family:"IBM Plex Sans",sans-serif;line-height:1.3}
+p{max-width:70ch}
+.band{padding:clamp(28px,4vw,60px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.alt{background:var(--soft);border-block:1px solid var(--line)}
+.scroll{overflow-x:auto}
+html{scroll-padding-top:64px}
+nav.toc{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav.toc .wrap{display:flex;gap:4px;padding:8px max(5vw,16px);overflow-x:auto}
+nav.toc a{flex:none;color:var(--ink);text-decoration:none;font-size:14px;font-weight:600;padding:8px 12px;border-radius:6px}
+nav.toc a:hover{background:var(--soft)}
+@media(max-width:900px){nav.toc{position:static}}
+.sheet{display:flex;align-items:baseline;gap:12px;color:var(--mut);font-size:13px;font-weight:600;margin-bottom:6px}
+.sheet b{color:var(--or)}
+.hero{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.lead{font-size:18px;color:var(--txt)}
+.figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.figs div{background:var(--card);padding:18px}
+.figs strong{display:block;color:var(--ink);font:700 clamp(26px,3vw,34px)/1.1 "IBM Plex Sans Condensed",sans-serif;white-space:nowrap}
+.figs span{font-size:13px;color:var(--mut)}
+.verdict{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:10px}
+.verdict li{padding:12px 14px 12px 16px;border:1px solid var(--line);border-radius:8px;background:var(--card)}
+.verdict b{color:var(--ink)}
+.done{display:inline-block;font-size:12px;font-weight:700;color:var(--cy);border:1px solid var(--cy);border-radius:999px;padding:0 8px;margin-left:6px;vertical-align:1px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px}
+.urls{font:500 14px/1.9 "IBM Plex Sans",monospace;margin:0;padding:16px 18px;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow-x:auto;white-space:pre;color:var(--ink)}
+.urls i{color:var(--mut);font-style:normal}
+.urls b{color:var(--cy)}
+.urls em{color:var(--or);font-style:normal}
+figure{margin:0}
+figcaption{font-size:14px;color:var(--mut);margin-top:10px;max-width:80ch}
+.map{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px}
+.map svg{display:block;width:100%;min-width:780px;height:auto;color:var(--ink)}
+.legend{display:flex;flex-wrap:wrap;gap:16px;font-size:13px;color:var(--mut);margin:12px 0 0}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;margin-right:6px}
+.mega{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--card)}
+.mbar{display:flex;flex-wrap:wrap;gap:22px;align-items:center;padding:12px 18px;border-bottom:1px solid var(--line);font-weight:600;color:var(--ink);font-size:15px}
+.mbar .on{color:var(--cy);border-bottom:2px solid var(--or);padding-bottom:2px}
+.mbar .q{margin-left:auto;background:var(--or);color:#fff;padding:6px 14px;border-radius:6px}
+.mcols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0}
+.mcols>div{padding:16px 18px;border-right:1px solid var(--line)}
+.mcols>div:last-child{border-right:0;background:var(--soft)}
+.mcols h4{margin:0 0 8px;font-size:12px;color:var(--mut);font-weight:700}
+.mcols ul{list-style:none;margin:0 0 12px;padding:0;font-size:14px;line-height:1.9;color:var(--ink)}
+.mcols small{color:var(--mut)}
+.chip{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:2px 9px;margin:2px 4px 2px 0;font-size:13px;color:var(--ink);white-space:nowrap}
+.live{color:var(--cy);font-weight:700}
+table{width:100%;border-collapse:collapse;font-size:14px;background:var(--card)}
+th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+th{color:var(--ink);font-weight:700;background:var(--soft)}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+th button{all:unset;cursor:pointer;color:var(--ink);font-weight:700}
+th button:focus-visible{outline:2px solid var(--cy);outline-offset:2px}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.filters button{font:inherit;font-size:14px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 14px;min-height:40px;cursor:pointer}
+.filters button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tmpl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.tmpl .card p{margin:.3em 0 0;font-size:15px}
+.tmpl ul{margin:.5em 0 0;padding-left:1.1em;font-size:14px}
+.tmpl code{font-size:13px}
+.rules li{margin-bottom:8px}
+.road{display:grid;gap:14px}
+.phase{display:grid;grid-template-columns:150px minmax(0,1fr);gap:20px;padding:18px;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+.phase h3{margin:0}
+.phase .when{color:var(--or);font-weight:700;font-size:14px}
+.phase ol{margin:0;padding-left:1.2em}
+.phase li{margin-bottom:4px}
+.phase li.ok::marker{color:var(--cy)}
+.note{font-size:13px;color:var(--mut)}
+.ask li{margin-bottom:10px}
+@media(max-width:900px){.hero,.two,.tmpl{grid-template-columns:minmax(0,1fr)}.mcols{grid-template-columns:repeat(2,minmax(0,1fr))}.phase{grid-template-columns:minmax(0,1fr);gap:6px}}
+@media(max-width:600px){.mcols{grid-template-columns:minmax(0,1fr)}.mcols>div{border-right:0;border-bottom:1px solid var(--line)}table{font-size:13px}}
+</style>
+</head>
+<body>
+
+<header class="band">
+  <div class="wrap hero">
+    <div>
+      <div class="sheet"><b>SHEET 00</b> kva-transformer-quotes.com · site architecture · rev. B · Dec 10, 2026</div>
+      <h1>Everything hangs off <code>/sizes/</code>: one folder per size, with its spokes and FAQ inside</h1>
+      <p class="lead">People search by size first, then by question or type. So each size gets a folder: <code>/sizes/75-kva-transformer/</code> is the hub, and its price, brands, wiring and FAQ pages live inside it. Google reads the folder as one topic, breadcrumbs write themselves, and every page links up to its hub and across to its siblings. Types, voltages, tools and Learn articles sit in their own folders and link into the sizes.</p>
+      <ol class="verdict">
+        <li><b>1. <code>/sizes/</code> is the spine.</b> <span class="done">live</span> The size chart, the 75 kVA hub, the 500 kVA hub and the 500 kVA FAQ are published.</li>
+        <li><b>2. Questions live inside their size.</b> <code>/sizes/500-kva-transformer/faq/</code> and spokes such as <code>/price/</code> belong to that size's folder, never to a generic blog.</li>
+        <li><b>3. The URL scheme is locked.</b> <span class="done">live</span> The old <code>/500-kva-transformer.html</code> redirects to its folder. Nothing moves again.</li>
+        <li><b>4. One source for menus and footers.</b> <span class="done">live</span> Scripts generate the nav, footer, sitemap and FAQ schema on every page. Astro becomes worth it at about 20 pages.</li>
+        <li><b>5. One keyword, one URL. One finished page at a time.</b> Hubs answer briefly and link down. Spokes go deep. Nothing competes with anything else.</li>
+      </ol>
+    </div>
+    <div>
+      <div class="figs" role="list">
+        <div role="listitem"><strong>41,110</strong><span>monthly searches, 6,000 keywords</span></div>
+        <div role="listitem"><strong>~$62k</strong><span>monthly ad value of that traffic</span></div>
+        <div role="listitem"><strong>7,420</strong><span>US searches covered by the two live size hubs</span></div>
+        <div role="listitem"><strong>4</strong><span>pages live in <code>/sizes/</code></span></div>
+        <div role="listitem"><strong>3,630</strong><span>price and cost searches, the spokes to build next</span></div>
+        <div role="listitem"><strong>21</strong><span>hardest keyword difficulty (out of 100)</span></div>
+      </div>
+      <p class="note">Source: your four keyword exports (US, broad match, Dec 9, 2026). Ad value = searches × CPC. 75 kVA: 5,620 searches; 500 kVA: 1,800.</p>
+    </div>
+  </div>
+</header>
+
+<nav class="toc" aria-label="Sections"><div class="wrap">
+  <a href="#urls">URLs</a><a href="#map-site">Site map</a><a href="#map-sizes">Sizes tree</a><a href="#menu">Menu</a><a href="#catalog">Size chart</a><a href="#templates">Page types</a><a href="#map-learn">Learn map</a><a href="#first">What first</a><a href="#guardrails">Guardrails</a><a href="#decide">Your calls</a>
+</div></nav>
+
+<section class="band" id="urls"><div class="wrap two">
+  <div>
+    <div class="sheet"><b>SHEET 01</b> URL architecture</div>
+    <h2>Folders that say what's inside, nested by size</h2>
+    <p>Three levels, never deeper: <b>section</b> → <b>size hub</b> → <b>spoke</b>. Each size hub keeps the exact phrase people search for, such as "75-kva-transformer". Spokes add one word (<code>/price/</code>, <code>/brands/</code>, <code>/faq/</code>), so URLs stay short and readable.</p>
+    <ul class="rules">
+      <li><b>Crawlability:</b> every page is at most 3 clicks from home (Home → Sizes → hub → spoke). Breadcrumbs and BreadcrumbList schema follow the folders exactly.</li>
+      <li><b>UX:</b> the URL tells you where you are. Delete the last folder and you land on the parent, because every folder has an <code>index.html</code>.</li>
+      <li><b>No filter URLs:</b> sorting and filters on <code>/sizes/</code> never create new addresses, so Google never sees near-duplicates.</li>
+      <li><b>Company pages stay as they are</b> (<code>/about.html</code>, <code>/contact.html</code>). They don't need folders, and changing them gains nothing.</li>
+    </ul>
+    <p class="note">Old <code>/500-kva-transformer.html</code> → <code>/sizes/500-kva-transformer/</code>: there's a 301 in <code>.htaccess</code>, plus an instant-redirect stub for as long as SiteGround's NGINX Direct Delivery stays on.</p>
+  </div>
+<pre class="urls">/                                      <i>home</i>
+<b>/sizes/</b>                                <i>size chart · live</i>
+<b>/sizes/75-kva-transformer/</b>             <i>hub · live</i>
+<em>/sizes/75-kva-transformer/brands/</em>      <i>spoke · next</i>
+<em>/sizes/75-kva-transformer/price/</em>
+<em>/sizes/75-kva-transformer/breaker-wire-size/</em>
+/sizes/75-kva-transformer/faq/         <i>when its questions outgrow the hub</i>
+<b>/sizes/500-kva-transformer/</b>            <i>hub · live</i>
+<b>/sizes/500-kva-transformer/faq/</b>        <i>24 answers · live</i>
+<em>/sizes/500-kva-transformer/price/</em>
+<em>/sizes/500-kva-transformer/pad-mount/</em>
+<em>/sizes/2500-kva-transformer/</em>           <i>next sizes, one at a time</i>
+/types/pad-mount-transformer/          <i>type hubs</i>
+/types/dry-type-transformer/
+/voltages/480v-to-208v-transformer/    <i>voltage pages</i>
+/tools/kva-calculator/
+/learn/what-is-kva/                    <i>library</i>
+/industries/ev-charging/
+/es/transformador-75-kva/              <i>Spanish</i>
+/contact.html  /about.html             <i>company · live</i></pre>
+</div></section>
+
+<section class="band alt" id="map-site"><div class="wrap">
+  <div class="sheet"><b>SHEET 02</b> mind map · whole site</div>
+  <h2>The whole site, by section</h2>
+  <figure>
+    <div class="map scroll"><svg id="m1" role="img" aria-label="Mind map of the whole site: Sizes with the size chart, 75 kVA and 500 kVA hubs, their spokes and FAQ, and next sizes; Types; Voltages; Tools; Learn; Industries; Company and conversion."></svg></div>
+    <figcaption>Sizes are the money section and the main bus. Types, voltages, tools and Learn articles all link into a size hub. Tools that already work inside the size pages (load fit, fault current, heat) are marked live.</figcaption>
+  </figure>
+  <div class="legend"><span><i style="background:#0f86ad"></i>Live</span><span><i style="background:#c8500c"></i>Build next</span><span><i style="background:#9aa8ba"></i>Later</span></div>
+</div></section>
+
+<section class="band" id="map-sizes"><div class="wrap">
+  <div class="sheet"><b>SHEET 03</b> mind map · inside <code>/sizes/</code></div>
+  <h2>Each size is a folder: hub, spokes, FAQ</h2>
+  <figure>
+    <div class="map scroll"><svg id="m2" role="img" aria-label="Mind map of the sizes folder: the size chart; the 75 kVA hub with brands, price, breaker-wire-ground, dimensions, step-up and Spanish spokes; the 500 kVA hub with FAQ, price, pad-mount, single-line diagram and installation spokes; and the next sizes by ad value."></svg></div>
+    <figcaption>Spokes come from each size's keyword strategy (see the 75 kVA and 500 kVA strategy pages). The hub answers every question briefly and links to the spoke that answers it fully. Next sizes are ranked by ad value: 2,500 kVA ($3.5k a month), 150 ($3.1k), 112.5 ($3.0k), 15 ($2.7k), 45 ($2.5k), 1,500 ($2.4k).</figcaption>
+  </figure>
+</div></section>
+
+<section class="band alt" id="menu"><div class="wrap">
+  <div class="sheet"><b>SHEET 04</b> navigation</div>
+  <h2>The menu is "Sizes" first. Everything else follows.</h2>
+  <p>Live today: <b>Home · Sizes ▾ · About · Contact · Get a Quote</b>. The Sizes dropdown lists the size chart, both hubs and the 500 kVA FAQ, generated on every page by one script. When Types and Learn launch, it grows into the mega menu below. On phones it becomes an accordion: Sizes → Three-phase → 75 kVA.</p>
+  <div class="mega" aria-label="Mega menu mock-up">
+    <div class="mbar"><span>Home</span><span class="on">Sizes ▾</span><span>Types ▾</span><span>Tools ▾</span><span>Learn ▾</span><span>About</span><span class="q">Get a Quote</span></div>
+    <div class="mcols">
+      <div><h4>SIZE GUIDES</h4>
+        <ul><li><span class="live">75 kVA</span> <small>· 480→208, breakers, wire</small></li><li><span class="live">500 kVA</span> <small>· pad-mount and dry-type</small></li><li><span class="live">500 kVA questions</span></li><li>2,500 kVA <small>· next</small></li></ul></div>
+      <div><h4>THREE-PHASE BY SIZE</h4><ul><li>Small <small>15 · 30 · 45 · <span class="live">75</span></small></li><li>Mid <small>112.5 · 150 · 225 · 300</small></li><li>Large <small><span class="live">500</span> · 750 · 1,000 · 1,500 · 2,000 · 2,500</small></li></ul>
+        <h4>SINGLE-PHASE</h4><ul><li><small>10 · 25 · 50 · 75 · 100 · 167 kVA</small></li></ul></div>
+      <div><h4>BY TYPE &amp; VOLTAGE</h4><ul><li>Pad-mount</li><li>Dry-type</li><li>Pole-mount</li><li>480 V → 208Y/120 V</li><li>208 V → 480 V step-up</li></ul></div>
+      <div><h4>FIND YOURS FAST</h4><ul><li><b><span class="live">All sizes: chart →</span></b></li><li>kVA calculator</li><li>Load fit check</li></ul><span class="chip">Quotes in 1 business day</span></div>
+    </div>
+  </div>
+  <p class="note">The menu only lists published pages. A size with no guide appears in the <code>/sizes/</code> chart with a "Quote" link that pre-fills the form, never as a dead link.</p>
+</div></section>
+
+<section class="band" id="catalog"><div class="wrap two">
+  <div>
+    <div class="sheet"><b>SHEET 05</b> the size chart</div>
+    <h2><code>/sizes/</code>: the chart is live. Next it learns to sort.</h2>
+    <p>Today <code>/sizes/</code> is a crawlable table of every standard three-phase and single-phase rating, with amps at 208, 240 and 480 V, the usual type and typical use. Each row links to its guide or a pre-filled quote. The next upgrade turns it into the sorting tool:</p>
+    <ul class="rules">
+      <li><b>kW column with a power-factor switch</b>, so "I need 400 kW at 480 V" finds the right size.</li>
+      <li><b>Sort</b> by kVA, kW, amps, weight, price band or lead time. <b>Filter</b> by phase, type and secondary voltage.</li>
+      <li><b>"What size do I need?"</b> box that highlights the smallest size that fits at 80% load.</li>
+      <li>Still a real HTML table. JavaScript only adds the sorting on top.</li>
+    </ul>
+  </div>
+  <div>
+    <div class="filters" role="group" aria-label="Phase filter"><button aria-pressed="true" data-f="all">All</button><button aria-pressed="false" data-f="3">Three-phase</button><button aria-pressed="false" data-f="1">Single-phase</button></div>
+    <div class="scroll card" style="padding:0">
+      <table id="cat"><thead><tr>
+        <th class="n"><button data-k="kva">kVA ↕</button></th><th>Phase</th>
+        <th class="n"><button data-k="kw">kW @0.8 PF ↕</button></th>
+        <th class="n"><button data-k="a480">Amps @480 V ↕</button></th>
+        <th class="n"><button data-k="a208">Amps @208/240 V ↕</button></th></tr></thead><tbody></tbody></table>
+    </div>
+    <p class="note">A working sample of the sortable version. ● = a guide is live.</p>
+  </div>
+</div></section>
+
+<section class="band alt" id="templates"><div class="wrap">
+  <div class="sheet"><b>SHEET 06</b> page types</div>
+  <h2>Six page types, each with a job and a keyword rule</h2>
+  <div class="tmpl">
+    <div class="card"><h3>Size hub <span class="done">2 live</span></h3><p><code>/sizes/{n}-kva-transformer/</code>. Targets "{n} kVA transformer" and gives a short answer to every question about that size.</p><ul><li>Your SEO rules: H1, benefits H2, "Why Choose Us" H3, H6 CTA, first and last 150 words</li><li>Layout fits the audience: 75 kVA opens with a quick-answer strip for electricians, 500 kVA with benefits for owners</li><li>Tools, FAQ schema, a pre-filled quote form, size ladder</li></ul></div>
+    <div class="card"><h3>Size spoke</h3><p><code>/sizes/{n}-kva-transformer/price/</code>, <code>/brands/</code>, <code>/breaker-wire-size/</code>. Goes deep on one intent once that intent has enough searches.</p><ul><li>One feature only this page has: a price matrix, cross-reference finder or calculator</li><li>Links up to the hub and across to its siblings</li></ul></div>
+    <div class="card"><h3>Size FAQ <span class="done">1 live</span></h3><p><code>/sizes/{n}-kva-transformer/faq/</code>. Every question asked about that size, grouped, searchable and filterable, each linking into the hub.</p><ul><li>Questions come only from real search data</li><li>The FAQ schema is built from the visible answers</li></ul></div>
+    <div class="card"><h3>Type and voltage hub</h3><p><code>/types/pad-mount-transformer/</code>, <code>/voltages/480v-to-208v-transformer/</code>. Explains the type or conversion, then lists the sizes it comes in.</p><ul><li>Never targets a "{n} kVA" phrase</li><li>Pad-mount is worth $3.6k a month; 480 to 208 has 1,610 searches</li></ul></div>
+    <div class="card"><h3>Tool page</h3><p><code>/tools/kva-calculator/</code>. The tool comes first, the explanation below, and every result links to a size hub.</p><ul><li>1,460 searches for calculators and charts</li></ul></div>
+    <div class="card"><h3>Learn and industry</h3><p>Questions that aren't about one size (kVA vs kW, delta vs wye, NEC 450.3), plus industry pages your rep can send to prospects.</p><ul><li>Each links to two or more size or type hubs</li></ul></div>
+  </div>
+</div></section>
+
+<section class="band" id="map-learn"><div class="wrap">
+  <div class="sheet"><b>SHEET 07</b> mind map · Learn library</div>
+  <h2>Five topic clusters. Each one feeds the size hubs.</h2>
+  <p>Call it <b>Learn</b>, not "Blog". Articles in orange come first because they have the clearest demand in your data.</p>
+  <figure>
+    <div class="map scroll"><svg id="m3" role="img" aria-label="Mind map of the Learn library: five clusters (kVA basics and sizing, choosing a type, code and protection, buying and supply, maintenance and testing) with their starting articles."></svg></div>
+    <figcaption>"How many amps is an X kVA transformer?" and other size questions are answered in <code>/sizes/</code>, never in Learn articles. That keeps one URL per question.</figcaption>
+  </figure>
+</div></section>
+
+<section class="band alt" id="first"><div class="wrap">
+  <div class="sheet"><b>SHEET 08</b> sequence</div>
+  <h2>What's done, and what comes next</h2>
+  <div class="road">
+    <div class="phase"><div><span class="when">Step 1 · mostly done</span><h3>Foundation</h3></div><ol>
+      <li class="ok">Clean folder URLs under <code>/sizes/</code>, with the 500 kVA page redirected. ✓</li>
+      <li class="ok">Nav, footer, sitemap and FAQ schema generated by scripts on every deploy. ✓</li>
+      <li class="ok">A stale-cache self-heal on every page, plus cache-busted CSS and JS. ✓</li>
+      <li>Turn off NGINX Direct Delivery in SiteGround so the 301 and no-cache rules take effect.</li>
+      <li>Connect Search Console and analytics. Track quote submissions by page.</li>
+      <li>Test the quote email end to end.</li></ol></div>
+    <div class="phase"><div><span class="when">Step 2 · now</span><h3>Finish the two live sizes</h3></div><ol>
+      <li>Upload the 75 kVA images, then request indexing for every <code>/sizes/</code> URL.</li>
+      <li>75 kVA spokes: brands → price, used and rental → breaker, wire and ground calculator.</li>
+      <li>500 kVA spokes: price → pad-mount.</li></ol></div>
+    <div class="phase"><div><span class="when">Step 3 · one at a time</span><h3>More sizes</h3></div><ol>
+      <li>2,500 → 150 → 112.5 → 15 → 45 → 1,500 → 2,000 → 25 → 30 → 225 → 750 → 1,000 kVA, each with its own strategy, competitive report and image prompts.</li>
+      <li>Make <code>/sizes/</code> sortable (Sheet 05) once 4 or more hubs are live.</li></ol></div>
+    <div class="phase"><div><span class="when">Step 4 · alongside</span><h3>Types, voltages, tools, Learn</h3></div><ol>
+      <li>Pad-mount type hub, then 480 V to 208 V, then the kVA calculator page.</li>
+      <li>One Learn article for every two money pages.</li>
+      <li>Move to Astro when the site passes about 20 pages, keeping every URL.</li></ol></div>
+    <div class="phase"><div><span class="when">Step 5</span><h3>Reach</h3></div><ol>
+      <li>Spanish versions of the 75 and 500 kVA hubs (610 + 180 searches a month), once Spanish leads can be answered.</li>
+      <li>Industry pages. Refresh prices and lead times quarterly, with the date shown.</li></ol></div>
+  </div>
+</div></section>
+
+<section class="band" id="guardrails"><div class="wrap two">
+  <div>
+    <div class="sheet"><b>SHEET 09</b> guardrails</div>
+    <h2>What keeps this from being a site you delete in a year</h2>
+    <ul class="rules">
+      <li><b>No mass-produced pages.</b> A spoke exists only when its keyword cluster justifies it, and every page gets a hand-written write-up.</li>
+      <li><b>Every number has a source and a date.</b> Prices are dated, and code references name the NEC table.</li>
+      <li><b>Original images only</b>, WebP with unique <code>{size}kva-</code> file names in the flat image folder.</li>
+      <li><b>Real company, real people.</b> A named reviewer on the technical pages. Trust signals are never invented.</li>
+      <li><b>Speed stays near perfect:</b> static HTML, no page builder.</li>
+      <li><b>Leads get measured.</b> Every form sends its source folder, so you can show each supplier what each page produces.</li>
+    </ul>
+  </div>
+  <div class="card ask" id="decide">
+    <div class="sheet"><b>SHEET 10</b> your calls</div>
+    <h3>Decisions I need from you</h3>
+    <ol>
+      <li><b>Turn off NGINX Direct Delivery</b> (Site Tools → Speed → Caching) and flush the cache.</li>
+      <li><b>Fee model for small sizes:</b> a percentage or pay-per-lead on 75 kVA-class orders.</li>
+      <li><b>Legal business name and state,</b> for About, Privacy, Terms and schema.</li>
+      <li><b>Who answers quotes</b>, and whether partners get a copy of every lead.</li>
+      <li><b>Analytics:</b> GA4 plus Search Console, as recommended. Send the IDs when you have them.</li>
+      <li><b>Real photos and a named reviewer</b> (a licensed electrician or PE).</li>
+    </ol>
+  </div>
+</div></section>
+
+<script>
+{
+const C={live:'#0f86ad',next:'#c8500c',later:'#9aa8ba'};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function draw(svg,root,W){
+  const rowH=30,col=[16,262,548],leaves=[];
+  root.c.forEach(b=>{b.c=b.c||[];if(!b.c.length)leaves.push(b);b.c.forEach(l=>leaves.push(l))});
+  const H=Math.max(leaves.length*rowH+30,200);let y=15,out='';
+  const node=(x,yc,t,s,bold)=>{const w=Math.min(Math.max(t.length*7.1+22,60),W-x-8);const col=C[s]||'currentColor';
+    return `<rect x="${x}" y="${yc-12}" width="${w}" height="24" rx="5" fill="${s?col:'none'}" fill-opacity="${s?0.12:0}" stroke="${s?col:'currentColor'}" stroke-width="${bold?2:1.2}"/>`+
+    `<text x="${x+11}" y="${yc+4.5}" font-size="13" font-weight="${bold?700:500}" fill="currentColor" font-family="IBM Plex Sans,sans-serif">${esc(t)}</text>`};
+  root.c.forEach(b=>{const n=Math.max(b.c.length,1);const y0=y+rowH/2,y1=y+(n-1)*rowH+rowH/2;b.y=(y0+y1)/2;
+    b.c.forEach((l,i)=>{l.y=y+i*rowH+rowH/2});y+=n*rowH});
+  const ry=H/2;
+  const rw=Math.max(root.t.length*7.1+22,60);
+  root.c.forEach(b=>{out+=`<path d="M${col[0]+rw} ${ry} C ${col[1]-40} ${ry}, ${col[1]-60} ${b.y}, ${col[1]} ${b.y}" fill="none" stroke="currentColor" stroke-opacity=".35" stroke-width="1.4"/>`;
+    const bw=Math.min(b.t.length*7.1+22,col[2]-col[1]-30);
+    b.c.forEach(l=>{out+=`<path d="M${col[1]+bw} ${b.y} C ${col[2]-40} ${b.y}, ${col[2]-40} ${l.y}, ${col[2]} ${l.y}" fill="none" stroke="currentColor" stroke-opacity=".25"/>`})});
+  out+=node(col[0],ry,root.t,root.s||'',true);
+  root.c.forEach(b=>{out+=node(col[1],b.y,b.t,b.s||'',true);b.c.forEach(l=>{out+=node(col[2],l.y,l.t,l.s||'later',false)})});
+  svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.innerHTML=out;
+}
+const L='live',N='next',T='later';
+draw(document.getElementById('m1'),{t:'kva-transformer-quotes.com',c:[
+ {t:'Sizes  /sizes/',s:L,c:[{t:'/sizes/ size chart (all ratings)',s:L},{t:'75 kVA hub',s:L},{t:'75 kVA spokes: brands, price, wiring',s:N},{t:'500 kVA hub',s:L},{t:'500 kVA FAQ (24 answers)',s:L},{t:'500 kVA spokes: price, pad-mount',s:N},{t:'Next hubs: 2,500 · 150 · 112.5 kVA',s:N},{t:'Single-phase size hubs',s:T}]},
+ {t:'Types & voltages',s:N,c:[{t:'/types/pad-mount-transformer/',s:N},{t:'/types/dry-type-transformer/',s:T},{t:'/voltages/480v-to-208v-transformer/',s:N},{t:'Step-up, buck-boost, isolation',s:T}]},
+ {t:'Tools',s:L,c:[{t:'kVA calculator (home → /tools/)',s:L},{t:'Load fit check (on size hubs)',s:L},{t:'Fault current / AIC (on size hubs)',s:L},{t:'Heat output (75 kVA hub)',s:L}]},
+ {t:'Learn (library)',s:N,c:[{t:'kVA basics & sizing',s:N},{t:'Choosing a type',s:N},{t:'Code & protection',s:T},{t:'Buying & supply',s:N},{t:'Maintenance & testing',s:T}]},
+ {t:'Industries',s:T,c:[{t:'EV charging',s:T},{t:'Solar & storage',s:T},{t:'Data centers',s:T},{t:'Commercial buildings',s:T}]},
+ {t:'Company & conversion',s:L,c:[{t:'Home + quote form',s:L},{t:'Contact / quote',s:L},{t:'About',s:L},{t:'Privacy · Terms · Sitemap',s:L},{t:'Spanish  /es/',s:T}]}
+]},1000);
+draw(document.getElementById('m2'),{t:'/sizes/',c:[
+ {t:'Size chart',s:L,c:[{t:'Three-phase 15–2,500 kVA',s:L},{t:'Single-phase 10–500 kVA',s:L},{t:'Sortable + kW column',s:N}]},
+ {t:'75 kVA hub · $8.2k/mo',s:L,c:[{t:'brands/ · $1.3k',s:N},{t:'price/ (used, rental) · $0.8k',s:N},{t:'breaker-wire-size/ · $0.9k',s:N},{t:'dimensions/ (weight, heat)',s:T},{t:'step-up/',s:T},{t:'/es/transformador-75-kva/',s:T}]},
+ {t:'500 kVA hub · $3.7k/mo',s:L,c:[{t:'faq/ · 24 answers',s:L},{t:'price/ · $1.2k',s:N},{t:'pad-mount/ · $1.4k',s:N},{t:'single-line-diagram/',s:T},{t:'installation/',s:T}]},
+ {t:'Next hubs (ad value)',s:N,c:[{t:'2,500 kVA · $3.5k',s:N},{t:'150 kVA · $3.1k',s:N},{t:'112.5 kVA · $3.0k',s:N},{t:'15 kVA · $2.7k',s:T},{t:'45 kVA · $2.5k',s:T},{t:'1,500 kVA · $2.4k',s:T}]}
+]},1000);
+draw(document.getElementById('m3'),{t:'Learn library',c:[
+ {t:'kVA basics & sizing',s:N,c:[{t:'What is kVA on a transformer?',s:N},{t:'How to calculate transformer kVA',s:N},{t:'kVA vs kW (and why it matters)',s:T},{t:'Sizing transformers for motor drives',s:N}]},
+ {t:'Choosing a type',s:N,c:[{t:'Pad-mount vs dry-type',s:N},{t:'Step-down vs step-up',s:N},{t:'Delta vs wye, explained',s:T},{t:'Buck-boost transformers',s:T},{t:'Isolation transformers',s:T}]},
+ {t:'Code & protection',s:T,c:[{t:'Breaker sizing under NEC 450.3',s:N},{t:'Secondary conductor tap rules',s:T},{t:'Grounding a separately derived system',s:T},{t:'One-line diagrams, explained',s:T}]},
+ {t:'Buying & supply',s:N,c:[{t:'Transformer lead times in 2026',s:N},{t:'New vs reconditioned',s:N},{t:'How to read a nameplate',s:T},{t:'What to send in an RFQ',s:T}]},
+ {t:'Maintenance & testing',s:T,c:[{t:'Maintenance checklist',s:T},{t:'Oil testing & DGA',s:T},{t:'Why is my transformer humming?',s:T},{t:'How long transformers last',s:T}]}
+]},1000);
+
+const rows=[[15,3],[30,3],[45,3],[75,3],[112.5,3],[150,3],[225,3],[300,3],[500,3],[750,3],[1000,3],[1500,3],[2000,3],[2500,3],[10,1],[25,1],[50,1],[100,1],[167,1]].map(([kva,ph])=>({kva,ph,kw:kva*0.8,a480:kva*1000/(480*(ph===3?Math.sqrt(3):1)),a208:kva*1000/((ph===3?208*Math.sqrt(3):240))}));
+const fmt=(n,d=0)=>n.toLocaleString(undefined,{maximumFractionDigits:d});
+let key='kva',dir=1,flt='all';
+const tb=document.querySelector('#cat tbody');
+function render(){const r=rows.filter(x=>flt==='all'||String(x.ph)===flt).sort((a,b)=>(a[key]-b[key])*dir);
+ tb.innerHTML=r.map(x=>`<tr><td class="n">${fmt(x.kva,1)}${(x.kva===500||x.kva===75)&&x.ph===3?' <span class="live">●</span>':''}</td><td>${x.ph===3?'Three':'Single'}</td><td class="n">${fmt(x.kw,1)}</td><td class="n">${fmt(x.a480,1)}</td><td class="n">${fmt(x.a208,1)}${x.ph===1?' <small>@240</small>':''}</td></tr>`).join('')}
+document.querySelectorAll('#cat th button').forEach(b=>b.addEventListener('click',()=>{if(key===b.dataset.k)dir=-dir;else{key=b.dataset.k;dir=1}render()}));
+document.querySelectorAll('.filters button').forEach(b=>b.addEventListener('click',()=>{flt=b.dataset.f;document.querySelectorAll('.filters button').forEach(x=>x.setAttribute('aria-pressed',x===b));render()}));
+render();
+}
+</script>
+</body>
+</html>

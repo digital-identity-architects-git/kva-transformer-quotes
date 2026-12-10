@@ -17,6 +17,17 @@ FRESH = ('  <script data-fresh>(function(){var b="__BUILD__";if(b.charAt(0)==="_
          'fetch("/version.txt",{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(v){v=v.trim();'
          'var k="kvaReload"+v;if(v&&v!==b&&!sessionStorage.getItem(k)){sessionStorage.setItem(k,"1");location.reload();}})'
          '.catch(function(){})})();</script>\n')
+# Sitewide head tags: placed right after <head> on every page, rewritten on each run.
+# Edit this block to change tracking everywhere at once.
+HEAD_TAGS = (
+    '  <!-- site-head:start -->\n'
+    '  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TBL6HNBX"></script>\n'
+    '  <script>\n'
+    '    window.dataLayer = window.dataLayer || [];\n'
+    '    function gtag(){dataLayer.push(arguments);}\n'
+    "    gtag('js', new Date());\n"
+    '  </script>\n'
+    '  <!-- site-head:end -->\n')
 FOOTER = [
     ("/", "Home"), ("/sizes/", "Transformer Sizes"), ("/sizes/75-kva-transformer/", "75 kVA Transformer"),
     ("/sizes/500-kva-transformer/", "500 kVA Transformer"), ("/about.html", "About"), ("/contact.html", "Contact"),
@@ -48,5 +59,7 @@ for p in list(pages()) + [Path("scripts/sitemap-page.html")]:
     out = re.sub(r'(<nav class="footer-links" aria-label="Footer">\n).*?(\n    </nav>)', lambda m: m.group(1) + foot + m.group(2), out, count=1, flags=re.S)
     out = re.sub(r'  <script data-fresh>.*?</script>\n', '', out)
     out = out.replace("</head>", FRESH + "</head>", 1)
+    out = re.sub(r'  <!-- site-head:start -->.*?<!-- site-head:end -->\n', '', out, flags=re.S)
+    out = re.sub(r'(<meta charset="UTF-8">\n)', lambda m: m.group(1) + HEAD_TAGS, out, count=1)
     if out != src:
         p.write_text(out, encoding="utf-8"); print("updated", p)

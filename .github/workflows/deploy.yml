@@ -79,6 +79,30 @@ jobs:
           done
           grep -rho --include='*.html' --exclude-dir=reports --exclude-dir=scripts 'assets/[a-z-]*\.\(css\|js\)?v=[0-9a-f]*' . | sort | uniq -c
 
+      - name: Back up the server's HTML before uploading
+        env:
+          SG_HOST: ${{ secrets.SG_HOST }}
+          SG_USER: ${{ secrets.SG_USER }}
+          SG_PORT: ${{ secrets.SG_PORT || '18765' }}
+          SG_PATH: ${{ secrets.SG_PATH || 'www/kva-transformer-quotes.com/public_html/' }}
+        run: |
+          # Pages edited directly on the server (File Manager, another tool) are kept as a workflow
+          # artifact for 30 days, so a deploy never silently loses someone's work.
+          mkdir -p /tmp/server-html
+          rsync -rt --include='*/' --include='*.html' --exclude='reports/' --exclude='*' --prune-empty-dirs \
+            -e "ssh -i $HOME/.ssh/sg_key -p $SG_PORT -o StrictHostKeyChecking=accept-new -o BatchMode=yes -o IdentitiesOnly=yes" \
+            "$SG_USER@$SG_HOST:$SG_PATH" /tmp/server-html/ || echo "::warning::Could not back up server HTML"
+          echo "Server pages that differ from this commit:"
+          (cd /tmp/server-html && find . -name '*.html' | while read -r f; do [ -f "$GITHUB_WORKSPACE/$f" ] && ! cmp -s "$f" "$GITHUB_WORKSPACE/$f" && echo "  $f"; done) || true
+
+      - name: Save server HTML backup
+        uses: actions/upload-artifact@v4
+        with:
+          name: server-html-before-deploy
+          path: /tmp/server-html
+          retention-days: 30
+          if-no-files-found: ignore
+
       - name: Upload site with rsync
         env:
           SG_HOST: ${{ secrets.SG_HOST }}
@@ -87,8 +111,11 @@ jobs:
           SG_PATH: ${{ secrets.SG_PATH || 'www/kva-transformer-quotes.com/public_html/' }}
         run: |
           # No --delete: files SiteGround manages (.htaccess, .well-known, etc.) are left alone.
+          # deploy-hold.txt lists paths that must not be overwritten this deploy (one per line).
+          touch deploy-hold.txt
           rsync -rlvz --checksum \
             --exclude '.git*' --exclude '.github/' --exclude 'README.md' --exclude 'reports/' --exclude 'scripts/' \
+            --exclude 'deploy-hold.txt' --exclude-from=deploy-hold.txt \
             -e "ssh -i $HOME/.ssh/sg_key -p $SG_PORT -o StrictHostKeyChecking=accept-new -o BatchMode=yes -o IdentitiesOnly=yes" \
             ./ "$SG_USER@$SG_HOST:$SG_PATH"
 

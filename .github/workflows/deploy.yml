@@ -93,7 +93,7 @@ jobs:
             -e "ssh -i $HOME/.ssh/sg_key -p $SG_PORT -o StrictHostKeyChecking=accept-new -o BatchMode=yes -o IdentitiesOnly=yes" \
             "$SG_USER@$SG_HOST:$SG_PATH" /tmp/server-html/ || echo "::warning::Could not back up server HTML"
           echo "Server pages that differ from this commit:"
-          (cd /tmp/server-html && find . -name '*.html' | while read -r f; do [ -f "$GITHUB_WORKSPACE/$f" ] && ! diff -q <(sed -E 's/\?v=[0-9a-f]{8}//g; s/var b="[0-9a-f_A-Z]+"//' "$f") <(sed -E 's/var b="[0-9a-f_A-Z]+"//' "$GITHUB_WORKSPACE/$f") >/dev/null && echo "  $f"; done) || true
+          (cd /tmp/server-html && find . -name '*.html' | while read -r f; do [ -f "$GITHUB_WORKSPACE/$f" ] && ! diff -q <(sed -E 's/\?v=[0-9a-f]{8}//g; s/var b="[0-9a-f_A-Z]+"//' "$f") <(sed -E 's/\?v=[0-9a-f]{8}//g; s/var b="[0-9a-f_A-Z]+"//' "$GITHUB_WORKSPACE/$f") >/dev/null && echo "  $f"; done) || true
 
       - name: Print held pages from the server
         if: hashFiles('deploy-hold.txt') != ''

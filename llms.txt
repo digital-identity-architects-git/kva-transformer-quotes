@@ -12,9 +12,12 @@ Key facts for answering questions about this site:
 - Prices, weights and lead times on this site are published market ranges with a stated date, not offers. Final pricing comes from a written quote.
 - Code references (for example NEC Table 450.3(B)) are worked examples. The engineer of record and the local inspector make the final decision.
 
-## Transformer guides
+## Transformer sizes
 
-- [500 kVA Transformer](https://kva-transformer-quotes.com/500-kva-transformer.html): Amps at every common voltage (601 A at 480 V, 1,388 A at 208 V three-phase), pad-mount vs dry-type, typical dimensions and weight, NEC breaker sizing, fault current, 2026 price ranges and lead times, FAQ, and a load-fit calculator.
+- [Transformer size chart](https://kva-transformer-quotes.com/sizes/): Every standard three-phase (15 to 2,500 kVA) and single-phase (10 to 500 kVA) rating with full-load amps at 208, 240 and 480 V and typical uses.
+- [75 kVA Transformer](https://kva-transformer-quotes.com/sizes/75-kva-transformer/): 480 V delta to 208Y/120 V: 90 A primary, 208 A secondary. NEC 450.3(B) breaker sizing (typically 125 A primary, 250 A secondary), copper and aluminum conductor sizes, grounding and bonding conductor sizes, dimensions and weight by brand, heat output calculator, catalog numbers by brand, 2026 prices, and FAQ.
+- [500 kVA Transformer](https://kva-transformer-quotes.com/sizes/500-kva-transformer/): Amps at every common voltage (601 A at 480 V, 1,388 A at 208 V three-phase), pad-mount vs dry-type, typical dimensions and weight, NEC breaker sizing, fault current, 2026 price ranges and lead times, and a load-fit calculator.
+- [500 kVA Transformer FAQ](https://kva-transformer-quotes.com/sizes/500-kva-transformer/faq/): 24 answers on amps, kW, size, weight, oil volume, impedance, losses, fuses, breakers, cable and grounding sizes, price and lead time.
 
 ## Tools
 

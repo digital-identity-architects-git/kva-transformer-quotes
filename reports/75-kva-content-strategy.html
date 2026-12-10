@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>75 kVA Content Strategy</title>
+<meta name="claude:search" content="A content strategy for the 75 kVA transformer topic: 455 keywords grouped into one deep hub page for electricians and seven branch pages, weighted by search volume and ad value. Includes a mind map, layout reasoning, page briefs, a question bank, an adjustable revenue model with per-lead pricing, a build order, maintenance and a searchable keyword table. Reads like an SEO content plan or keyword cluster map.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap">
+<style>
+/* VOICE: a consultant's strategy memo for an owner who wants high-dollar work; conclusion first, then evidence.
+   IDEA: a utility one-line drawing: one hub feeding branch circuits, each labelled with its load (searches) and value.
+   PICTURE: the mind map, drawn like a single-line diagram with the hub as the bus.
+   COLOUR and TYPE: the site's brand: navy ink, cyan support, orange for money and the build-first items; Inter.
+   LAYOUT: finding and key figures, mind map, ranked page plan, briefs, questions, model, schedule, upkeep, full keyword table. */
+:root{color-scheme:light dark;
+ --bg:light-dark(#ffffff,#0b1626);--soft:light-dark(#f4f7fb,#102036);--line:light-dark(#dfe6ef,#22364f);
+ --ink:light-dark(#0a223f,#e8eef6);--text:light-dark(#33445b,#bfcbdb);--muted:light-dark(#5f6f84,#8fa3bb);
+ --navy:light-dark(#0a223f,#1b3a5f);--cyan:light-dark(#1286b0,#4cc3ea);--orange:light-dark(#c8500c,#ff8a47);
+ --orange-soft:light-dark(#fff1e8,#3a2414);--cyan-soft:light-dark(#e6f5fb,#0f2f40)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+h1,h2,h3{color:var(--ink);line-height:1.12;margin:0 0 .4em;text-wrap:balance}
+h1{font-size:clamp(30px,4.6vw,50px);font-weight:800;letter-spacing:-.02em}
+h2{font-size:clamp(24px,3vw,34px);font-weight:800;letter-spacing:-.015em}
+h3{font-size:19px;font-weight:700}
+a{color:var(--cyan)}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.band.soft{background:var(--soft);border-block:1px solid var(--line)}
+.top{background:var(--navy);color:#d5e0ee}
+.top h1{color:#fff;max-width:20ch}
+.top .lede{font-size:18px;max-width:62ch;color:#c9d6e6}
+.brand{font-weight:800;color:#fff;letter-spacing:.02em;margin-bottom:18px;display:flex;gap:10px;align-items:center}
+.brand b{background:var(--orange);color:#fff;border-radius:6px;padding:2px 8px}
+.kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1px;background:rgba(255,255,255,.14);border-radius:12px;overflow:hidden;margin-top:28px}
+.kpis div{background:rgba(4,16,31,.55);padding:16px 18px}
+.kpis strong{display:block;color:#fff;font-size:clamp(22px,2.6vw,32px);font-weight:800;letter-spacing:-.02em;white-space:nowrap}
+.kpis strong.money{color:#ffb382}
+.kpis span{font-size:13.5px;color:#a9bdd6}
+.scroll{overflow-x:auto}
+nav.toc{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+nav.toc .scroll{display:flex;gap:4px;padding:8px max(5vw,16px);max-width:1240px;margin:0 auto}
+nav.toc a{flex:none;text-decoration:none;color:var(--text);font-weight:600;font-size:14px;padding:8px 12px;border-radius:8px}
+nav.toc a:hover{background:var(--soft);color:var(--ink)}
+@media(max-width:900px){nav.toc{position:static}}
+html{scroll-padding-top:72px}
+.lead2{font-size:17px;max-width:70ch}
+/* mind map */
+.map{margin:28px 0 0}
+.map svg{width:100%;height:auto;display:block;color:var(--ink)}
+.map .wire{stroke:var(--line);stroke-width:2.5}
+.map .wire.hot{stroke:var(--orange);stroke-width:3}
+.map .node{fill:var(--bg);stroke:var(--line);stroke-width:1.5}
+.map .node.c{stroke:var(--orange);stroke-width:2}
+.map .node.i{stroke:var(--cyan);stroke-width:2}
+.map .node.x{stroke-dasharray:6 5}
+.map .hubbox{fill:var(--navy);stroke:none}
+.map text{fill:currentColor;font-family:Inter,system-ui,sans-serif}
+.map .t{font-size:17px;font-weight:800}
+.map .n{font-size:13.5px;font-weight:700;fill:var(--orange)}
+.map .k{font-size:12.5px;fill:var(--muted)}
+.map .ht{fill:#fff;font-size:21px;font-weight:800}
+.map .hs{fill:#c9d6e6;font-size:13px}
+.map .hn{fill:#ffb382;font-size:14px;font-weight:700}
+.map .badge{font-size:11.5px;font-weight:800;fill:#fff}
+.map .bdg{fill:var(--orange)}
+.maplist{display:none}
+@media(max-width:700px){.map{display:none}.maplist{display:block}}
+.maplist li{margin-bottom:10px}
+.legend{display:flex;flex-wrap:wrap;gap:8px 22px;font-size:14px;color:var(--muted);margin-top:12px}
+.legend i{display:inline-block;width:22px;height:0;border-top:3px solid;vertical-align:middle;margin-right:6px}
+/* tables */
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{padding:11px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+thead th{font-size:13px;color:var(--muted);font-weight:700;border-bottom:2px solid var(--ink)}
+td.num,th.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+td strong{color:var(--ink)}
+tr.first td{background:var(--orange-soft)}
+.pill{display:inline-block;font-size:12.5px;font-weight:700;padding:2px 9px;border-radius:999px;white-space:nowrap}
+.p-c{background:var(--orange-soft);color:var(--orange)}.p-i{background:var(--cyan-soft);color:var(--cyan)}.p-l{background:var(--soft);color:var(--ink);border:1px solid var(--line)}
+.bar{height:8px;border-radius:9px;background:var(--soft);margin-top:6px;overflow:hidden}.bar i{display:block;height:100%;background:var(--orange);border-radius:9px}
+/* briefs */
+.briefs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:24px}
+.brief{border:1px solid var(--line);border-radius:14px;padding:22px;background:var(--bg)}
+.brief.go{border-color:var(--orange);box-shadow:0 0 0 3px var(--orange-soft)}
+.brief h3{margin-bottom:2px}
+.brief .url{font:600 13px/1.4 ui-monospace,Menlo,Consolas,monospace;color:var(--cyan);word-break:break-all}
+.brief dl{margin:14px 0 0;display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:8px 14px;font-size:14.5px}
+.brief dt{color:var(--muted);font-weight:600}
+.brief dd{margin:0}
+.brief .hs{font-size:14px;margin:0;padding-left:1.1em}
+.brief .stat{display:flex;gap:16px;flex-wrap:wrap;margin-top:8px;font-size:14px;color:var(--muted)}
+.brief .stat b{color:var(--ink)}
+@media(max-width:860px){.briefs{grid-template-columns:1fr}}
+@media(max-width:520px){.brief dl{grid-template-columns:1fr;gap:2px}.brief dd{margin-bottom:8px}}
+/* model */
+.model{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:28px;margin-top:22px;align-items:start}
+.inputs{display:grid;grid-template-columns:1fr 1fr;gap:12px 16px;border:1px solid var(--line);border-radius:14px;padding:20px;background:var(--bg)}
+.inputs label{font-size:14px;font-weight:600;color:var(--ink)}
+.inputs input{display:block;width:100%;margin-top:5px;font:inherit;font-size:16px;padding:10px 12px;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--ink);min-height:44px}
+.inputs input:focus{outline:3px solid var(--cyan-soft);border-color:var(--cyan)}
+.result{border-radius:14px;background:var(--navy);color:#cfdbea;padding:22px}
+.result .big{font-size:clamp(34px,5vw,52px);font-weight:800;color:#fff;letter-spacing:-.02em;line-height:1.05}
+.result .row{display:flex;gap:22px;flex-wrap:wrap;margin:10px 0 16px}
+.result .row b{display:block;color:#fff;font-size:22px}
+.result table{font-size:14px;color:#cfdbea}.result th,.result td{border-color:rgba(255,255,255,.14);padding:7px 8px}.result thead th{color:#9fb3cc;border-bottom-color:rgba(255,255,255,.4)}
+@media(max-width:860px){.model{grid-template-columns:1fr}}
+/* schedule + upkeep */
+.sched{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:12px}
+.sched li{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:16px;padding:16px 18px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}
+.sched .when{font-weight:800;color:var(--orange);white-space:nowrap}
+.sched strong{color:var(--ink)}
+@media(max-width:520px){.sched li{grid-template-columns:1fr;gap:2px}}
+.upkeep{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:22px}
+.upkeep div{border:1px solid var(--line);border-radius:12px;padding:18px;background:var(--bg)}
+.upkeep h3{font-size:17px}
+.upkeep ul{margin:0;padding-left:1.1em;font-size:14.5px}.upkeep li{margin-bottom:6px}
+@media(max-width:980px){.upkeep{grid-template-columns:1fr 1fr}}@media(max-width:560px){.upkeep{grid-template-columns:1fr}}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:28px}@media(max-width:820px){.two{grid-template-columns:1fr}}
+.note{font-size:14px;color:var(--muted)}
+.callout{border-left:4px solid var(--orange);background:var(--orange-soft);padding:14px 18px;border-radius:8px;margin:18px 0;color:var(--ink)}
+/* explorer */
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 12px}
+.filters button{font:inherit;font-size:14px;font-weight:600;padding:8px 13px;min-height:40px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--text);cursor:pointer}
+.filters button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.filters button:focus-visible,.inputs input:focus-visible{outline:3px solid var(--cyan)}
+#q{font:inherit;font-size:16px;padding:10px 14px;border:1px solid var(--line);border-radius:10px;width:min(420px,100%);background:var(--bg);color:var(--ink);min-height:44px}
+#kwcount{font-size:14px;color:var(--muted);margin:6px 0 10px}
+.kwtable{max-height:640px;overflow:auto;border:1px solid var(--line);border-radius:12px}
+.kwtable thead th{position:sticky;top:0;background:var(--bg)}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--muted);font-weight:600}.stack td:empty{display:none}.kwtable thead th{position:static}}
+footer{font-size:14px;color:var(--muted)}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head>
+<body>
+
+<header class="band top">
+  <div class="wrap">
+    <div class="brand"><b>kVA</b> Transformer Quotes &middot; 75 kVA strategy</div>
+    <h1>75 kVA is your biggest traffic prize. Win it with one deep hub built for electricians</h1>
+    <p class="lede">Your exports hold 455 unique 75 kVA keywords and 5,620 US searches a month, three times the 500 kVA volume. Unlike 500 kVA, these searchers are mostly electricians and contractors with one job: stepping 480 V down to 208Y/120 V. The new hub page answers their amps, breaker, wire and ground questions first, then turns that trust into quote requests.</p>
+    <div class="kpis">
+      <div><strong>455</strong><span>keywords (146 with volume)</span></div>
+      <div><strong>5,620</strong><span>US searches a month</span></div>
+      <div><strong class="money">$14,207</strong><span>monthly ad value ($9,134 at listed CPCs)</span></div>
+      <div><strong>56%</strong><span>of the volume goes to the hub page you now have</span></div>
+      <div><strong>$6.30</strong><span>top CPC: &ldquo;used 75 kva transformer for sale&rdquo;</span></div>
+    </div>
+  </div>
+</header>
+
+<nav class="toc" aria-label="Sections"><div class="scroll">
+  <a href="#map">Mind map</a><a href="#layout">Why this layout</a><a href="#plan">Page plan</a><a href="#briefs">Page briefs</a><a href="#questions">Questions</a><a href="#model">Revenue model</a><a href="#schedule">Build order</a><a href="#upkeep">Maintenance</a><a href="#decisions">Decisions</a><a href="#keywords">All keywords</a>
+</div></nav>
+
+<main>
+<section class="band" id="map">
+  <div class="wrap">
+    <h2>The 75 kVA topic: one deep hub and seven branches</h2>
+    <p class="lead2">The hub holds the three biggest intents: head terms, 480-to-208 configuration, and amps. Branches take the long tail once the hub ranks. Orange branches are buying intent, cyan branches are research intent, and the numbers in the badges are the build order.</p>
+    <figure class="map">
+      <svg viewBox="0 0 1200 780" role="img" aria-label="Mind map: the 75 kVA hub page, 3,130 searches and $8,238 a month, connects to seven pages: brands, price and used, breaker-wire-ground calculator, Spanish, dimensions and heat, step-up and special, and pad and pole-mount. International keywords are excluded.">
+        <g>
+          <line class="wire hot" x1="600" y1="380" x2="230" y2="140"/>
+          <line class="wire hot" x1="600" y1="380" x2="970" y2="140"/>
+          <line class="wire" x1="600" y1="380" x2="1040" y2="400"/>
+          <line class="wire" x1="600" y1="380" x2="970" y2="650"/>
+          <line class="wire" x1="600" y1="380" x2="600" y2="690"/>
+          <line class="wire" x1="600" y1="380" x2="230" y2="650"/>
+          <line class="wire" x1="600" y1="380" x2="160" y2="400"/>
+          <line class="wire" x1="600" y1="380" x2="600" y2="70" stroke-dasharray="6 6"/>
+        </g>
+        <rect class="hubbox" x="420" y="262" width="360" height="236" rx="18"/>
+        <text class="ht" x="600" y="300" text-anchor="middle">75 kVA Transformer hub</text>
+        <text class="hn" x="600" y="324" text-anchor="middle">3,130 searches &#183; $8,238/mo &#183; built</text>
+        <text class="hs" x="450" y="360">Head terms</text><text class="hs" x="750" y="360" text-anchor="end">1,620</text>
+        <text class="hs" x="450" y="384">480 to 208 &amp; configuration</text><text class="hs" x="750" y="384" text-anchor="end">810</text>
+        <text class="hs" x="450" y="408">Amps &amp; current</text><text class="hs" x="750" y="408" text-anchor="end">700</text>
+        <text class="hs" x="450" y="432">+ summaries of every branch</text><text class="hs" x="750" y="432" text-anchor="end">&#8594;</text>
+        <text class="hs" x="450" y="456">Tools: load fit, amps, AIC, heat</text>
+        <text class="hs" x="450" y="480" opacity=".8">165 keywords &#183; 10 FAQs live</text>
+
+        <g><rect class="node c" x="80" y="70" width="300" height="140" rx="14"/>
+          <circle class="bdg" cx="352" cy="96" r="15"/><text class="badge" x="352" y="100" text-anchor="middle">2</text>
+          <text class="t" x="100" y="102">Price, used &amp; rental</text><text class="n" x="100" y="126">320 searches &#183; $815/mo</text>
+          <text class="k" x="100" y="152">used for sale ($6.30) &#183; price &#183; cost</text><text class="k" x="100" y="172">rental &#183; for sale &#183; refurbished</text><text class="k" x="100" y="192">31 keywords</text></g>
+        <g><rect class="node c" x="820" y="70" width="300" height="140" rx="14"/>
+          <circle class="bdg" cx="1092" cy="96" r="15"/><text class="badge" x="1092" y="100" text-anchor="middle">1</text>
+          <text class="t" x="840" y="102">Brands &amp; catalog #s</text><text class="n" x="840" y="126">560 searches &#183; $1,321/mo</text>
+          <text class="k" x="840" y="152">square d (110) &#183; eaton &#183; siemens</text><text class="k" x="840" y="172">hammond ($3.26) &#183; acme &#183; ge &#183; isolation</text><text class="k" x="840" y="192">53 keywords</text></g>
+        <g><rect class="node i" x="900" y="330" width="280" height="140" rx="14"/>
+          <circle class="bdg" cx="1152" cy="356" r="15"/><text class="badge" x="1152" y="360" text-anchor="middle">3</text>
+          <text class="t" x="920" y="362">Breaker, wire &amp; ground</text><text class="n" x="920" y="386">350 searches &#183; $875/mo</text>
+          <text class="k" x="920" y="412">breaker &#183; wire &#183; fuse &#183; ground</text><text class="k" x="920" y="432">bonding jumper &#183; panel size</text><text class="k" x="920" y="452">48 keywords &#183; calculator page</text></g>
+        <g><rect class="node i" x="820" y="580" width="300" height="140" rx="14"/>
+          <circle class="bdg" cx="1092" cy="606" r="15"/><text class="badge" x="1092" y="610" text-anchor="middle">5</text>
+          <text class="t" x="840" y="612">Dimensions, weight, heat</text><text class="n" x="840" y="636">460 searches &#183; $674/mo</text>
+          <text class="k" x="840" y="662">dimensions (170) &#183; weight (90)</text><text class="k" x="840" y="682">heat &#183; wall mount &#183; clearance</text><text class="k" x="840" y="702">32 keywords</text></g>
+        <g><rect class="node c" x="460" y="620" width="280" height="140" rx="14"/>
+          <circle class="bdg" cx="712" cy="646" r="15"/><text class="badge" x="712" y="650" text-anchor="middle">6</text>
+          <text class="t" x="480" y="652">Step-up &amp; special</text><text class="n" x="480" y="676">120 searches &#183; $416/mo</text>
+          <text class="k" x="480" y="702">step up ($3.92) &#183; 208 to 480</text><text class="k" x="480" y="722">buck-boost &#183; 600 V &#183; K-13</text><text class="k" x="480" y="742">9 keywords</text></g>
+        <g><rect class="node c" x="80" y="580" width="300" height="140" rx="14"/>
+          <circle class="bdg" cx="352" cy="606" r="15"/><text class="badge" x="352" y="610" text-anchor="middle">4</text>
+          <text class="t" x="100" y="612">Spanish (es)</text><text class="n" x="100" y="636">610 searches &#183; $1,525/mo</text>
+          <text class="k" x="100" y="662">transformador 75 kva &#183; cuanto cuesta</text><text class="k" x="100" y="682">amperaje &#183; peso &#183; cuantas casas</text><text class="k" x="100" y="702">79 keywords</text></g>
+        <g><rect class="node c" x="20" y="330" width="280" height="140" rx="14"/>
+          <circle class="bdg" cx="272" cy="356" r="15"/><text class="badge" x="272" y="360" text-anchor="middle">7</text>
+          <text class="t" x="40" y="362">Pad &amp; pole-mount</text><text class="n" x="40" y="386">70 searches &#183; $343/mo</text>
+          <text class="k" x="40" y="412">pad mounted ($5.11) &#183; pole</text><text class="k" x="40" y="432">oil filled &#183; NEMA 3R outdoor</text><text class="k" x="40" y="452">27 keywords</text></g>
+        <g><rect class="node x" x="470" y="20" width="260" height="76" rx="12"/>
+          <text class="t" x="600" y="50" text-anchor="middle" style="font-size:15px">International: excluded</text>
+          <text class="k" x="600" y="74" text-anchor="middle">11 keywords &#183; 10/mo</text></g>
+      </svg>
+      <div class="legend"><span><i style="border-color:var(--orange)"></i>buying intent</span><span><i style="border-color:var(--cyan)"></i>research intent</span><span><i style="border-color:var(--line);border-top-style:dashed"></i>not targeted</span><span>Numbers in badges are the build order</span></div>
+    </figure>
+    <ul class="maplist">
+      <li><strong>Hub: 75 kVA Transformer</strong> (built). 3,130 searches, $8,238/mo. Head terms, 480 to 208, amps, plus summaries of every branch.</li>
+      <li><strong>1. Brands &amp; catalog numbers</strong>: 560 searches, $1,321/mo. Square D, Eaton, Siemens, Hammond.</li>
+      <li><strong>2. Price, used &amp; rental</strong>: 320 searches, $815/mo. Used for sale ($6.30).</li>
+      <li><strong>3. Breaker, wire &amp; ground calculator</strong>: 350 searches, $875/mo.</li>
+      <li><strong>4. Spanish</strong>: 610 searches, $1,525/mo.</li>
+      <li><strong>5. Dimensions, weight &amp; heat</strong>: 460 searches, $674/mo.</li>
+      <li><strong>6. Step-up &amp; special</strong>: 120 searches, $416/mo.</li>
+      <li><strong>7. Pad &amp; pole-mount</strong>: 70 searches, $343/mo.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="band soft" id="layout">
+  <div class="wrap">
+    <h2>Why the 75 kVA page is laid out differently from the 500 kVA page</h2>
+    <p class="lead2">500 kVA buyers are owners and engineers comparing a $25,000 purchase. 75 kVA searchers are mostly electricians on a job site with a code question. The layout follows that difference.</p>
+    <div class="scroll"><table class="stack">
+      <thead><tr><th>Decision</th><th>500 kVA page</th><th>75 kVA page</th><th>Why</th></tr></thead>
+      <tbody>
+        <tr><td><strong>What comes first</strong></td><td>Benefits, then load check</td><td>An 8-number answer strip, then amps, then breaker, wire and ground</td><td>The top intents are amps (700), 480 to 208 (810) and sizing (350). Answer in the first screen and Google's quick answers and phone users get what they came for.</td></tr>
+        <tr><td><strong>Hero</strong></td><td>Two columns with an at-a-glance card</td><td>One column, with the numbers in a tappable strip below</td><td>No repeated numbers, and on a phone the answers appear one scroll sooner.</td></tr>
+        <tr><td><strong>Sizing table</strong></td><td>Breakers only</td><td>Breaker, Cu/Al wire, EGC, bonding jumper and GEC, each with its NEC table</td><td>No competitor puts all of it on one page. Forum threads split it across dozens of posts.</td></tr>
+        <tr><td><strong>Diagram</strong></td><td>Pad-mount footprint</td><td>Delta-wye wiring diagram (H1&ndash;H3, X0&ndash;X3, bonding jumper)</td><td>&ldquo;Wiring diagram&rdquo; and &ldquo;how to wire&rdquo; are real searches. The diagram is drawn in SVG: crisp, accessible and lightweight.</td></tr>
+        <tr><td><strong>Unique tools</strong></td><td>Load fit, amps, fault current</td><td>Same, plus heat output in BTU/hr and tons of cooling</td><td>Heat questions have no good answer on page 1 of Google.</td></tr>
+        <tr><td><strong>Brands</strong></td><td>None</td><td>Catalog-number table (Square D, Eaton, Acme, Hammond, SolaHD)</td><td>Brand searches are 560 a month. Replacement buyers search by catalog number.</td></tr>
+        <tr><td><strong>Benefits section</strong></td><td>First</td><td>After the technical sections</td><td>Electricians don't need persuading that 75 kVA is useful. The benefits section serves the owners who arrive later.</td></tr>
+        <tr><td><strong>Form</strong></td><td>Pad-mount default</td><td>Dry-type default, with a used/rental option and a nameplate-photo prompt</td><td>Matches the real job: replacement or tenant fit-out, often urgent.</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+</section>
+
+<section class="band" id="plan">
+  <div class="wrap">
+    <h2>Revenue-weighted page plan</h2>
+    <p class="lead2">Ad value is searches &times; CPC. Where your export shows no CPC, I used the median CPC of that keyword's cluster. Spanish ranks high on value, but its CPC is all imputed, so it waits behind the buying pages and needs someone who can answer leads in Spanish.</p>
+    <div class="scroll">
+    <table class="stack">
+      <thead><tr><th>Build</th><th>Page</th><th>Target URL</th><th class="num">Keywords</th><th class="num">Searches/mo</th><th class="num">Top CPC</th><th class="num">Ad value/mo</th><th>Intent</th><th>Status</th></tr></thead>
+      <tbody id="plan-rows"></tbody>
+    </table>
+    </div>
+  </div>
+</section>
+
+<section class="band soft" id="briefs">
+  <div class="wrap">
+    <h2>Page briefs</h2>
+    <p class="lead2">Every page follows your SEO rules: the keyword goes in the H1, the benefits H2, the &ldquo;Why Choose Us&rdquo; H3 and the final-CTA H6, and in the first and last 150 words. Each page also gets one feature nobody else has, and a quote form preset for that page.</p>
+    <div class="briefs" id="brief-list"></div>
+  </div>
+</section>
+
+<section class="band" id="questions">
+  <div class="wrap">
+    <h2>Question bank: what people ask about 75 kVA, and where each answer lives</h2>
+    <p class="lead2">These come straight from your exports, with near-duplicates merged. Each question gets one home, so pages never compete with each other.</p>
+    <div class="scroll"><table class="stack"><thead><tr><th>Question</th><th class="num">Searches</th><th>Home</th><th>Status</th></tr></thead><tbody id="q-rows"></tbody></table></div>
+  </div>
+</section>
+
+<section class="band soft" id="model">
+  <div class="wrap">
+    <h2>What the 75 kVA cluster could earn</h2>
+    <p class="lead2">This is a model, not a forecast. 75 kVA brings lots of leads at small order sizes. A typical order is $3,000&ndash;$9,000 (often two or three units), so a percentage fee earns less per deal than on 500 kVA. Try a flat fee per lead below, which suits this size better.</p>
+    <div class="model">
+      <form class="inputs" id="mform">
+        <label>Share of searches you win (%)<input id="m-cap" type="number" inputmode="decimal" value="20" min="0" max="100"></label>
+        <label>Leads that close (%)<input id="m-close" type="number" inputmode="decimal" value="25" min="0" max="100"></label>
+        <label>Average order ($)<input id="m-deal" type="number" inputmode="decimal" value="6000" min="0"></label>
+        <label>Referral fee on closed orders (%)<input id="m-fee" type="number" inputmode="decimal" value="5" min="0" max="100"></label>
+        <label>Or: flat fee per lead ($)<input id="m-flat" type="number" inputmode="decimal" value="0" min="0"></label>
+        <label>Volume multiplier<input id="m-vol" type="number" inputmode="decimal" value="1" step="0.5" min="0"></label>
+        <p class="note" style="grid-column:1/-1;margin:0">Example: set the flat fee to $75 and the percentage fee to 0 to see a pay-per-lead deal with distributors.</p>
+      </form>
+      <div class="result" aria-live="polite">
+        <div class="note" style="color:#9fb3cc">Monthly referral revenue at maturity</div>
+        <div class="big" id="m-rev">$0</div>
+        <div class="row"><div><b id="m-visits">0</b>visits</div><div><b id="m-leads">0</b>leads</div><div><b id="m-deals">0</b>closed orders</div></div>
+        <div class="scroll"><table><thead><tr><th>Page</th><th class="num">Visits</th><th class="num">Conv.</th><th class="num">Leads</th><th class="num">$/mo</th></tr></thead><tbody id="m-rows"></tbody></table></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="schedule">
+  <div class="wrap">
+    <h2>Build order</h2>
+    <ol class="sched">
+      <li><span class="when">Done</span><div><strong>75 kVA hub</strong> at <code>/sizes/75-kva-transformer/</code>: quick-answer strip, amps, NEC breaker, wire and ground table, delta-wye diagram, load fit, dimensions, heat calculator, other 75 kVA types, price, catalog numbers, 10 FAQs and the quote form. Plus the <code>/sizes/</code> size chart, which links every size.</div></li>
+      <li><span class="when">Now</span><div><strong>Upload the two 75 kVA images</strong> (prompts in the image doc), then submit <code>/sizes/75-kva-transformer/</code> in Search Console and request indexing.</div></li>
+      <li><span class="when">Next</span><div><strong>1. Brands and catalog numbers.</strong> A cross-reference finder: enter any catalog number, see its specs and equivalents, then &ldquo;quote this and equivalents.&rdquo;</div></li>
+      <li><span class="when">Then</span><div><strong>2. Price, used and rental.</strong> A dated price matrix (aluminum/copper &times; 150/115/80&deg;C &times; NEMA 2/3R), a used-unit checklist and a rental quote option.</div></li>
+      <li><span class="when">Then</span><div><strong>3. Breaker, wire and ground calculator</strong> for every 75 kVA configuration: 480&ndash;208Y, 480&ndash;240&Delta;, 600&ndash;208Y and single-phase, with conductor length and voltage drop.</div></li>
+      <li><span class="when">Later</span><div><strong>4. Spanish</strong> (once Spanish leads can be answered), <strong>5. Dimensions and heat</strong>, <strong>6. Step-up and special</strong>, <strong>7. Pad and pole-mount</strong> (possibly one cross-size pad-mount page shared with 500 kVA).</div></li>
+    </ol>
+  </div>
+</section>
+
+<section class="band soft" id="upkeep">
+  <div class="wrap">
+    <h2>Maintenance</h2>
+    <div class="upkeep">
+      <div><h3>Monthly</h3><ul><li>Search Console queries for <code>/sizes/75-kva-transformer/</code>. Promote rising questions into the FAQ, keeping it at 10.</li><li>Quote requests from this page, by type (dry, 3R, used, rental).</li><li>Rewrite the title on any top-5 query with CTR under 2%.</li></ul></div>
+      <div><h3>Quarterly</h3><ul><li>Re-check distributor prices and stock, and update the dated price ranges.</li><li>Verify each catalog number still exists, and add new DOE-compliant series.</li><li>Re-check the top 5 results and update the competitive report.</li></ul></div>
+      <div><h3>Yearly</h3><ul><li>NEC 2026 adoption: re-verify 450.3(B), 240.21(C), 250.30, 250.66, 250.102 and 250.122 table values.</li><li>DOE efficiency rule changes for low-voltage dry-types.</li><li>Refresh the photos.</li></ul></div>
+      <div><h3>When news breaks</h3><ul><li>Copper or aluminum moves of more than 10%: update prices.</li><li>A manufacturer discontinues a series: update the cross-reference.</li><li>A new People Also Ask question: answer it on the page that owns it.</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="decisions">
+  <div class="wrap">
+    <h2>Decisions I need from you</h2>
+    <ol>
+      <li><strong>How you get paid on small orders.</strong> A 5% fee on a $6,000 order is $300. Many distributors prefer pay-per-lead ($50&ndash;$150). Which deal terms do you have, or want?</li>
+      <li><strong>Upload the images</strong>: <code>75kva-hero.webp</code> and <code>75kva-install.webp</code> in <code>public_html/assets/img/</code>.</li>
+      <li><strong>Spanish leads</strong>: can you or a partner answer them? 610 searches a month are waiting.</li>
+      <li><strong>Brand names</strong>: OK to keep the catalog cross-reference with the not-affiliated disclaimer?</li>
+      <li><strong>Reviewer</strong>: a licensed electrician or PE named on the sizing table would be a strong trust signal for this audience.</li>
+    </ol>
+  </div>
+</section>
+
+<section class="band soft" id="keywords">
+  <div class="wrap">
+    <h2>Every 75 kVA keyword and the page that owns it</h2>
+    <div class="filters" id="filters" role="group" aria-label="Filter by page"></div>
+    <input id="q" type="search" placeholder="Search keywords" aria-label="Search keywords">
+    <p id="kwcount"></p>
+    <div class="kwtable"><table class="stack"><thead><tr><th>Keyword</th><th class="num">Searches</th><th class="num">CPC</th><th>Topic</th><th>Owning page</th></tr></thead><tbody id="kw-rows"></tbody></table></div>
+  </div>
+</section>
+</main>
+
+<footer class="band"><div class="wrap">Sources: your four keyword exports (US, December 9, 2026), deduplicated to 455 unique 75 kVA phrases. CPC is taken from the exports, and blanks are filled with the cluster median. Ad value is the cost to buy the same clicks, not revenue. Revenue figures come from the editable model above.</div></footer>
+
+<script>
+{
+const KW=[["75 kva transformer",1000,2.88,"hub","Head terms",2880.0],["transformer 75 kva",480,2.9,"hub","Head terms",1392.0],["75 kva transformer amps",260,1.49,"hub","Amps & current",387.4],["75 kva transformer dimensions",170,1.46,"dims","Dimensions, weight & heat",248.2],["75 kva - 480-208y/120 volt 3 phase transformer",110,0.0,"hub","480 to 208 & configuration",294.8],["75 kva transformer 480 to 208",110,3.1,"hub","480 to 208 & configuration",341.0],["75 kva transformer 480 to 208 amps",110,3.22,"hub","Amps & current",354.2],["75 kva transformer amperage",110,1.49,"hub","Amps & current",163.9],["75 kva transformer price",110,2.08,"price","Price, used & rental",228.8],["square d 75 kva transformer",110,2.33,"brand","Brands",256.3],["75 kva transformer 480v primary to 120 208v secondary 3ph",90,4.14,"hub","480 to 208 & configuration",372.6],["75 kva transformer weight",90,0.0,"dims","Dimensions, weight & heat",131.4],["75 kva transformer 480 208",70,2.8,"hub","480 to 208 & configuration",196.0],["75 kva transformer cost",70,2.08,"price","Price, used & rental",145.6],["75 kva transformador",50,0.0,"es","Spanish",125.0],["75 kva transformer square d",50,2.33,"brand","Brands",116.5],["75 kva 3 phase transformer",40,2.29,"hub","480 to 208 & configuration",91.6],["75 kva pad mounted transformer",40,5.11,"pad","Pad & pole-mount",204.4],["75 kva transformer 480 to 208 3 phase",40,3.17,"hub","480 to 208 & configuration",126.8],["75 kva transformer rental",40,0.0,"price","Price, used & rental",90.4],["transformador 75 kva",40,0.0,"es","Spanish",100.0],["75 kva square d transformer",30,2.14,"brand","Brands",64.2],["75 kva transformer 3 phase",30,2.29,"hub","480 to 208 & configuration",68.7],["75 kva transformer 480v primary to 120/208v secondary 3ph",30,2.79,"hub","480 to 208 & configuration",83.7],["75 kva transformer size",30,1.6,"dims","Dimensions, weight & heat",48.0],["eaton 75 kva transformer",30,0.0,"brand","Brands",69.6],["how many amps can a 75 kva transformer handle",20,0.0,"hub","Amps & current",33.8],["how many amps does a 75 kva transformer put out",20,0.0,"hub","Amps & current",33.8],["how many amps is a 75 kva transformer",20,0.0,"hub","Amps & current",33.8],["how many amps is a 75 kva transformer good for",20,0.0,"hub","Amps & current",33.8],["how much does a 75 kva transformer weigh",20,0.0,"dims","Dimensions, weight & heat",29.2],["how much does a 75 kva transformer weight",20,0.0,"dims","Dimensions, weight & heat",29.2],["how much heat does a 75 kva transformer give off",20,0.0,"dims","Dimensions, weight & heat",29.2],["how to wire a 75 kva transformer",20,0.0,"wire","Breaker, wire & ground",50.0],["what size breaker to feed a 75 kva transformer",20,0.0,"wire","Breaker, wire & ground",50.0],["what size wire for 75 kva transformer",20,0.0,"wire","Breaker, wire & ground",50.0],["3 phase 75 kva transformer",20,2.79,"hub","480 to 208 & configuration",55.8],["75 kva 480 to 208 transformer",20,0.0,"hub","480 to 208 & configuration",53.6],["75 kva 480 to 208/120 transformer",20,1.73,"hub","480 to 208 & configuration",34.6],["75 kva 480v transformer",20,2.57,"hub","480 to 208 & configuration",51.4],["75 kva 600v transformer",20,0.0,"hub","480 to 208 & configuration",53.6],["75 kva buck boost transformer",20,2.55,"special","Step-up & special",51.0],["75 kva dry type transformer",20,2.42,"hub","Head terms",48.4],["75 kva dry type transformer dimensions",20,0.0,"dims","Dimensions, weight & heat",29.2],["75 kva isolation transformer",20,3.4,"brand","Brands",68.0],["75 kva pole mounted transformer",20,4.45,"pad","Pad & pole-mount",89.0],["75 kva single phase transformer",20,0.0,"hub","480 to 208 & configuration",53.6],["75 kva step down transformer",20,2.53,"hub","480 to 208 & configuration",50.6],["75 kva step up transformer",20,3.92,"special","Step-up & special",78.4],["75 kva transformer 208 to 480",20,3.57,"special","Step-up & special",71.4],["75 kva transformer 480 208 amperage",20,0.0,"hub","Amps & current",33.8],["75 kva transformer 480 to 240",20,2.51,"hub","480 to 208 & configuration",50.2],["75 kva transformer 480 to 240 3ph",20,2.35,"hub","480 to 208 & configuration",47.0],["75 kva transformer 600v",20,0.0,"hub","480 to 208 & configuration",53.6],["75 kva transformer 600v to 208v",20,0.0,"hub","480 to 208 & configuration",53.6],["75 kva transformer 600v to 480v",20,0.0,"special","Step-up & special",71.7],["75 kva transformer amp rating",20,0.0,"hub","Amps & current",33.8],["75 kva transformer amps 480",20,1.89,"hub","Amps & current",37.8],["75 kva transformer bonding jumper size",20,0.0,"wire","Breaker, wire & ground",50.0],["75 kva transformer breaker size",20,0.0,"wire","Breaker, wire & ground",50.0],["75 kva transformer building steel ground size",20,0.0,"wire","Breaker, wire & ground",50.0],["75 kva transformer calculations",20,0.0,"hub","Head terms",53.0],["75 kva transformer clearance requirements",20,0.0,"dims","Dimensions, weight & heat",29.2],["75 kva transformer dimensions eaton",20,0.0,"brand","Brands",46.4],["75 kva transformer dimensions square d",20,0.0,"brand","Brands",46.4],["75 kva transformer eaton",20,0.0,"brand","Brands",46.4],["75 kva transformer feeder size",20,0.0,"wire","Breaker, wire & ground",50.0],["75 kva transformer for sale",20,2.44,"price","Price, used & rental",48.8],["75 kva transformer ground size",20,0.0,"wire","Breaker, wire & ground",50.0],["75 kva transformer heat load",20,0.0,"dims","Dimensions, weight & heat",29.2],["75 kva transformer impedance",20,0.0,"hub","Head terms",53.0],["75 kva transformer output amps",20,0.0,"hub","Amps & current",33.8],["75 kva transformer primary amps",20,0.0,"hub","Amps & current",33.8],["75 kva transformer primary and secondary amps",20,0.0,"hub","Amps & current",33.8],["75 kva transformer primary breaker size",20,0.0,"wire","Breaker, wire & ground",50.0],["75 kva transformer primary wire size",20,0.0,"wire","Breaker, wire & ground",50.0],["75 kva transformer rating",20,0.0,"hub","Head terms",53.0],["75 kva transformer secondary amps",20,0.0,"hub","Amps & current",33.8],["75 kva transformer secondary wire size",20,0.0,"wire","Breaker, wire & ground",50.0],["75 kva transformer single phase",20,0.0,"hub","480 to 208 & configuration",53.6],["75 kva transformer specifications",20,0.0,"hub","Head terms",53.0],["75 kva transformer specs",20,0.0,"hub","Head terms",53.0],["75 kva transformer used",20,4.47,"price","Price, used & rental",89.4],["75 kva transformer wall mount",20,0.0,"dims","Dimensions, weight & heat",29.2],["75 kva transformer wall mount bracket",20,0.0,"dims","Dimensions, weight & heat",29.2],["75 kva transformer wire size",20,0.0,"wire","Breaker, wire & ground",50.0],["75 kva transformer wiring",20,0.0,"hub","480 to 208 & configuration",53.6],["75 kva transformer wiring diagram",20,0.0,"hub","480 to 208 & configuration",53.6],["acme 75 kva transformer",20,0.0,"brand","Brands",46.4],["amperaje de un transformador de 75 kva",20,0.0,"es","Spanish",50.0],["breaker size for 75 kva transformer",20,0.0,"wire","Breaker, wire & ground",50.0],["como instalar un transformador de 75 kva",20,0.0,"es","Spanish",50.0],["cuantas casas alimenta un transformador de 75 kva",20,0.0,"es","Spanish",50.0],["cuanto cuesta un transformador de 75 kva",20,0.0,"es","Spanish",50.0],["cuanto pesa un transformador de 75 kva",20,0.0,"es","Spanish",50.0],["cuantos amperes da un transformador de 75 kva",20,0.0,"es","Spanish",50.0],["cutler hammer 75 kva transformer",20,0.0,"brand","Brands",46.4],["eaton 75 kva dry type transformer",20,0.0,"brand","Brands",46.4],["eaton 75 kva transformer dimensions",20,0.0,"brand","Brands",46.4],["fuse size for 75 kva transformer",20,0.0,"wire","Breaker, wire & ground",50.0],["fusible para transformador de 75 kva",20,0.0,"es","Spanish",50.0],["ge 75 kva transformer",20,2.31,"brand","Brands",46.2],["ge 75 kva transformer dimensions",20,0.0,"brand","Brands",46.4],["ground size for 75 kva transformer",20,0.0,"wire","Breaker, wire & ground",50.0],["grounding 75 kva transformer",20,0.0,"wire","Breaker, wire & ground",50.0],["hammond 75 kva transformer",20,3.26,"brand","Brands",65.2],["precio de transformador de 75 kva",20,0.0,"es","Spanish",50.0],["secondary wire size for 75 kva transformer",20,0.0,"wire","Breaker, wire & ground",50.0],["siemens 75 kva transformer",20,1.94,"brand","Brands",38.8],["siemens 75 kva transformer dimensions",20,0.0,"brand","Brands",46.4],["square d 75 kva dry type transformer",20,0.0,"brand","Brands",46.4],["square d 75 kva transformer 480 to 208",20,1.97,"brand","Brands",39.4],["square d 75 kva transformer dimensions",20,0.0,"brand","Brands",46.4],["square d 75 kva transformer wiring diagram",20,0.0,"brand","Brands",46.4],["step up transformer 208 to 480 75 kva",20,3.6,"special","Step-up & special",72.0],["step up transformer 240 to 480 75 kva",20,0.0,"special","Step-up & special",71.7],["transformador 75 kva precio",20,0.0,"es","Spanish",50.0],["transformador 75 kva tipo poste",20,0.0,"es","Spanish",50.0],["transformador 75 kva trifasico",20,0.0,"es","Spanish",50.0],["transformador 75 kva trif\u00e1sico",20,0.0,"es","Spanish",50.0],["transformador de 75 kva",20,0.0,"es","Spanish",50.0],["transformador de 75 kva monofasico",20,0.0,"es","Spanish",50.0],["transformador de 75 kva trifasico",20,0.0,"es","Spanish",50.0],["transformador de 75 kva trif\u00e1sico",20,0.0,"es","Spanish",50.0],["transformador monofasico 75 kva",20,0.0,"es","Spanish",50.0],["transformador pad mounted 75 kva",20,0.0,"es","Spanish",50.0],["transformador seco 75 kva",20,0.0,"es","Spanish",50.0],["transformador square d 75 kva",20,0.0,"es","Spanish",50.0],["transformador trifasico 75 kva",20,0.0,"es","Spanish",50.0],["transformador trifasico 75 kva precio",20,0.0,"es","Spanish",50.0],["transformador trif\u00e1sico 75 kva",20,0.0,"es","Spanish",50.0],["transformador trif\u00e1sico de 75 kva",20,0.0,"es","Spanish",50.0],["un transformador de 75 kva para cuantas casas alimenta",20,0.0,"es","Spanish",50.0],["used 75 kva transformer",20,0.0,"price","Price, used & rental",45.2],["used 75 kva transformer for sale",20,6.3,"price","Price, used & rental",126.0],["480v to 120/240v 75 kva transformer commercial price 2024 2025",10,0.0,"price","Price, used & rental",22.6],["75 kva dry type transformer factory",10,0.0,"hub","Head terms",26.5],["75 kva dry-type transformer",10,2.42,"hub","Head terms",24.2],["75 kva pad mount transformer",10,4.94,"pad","Pad & pole-mount",49.4],["75 kva transformer 480 to 240 single phase",10,0.0,"hub","480 to 208 & configuration",26.8],["75 kva transformers",10,2.44,"intl","International",24.4],["transformador de 75 kva cuantos amperios aguanta",10,0.0,"es","Spanish",25.0],["transformador seco 75 kva precio",10,0.0,"es","Spanish",25.0],["transformer 75 kva price",10,1.82,"price","Price, used & rental",18.2],["weight of 75 kva transformer",10,1.3,"dims","Dimensions, weight & heat",13.0],["wire size for 75 kva transformer",10,0.0,"wire","Breaker, wire & ground",25.0],["a transformer rated 75 kva is installed on a mezzanine",0,0.0,"dims","Dimensions, weight & heat",0.0],["can a 60 kw generator fire a 75 kva transformer",0,0.0,"hub","Amps & current",0.0],["can you hang a 75 kva transformer",0,0.0,"dims","Dimensions, weight & heat",0.0],["how many amps can a 75 kva transformer",0,0.0,"hub","Amps & current",0.0],["how many amps does 75 kva transformer use",0,0.0,"hub","Amps & current",0.0],["how many amps for 75 kva transformer",0,0.0,"hub","Amps & current",0.0],["how many amps is 75 kva transformer good for",0,0.0,"hub","Amps & current",0.0],["how many amps to feed a 75 kva transformer",0,0.0,"hub","Amps & current",0.0],["how many watts is a 75 kva transformer",0,0.0,"hub","Amps & current",0.0],["how much current can 75 kva transformer put out",0,0.0,"hub","Amps & current",0.0],["how much does a 75 kva transformer cost",0,0.0,"price","Price, used & rental",0.0],["how much heat does a 75 kva transformer produce",0,0.0,"dims","Dimensions, weight & heat",0.0],["how much heat will a 75 kva transformer",0,0.0,"dims","Dimensions, weight & heat",0.0],["how much is a 75 kva transformer",0,0.0,"price","Price, used & rental",0.0],["how much single phase load on a 75 kva transformer",0,0.0,"hub","Amps & current",0.0],["how to calculate 75 kva transformer",0,0.0,"hub","Head terms",0.0],["how to properly fuse a 75 kva transformer",0,0.0,"wire","Breaker, wire & ground",0.0],["how to properly use a 75 kva transformer",0,0.0,"hub","Head terms",0.0],["how to terminate 75 kva transformer",0,0.0,"hub","Head terms",0.0],["how to test a 75 kva transformer",0,0.0,"hub","Head terms",0.0],["what does a 75 kva transformer do",0,0.0,"hub","Head terms",0.0],["what does a 75 kva transformer weight",0,0.0,"dims","Dimensions, weight & heat",0.0],["what is a 75 kva transformer",0,0.0,"hub","Head terms",0.0],["what is a 75 kva transformer good for",0,0.0,"hub","Head terms",0.0],["what is secondary amps of a 75 kva transformer",0,0.0,"hub","Amps & current",0.0],["what is the primary current for a 75 kva transformer",0,0.0,"hub","Amps & current",0.0],["what size breaker for 75 kva transformer",0,0.0,"wire","Breaker, wire & ground",0.0],["what size breaker for a 75 kva transformer",0,0.0,"wire","Breaker, wire & ground",0.0],["what size disconnect for 75 kva transformer",0,0.0,"wire","Breaker, wire & ground",0.0],["what size fuse for a 75 kva transformer",0,0.0,"wire","Breaker, wire & ground",0.0],["what size ground for 75 kva transformer",0,0.0,"wire","Breaker, wire & ground",0.0],["what size ground for a 75 kva transformer",0,0.0,"wire","Breaker, wire & ground",0.0],["what size ground wire for a 75 kva transformer",0,0.0,"wire","Breaker, wire & ground",0.0],["what size panel for a 75 kva transformer",0,0.0,"wire","Breaker, wire & ground",0.0],["13.3 kv 75 kva transformer",0,0.0,"hub","Head terms",0.0],["13.3 kv 75 kva transformer grounding",0,0.0,"wire","Breaker, wire & ground",0.0],["208 to 230 75 kva transformer",0,0.0,"hub","480 to 208 & configuration",0.0],["208 to a 480v 75 kva transformer setup",0,0.0,"hub","480 to 208 & configuration",0.0],["208 y to 480 transformer nameplate 75 kva",0,0.0,"hub","480 to 208 & configuration",0.0],["3 phase 75 kva transformer current",0,0.0,"hub","Amps & current",0.0],["3 phase 75 kva transformer output",0,0.0,"hub","480 to 208 & configuration",0.0],["3 phase 75 kva transformer protection",0,0.0,"wire","Breaker, wire & ground",0.0],["3 phase step up transformer 240 to 480 75 kva",0,0.0,"special","Step-up & special",0.0],["3f1y075d16 siemens 75 kva three phase transformer",0,0.0,"brand","Brands",0.0],["3f1y075d16 siemens 75 kva transformer",0,0.0,"brand","Brands",0.0],["480 277v to 240 120v transformer 75 kva",0,0.0,"hub","480 to 208 & configuration",0.0],["480 to 208 step down transformer 75 kva",0,0.0,"hub","480 to 208 & configuration",0.0],["480 to 240 transformer 75 kva",0,0.0,"hub","480 to 208 & configuration",0.0],["480 volt 75 kva transformer primary wire size",0,0.0,"wire","Breaker, wire & ground",0.0],["480 volt single phase transformer 75 kva",0,0.0,"hub","480 to 208 & configuration",0.0],["480 volt to 380 volt transformer ge industrial 75 kva",0,0.0,"brand","Brands",0.0],["480 volt to 400 volt 75 kva transformer",0,0.0,"hub","480 to 208 & configuration",0.0],["480v 75 kva transformer",0,0.0,"hub","480 to 208 & configuration",0.0],["480v 75 kva transformer breaker size",0,0.0,"wire","Breaker, wire & ground",0.0],["500kva transformer vs 75 kva transformer",0,0.0,"hub","Head terms",0.0],["75 kva 3 phase 240 480v step up transformer used",0,0.0,"price","Price, used & rental",0.0],["75 kva 3 phase 480v-208y/120v delta wye dry type transformer",0,0.0,"hub","480 to 208 & configuration",0.0],["75 kva 3 phase transformer primary amps",0,0.0,"hub","Amps & current",0.0],["75 kva 3 phase transformer wiring diagram",0,0.0,"hub","480 to 208 & configuration",0.0],["75 kva 480 208 step down transformer",0,0.0,"hub","480 to 208 & configuration",0.0],["75 kva 480 208y 120 volt 3 phase transformer",0,0.0,"hub","480 to 208 & configuration",0.0],["75 kva 480 to 208 120 transformer",0,3.22,"hub","480 to 208 & configuration",0.0],["75 kva 480 to 208 3-phase step down transformer",0,0.0,"hub","480 to 208 & configuration",0.0],["75 kva 480 to 208 step down transformer",0,0.0,"hub","480 to 208 & configuration",0.0],["75 kva 480 volt to 380 volt transformer",0,0.0,"hub","480 to 208 & configuration",0.0],["75 kva 480 x 208-120 volt transformer",0,0.0,"hub","480 to 208 & configuration",0.0],["75 kva 480v transformer florida",0,0.0,"hub","480 to 208 & configuration",0.0],["75 kva 480v transformer surplus",0,0.0,"price","Price, used & rental",0.0],["75 kva 480x208-120 volt transformer",0,0.0,"hub","480 to 208 & configuration",0.0],["75 kva delta delta transformer",0,0.0,"hub","480 to 208 & configuration",0.0],["75 kva delta wye transformer",0,0.0,"hub","480 to 208 & configuration",0.0],["75 kva distribution transformer",0,0.0,"hub","Head terms",0.0],["75 kva dry type transformer china",0,0.0,"hub","Head terms",0.0],["75 kva dry type transformer factory china",0,0.0,"hub","Head terms",0.0],["75 kva dry type transformer manufacturer",0,0.0,"hub","Head terms",0.0],["75 kva dry type transformer manufacturer china",0,0.0,"hub","Head terms",0.0],["75 kva dry type transformer price",0,0.0,"price","Price, used & rental",0.0],["75 kva dry type transformer supplier",0,0.0,"hub","Head terms",0.0],["75 kva dry type transformer supplier china",0,0.0,"hub","Head terms",0.0],["75 kva dry type transformer weight",0,0.0,"dims","Dimensions, weight & heat",0.0],["75 kva grounding transformer",0,0.0,"wire","Breaker, wire & ground",0.0],["75 kva indoor transformer 480 208 120",0,0.0,"hub","480 to 208 & configuration",0.0],["75 kva k13 transformer",0,0.0,"special","Step-up & special",0.0],["75 kva lighting transformer",0,0.0,"hub","Head terms",0.0],["75 kva nema 3r transformer",0,0.0,"pad","Pad & pole-mount",0.0],["75 kva oil filled transformer",0,0.0,"pad","Pad & pole-mount",0.0],["75 kva outdoor transformer",0,0.0,"pad","Pad & pole-mount",0.0],["75 kva pad mount transformer china",0,0.0,"pad","Pad & pole-mount",0.0],["75 kva pad mount transformer factory",0,0.0,"pad","Pad & pole-mount",0.0],["75 kva pad mount transformer factory china",0,0.0,"pad","Pad & pole-mount",0.0],["75 kva pad mount transformer manufacturer",0,0.0,"pad","Pad & pole-mount",0.0],["75 kva pad mount transformer manufacturer china",0,0.0,"pad","Pad & pole-mount",0.0],["75 kva pad mount transformer supplier",0,0.0,"pad","Pad & pole-mount",0.0],["75 kva pad mount transformer supplier china",0,0.0,"pad","Pad & pole-mount",0.0],["75 kva pad mounted transformer price",0,0.0,"price","Price, used & rental",0.0],["75 kva pole mounted transformer china",0,0.0,"pad","Pad & pole-mount",0.0],["75 kva pole mounted transformer factory",0,0.0,"pad","Pad & pole-mount",0.0],["75 kva pole mounted transformer factory china",0,0.0,"pad","Pad & pole-mount",0.0],["75 kva pole mounted transformer manufacturer",0,0.0,"pad","Pad & pole-mount",0.0],["75 kva pole mounted transformer manufacturer china",0,0.0,"pad","Pad & pole-mount",0.0],["75 kva pole mounted transformer price",0,0.0,"price","Price, used & rental",0.0],["75 kva pole mounted transformer supplier",0,0.0,"pad","Pad & pole-mount",0.0],["75 kva pole mounted transformer supplier china",0,0.0,"pad","Pad & pole-mount",0.0],["75 kva pole mounted transformer weight",0,0.0,"dims","Dimensions, weight & heat",0.0],["75 kva single phase pad mounted transformer",0,0.0,"pad","Pad & pole-mount",0.0],["75 kva stepdown transformer",0,0.0,"hub","Head terms",0.0],["75 kva three phase transformer",0,0.0,"hub","480 to 208 & configuration",0.0],["75 kva transformaer",0,0.0,"hub","Head terms",0.0],["75 kva transformer 120 208",0,0.0,"hub","480 to 208 & configuration",0.0],["75 kva transformer 208 lv 230 hv",0,0.0,"hub","480 to 208 & configuration",0.0],["75 kva transformer 208 primary to 230 secondary",0,0.0,"hub","480 to 208 & configuration",0.0],["75 kva transformer 208 to 240",0,0.0,"hub","480 to 208 & configuration",0.0],["75 kva transformer 208v primary to 230v secondary",0,0.0,"hub","480 to 208 & configuration",0.0],["75 kva transformer 240 to 480",0,0.0,"special","Step-up & special",0.0],["75 kva transformer 2400 480 volt stainless steel",0,0.0,"hub","480 to 208 & configuration",0.0],["75 kva transformer 240vac delta",0,0.0,"hub","480 to 208 & configuration",0.0],["75 kva transformer 480",0,0.0,"hub","480 to 208 & configuration",0.0],["75 kva transformer 480 208 amps",0,0.0,"hub","Amps & current",0.0],["75 kva transformer 480 to 208 out outdoor",0,0.0,"pad","Pad & pole-mount",0.0],["75 kva transformer 480 to 240 amps",0,0.0,"hub","Amps & current",0.0],["75 kva transformer 480v amp",0,0.0,"hub","Amps & current",0.0],["75 kva transformer 600v to 208v price",0,0.0,"price","Price, used & rental",0.0],["75 kva transformer 8320 4800 current rating",0,0.0,"hub","Amps & current",0.0],["75 kva transformer 8320 4800 current rating amps",0,0.0,"hub","Amps & current",0.0],["75 kva transformer amperage rating",0,0.0,"hub","Amps & current",0.0],["75 kva transformer btu",0,0.0,"dims","Dimensions, weight & heat",0.0],["75 kva transformer building steel ground cabine",0,0.0,"wire","Breaker, wire & ground",0.0],["75 kva transformer building steel ground capine",0,0.0,"wire","Breaker, wire & ground",0.0],["75 kva transformer china",0,0.0,"hub","Head terms",0.0],["75 kva transformer clearance",0,0.0,"dims","Dimensions, weight & heat",0.0],["75 kva transformer cost china",0,0.0,"price","Price, used & rental",0.0],["75 kva transformer cost factory",0,0.0,"price","Price, used & rental",0.0],["75 kva transformer cost factory china",0,0.0,"price","Price, used & rental",0.0],["75 kva transformer cost in the philippines",0,0.0,"intl","International",0.0],["75 kva transformer cost manufacturer",0,0.0,"price","Price, used & rental",0.0],["75 kva transformer cost manufacturer china",0,0.0,"price","Price, used & rental",0.0],["75 kva transformer cost supplier",0,0.0,"price","Price, used & rental",0.0],["75 kva transformer cost supplier china",0,0.0,"price","Price, used & rental",0.0],["75 kva transformer dimensions input voltage 120vac",0,0.0,"dims","Dimensions, weight & heat",0.0],["75 kva transformer disconnect switch",0,0.0,"wire","Breaker, wire & ground",0.0],["75 kva transformer distances",0,0.0,"hub","Head terms",0.0],["75 kva transformer distances off wall",0,0.0,"hub","Head terms",0.0],["75 kva transformer dry",0,0.0,"hub","Head terms",0.0],["75 kva transformer factory",0,0.0,"hub","Head terms",0.0],["75 kva transformer factory china",0,0.0,"hub","Head terms",0.0],["75 kva transformer fla",0,0.0,"hub","Head terms",0.0],["75 kva transformer foot print",0,0.0,"hub","Head terms",0.0],["75 kva transformer formula",0,0.0,"hub","Head terms",0.0],["75 kva transformer fuse size",0,0.0,"wire","Breaker, wire & ground",0.0],["75 kva transformer grounding",0,0.0,"wire","Breaker, wire & ground",0.0],["75 kva transformer grounding impedance",0,0.0,"wire","Breaker, wire & ground",0.0],["75 kva transformer hanging detail",0,0.0,"dims","Dimensions, weight & heat",0.0],["75 kva transformer heat loss",0,0.0,"dims","Dimensions, weight & heat",0.0],["75 kva transformer inrush current",0,0.0,"hub","Amps & current",0.0],["75 kva transformer load capacity",0,0.0,"hub","Amps & current",0.0],["75 kva transformer manufacturer",0,0.0,"hub","Head terms",0.0],["75 kva transformer manufacturer china",0,0.0,"hub","Head terms",0.0],["75 kva transformer nema 3r",0,0.0,"pad","Pad & pole-mount",0.0],["75 kva transformer pad mount",0,0.0,"pad","Pad & pole-mount",0.0],["75 kva transformer price in india",0,0.0,"intl","International",0.0],["75 kva transformer price list",0,0.0,"price","Price, used & rental",0.0],["75 kva transformer price philippines",0,0.0,"intl","International",0.0],["75 kva transformer price square d",0,0.0,"price","Price, used & rental",0.0],["75 kva transformer primary full load amps 480v",0,0.0,"hub","Amps & current",0.0],["75 kva transformer reserve capacity",0,0.0,"hub","Head terms",0.0],["75 kva transformer secondary amperage",0,0.0,"hub","Amps & current",0.0],["75 kva transformer secondary current",0,0.0,"hub","Amps & current",0.0],["75 kva transformer siemens",0,0.0,"brand","Brands",0.0],["75 kva transformer spec sheet",0,0.0,"hub","Head terms",0.0],["75 kva transformer square d wye",0,0.0,"brand","Brands",0.0],["75 kva transformer stand",0,0.0,"hub","Head terms",0.0],["75 kva transformer step down amps",0,0.0,"hub","Amps & current",0.0],["75 kva transformer supplier",0,0.0,"hub","Head terms",0.0],["75 kva transformer supplier china",0,0.0,"hub","Head terms",0.0],["75 kva transformer to amps",0,0.0,"hub","Amps & current",0.0],["75 kva transformer wall mount exterior",0,0.0,"dims","Dimensions, weight & heat",0.0],["75 kva transformer wire sixe",0,0.0,"wire","Breaker, wire & ground",0.0],["75 kva transformer with reserve capacity",0,0.0,"hub","Head terms",0.0],["75 kva wall clearence transformers",0,0.0,"intl","International",0.0],["amperage rating of 75 kva transformer",0,0.0,"hub","Amps & current",0.0],["auto transformador 75 kva 380/220",0,0.0,"es","Spanish",0.0],["bemag 75 kva transformer",0,0.0,"hub","Head terms",0.0],["china 75 kva dry type transformer",0,0.0,"hub","Head terms",0.0],["china 75 kva transformer",0,0.0,"hub","Head terms",0.0],["circuit breaker enclosure bolted on 75 kva transformer",0,0.0,"wire","Breaker, wire & ground",0.0],["circuit breaker for 75 kva transformer",0,0.0,"wire","Breaker, wire & ground",0.0],["cuanto amperaje soporta un transformador de 75 kva",0,0.0,"es","Spanish",0.0],["cuantos amperios aguanta un transformador de 75 kva",0,0.0,"es","Spanish",0.0],["cuantos amperios soporta un transformador de 75 kva",0,0.0,"es","Spanish",0.0],["current output of a 75 kva transformer",0,0.0,"hub","Amps & current",0.0],["delta 75 kva transformer",0,0.0,"hub","480 to 208 & configuration",0.0],["dimension for 75 kva transformer dimensions",0,0.0,"dims","Dimensions, weight & heat",0.0],["dimensions for a 75 kva transformer",0,0.0,"dims","Dimensions, weight & heat",0.0],["dimensions of 75 kva transformer",0,0.0,"dims","Dimensions, weight & heat",0.0],["disconnect for 75 kva transformer",0,0.0,"wire","Breaker, wire & ground",0.0],["distribution transformer 75 kva price",0,0.0,"price","Price, used & rental",0.0],["dry type transformer 75 kva",0,0.0,"hub","Head terms",0.0],["eaton 75 kva 60hz 3ph dry type transformer for sale",0,0.0,"price","Price, used & rental",0.0],["eaton 75 kva dry type transformer dimensions",0,0.0,"brand","Brands",0.0],["eaton 75 kva transformer 480-120 240",0,0.0,"brand","Brands",0.0],["eaton 75 kva transformer weight",0,0.0,"brand","Brands",0.0],["ebay 75 kva transformer 208 to 480",0,0.0,"price","Price, used & rental",0.0],["feed for 75 kva transformer",0,0.0,"hub","Head terms",0.0],["fuse size for 3 phase 75 kva transformer",0,0.0,"wire","Breaker, wire & ground",0.0],["fusibe para un transformador de 75 kva a 2400v",0,0.0,"es","Spanish",0.0],["ge energy 9t23b3874 75 kva transformer",0,0.0,"brand","Brands",0.0],["grounding conductor size for a 75 kva transformer",0,0.0,"wire","Breaker, wire & ground",0.0],["hammond power solutions 75 kva transformer",0,0.0,"brand","Brands",0.0],["heat loss from 75 kva transformer",0,0.0,"dims","Dimensions, weight & heat",0.0],["inrush amperage to start 75 kva transformer",0,0.0,"hub","Amps & current",0.0],["interruptor para transformador de 75 kva",0,0.0,"es","Spanish",0.0],["jefferson electric 423 9232 000 75 kva dry type transformer",0,0.0,"brand","Brands",0.0],["jefferson electric 423-9232-000 75 kva dry type transformer",0,0.0,"brand","Brands",0.0],["max amps on 75 kva transformer",0,0.0,"hub","Amps & current",0.0],["medidas transformador 75 kva",0,0.0,"es","Spanish",0.0],["mgm 75 kva transformer",0,0.0,"brand","Brands",0.0],["nec wall mount 75 kva transformer",0,0.0,"dims","Dimensions, weight & heat",0.0],["output amps from 75 kva transformer 8320 volt",0,0.0,"hub","Amps & current",0.0],["output of 75 kva transformer",0,0.0,"hub","Head terms",0.0],["overcurrent device for 75 kva transformer",0,0.0,"wire","Breaker, wire & ground",0.0],["overloading 75 kva transformer",0,0.0,"hub","Amps & current",0.0],["pad mount transformer 75 kva",0,0.0,"pad","Pad & pole-mount",0.0],["peso de transformador de 75 kva",0,0.0,"es","Spanish",0.0],["peso transformador 75 kva",0,0.0,"es","Spanish",0.0],["placa de transformador de 75 kva",0,0.0,"es","Spanish",0.0],["pole mount transformer 75 kva",0,0.0,"pad","Pad & pole-mount",0.0],["precio de transformador de 75 kva trifasico",0,0.0,"es","Spanish",0.0],["precio de un transformador de 75 kva",0,0.0,"es","Spanish",0.0],["precio transformador 75 kva",0,0.0,"es","Spanish",0.0],["precio transformador de 75 kva",0,0.0,"es","Spanish",0.0],["pre\u00e7o transformador 75 kva",0,0.0,"es","Spanish",0.0],["primary fuse size for 75 kva transformer",0,0.0,"wire","Breaker, wire & ground",0.0],["primary wire size for 75 kva transformer",0,0.0,"wire","Breaker, wire & ground",0.0],["reverse feed 75 kva transformer",0,0.0,"hub","Head terms",0.0],["rex 75 kva transformer",0,0.0,"hub","Head terms",0.0],["schneider electric 75 kva transformer",0,0.0,"brand","Brands",0.0],["show me 75 kva transformer after its been installed",0,0.0,"hub","Head terms",0.0],["siemens 75 kva 3 phase step up transformer",0,0.0,"brand","Brands",0.0],["siemens 75 kva 3 phase step up transformer price",0,0.0,"price","Price, used & rental",0.0],["siemens 75 kva 3phase step up transformer",0,0.0,"brand","Brands",0.0],["siemens 75 kva dry type transformer",0,0.0,"brand","Brands",0.0],["siemens 75 kva transformer weight",0,0.0,"brand","Brands",0.0],["siemens transformer 75 kva 3 phase",0,0.0,"brand","Brands",0.0],["siemens transformer 75 kva 3-phase",0,0.0,"brand","Brands",0.0],["size of 75 kva transformer",0,0.0,"dims","Dimensions, weight & heat",0.0],["sizing 75 kva 3 phase transformer secondary conductors",0,0.0,"intl","International",0.0],["sizing 75 kva transformer secondary conductors",0,0.0,"intl","International",0.0],["sizing 75 kva transformer secondary conductors calculations",0,0.0,"intl","International",0.0],["sola 75 kva transformer",0,0.0,"brand","Brands",0.0],["sq d 75 kva transformer",0,0.0,"brand","Brands",0.0],["square d 75 kva 3 phase transformer",0,0.0,"brand","Brands",0.0],["square d 75 kva dry type transformer dimensions",0,0.0,"brand","Brands",0.0],["square d 75 kva single phase transformer",0,0.0,"brand","Brands",0.0],["square d 75 kva single phase transformer catalog number 7553h",0,0.0,"brand","Brands",0.0],["square d 75 kva transformer 480 to 240",0,0.0,"brand","Brands",0.0],["square d 75 kva transformer 480 to 240 3ph",0,0.0,"brand","Brands",0.0],["square d 75 kva transformer cut sheet",0,0.0,"brand","Brands",0.0],["square d 75 kva transformer lug kit",0,0.0,"brand","Brands",0.0],["square d 75 kva transformer weight",0,0.0,"brand","Brands",0.0],["square d transformer 75 kva",0,0.0,"brand","Brands",0.0],["step-down transformer 75 kva los angeles electric",0,0.0,"hub","480 to 208 & configuration",0.0],["surrounds the windings in typical 75 kva dry-type distribution transformers.",0,0.0,"intl","International",0.0],["surrounds the windings in typical 75 kva drytype distribution transformers",0,0.0,"intl","International",0.0],["surrounds the windings in typical 75 kva drytype distribution transformers.",0,0.0,"intl","International",0.0],["transformador 220 para 380 75 kva",0,0.0,"es","Spanish",0.0],["transformador 380 para 220 trif\u00e1sico 75 kva",0,0.0,"es","Spanish",0.0],["transformador 75 kva 13800",0,0.0,"es","Spanish",0.0],["transformador 75 kva 380 220 pre\u00e7o",0,0.0,"es","Spanish",0.0],["transformador 75 kva 380/220",0,0.0,"es","Spanish",0.0],["transformador 75 kva 380/220 pre\u00e7o",0,0.0,"es","Spanish",0.0],["transformador 75 kva a \u00f3leo",0,0.0,"es","Spanish",0.0],["transformador 75 kva precio abb colombia",0,0.0,"es","Spanish",0.0],["transformador 75 kva precio colombia",0,0.0,"es","Spanish",0.0],["transformador 75 kva pre\u00e7o",0,0.0,"es","Spanish",0.0],["transformador 75 kva tipo seco 480 v trifasico",0,0.0,"es","Spanish",0.0],["transformador 75 kva trifasico precio",0,0.0,"es","Spanish",0.0],["transformador 75 kva usado",0,0.0,"es","Spanish",0.0],["transformador 75 kva weg",0,0.0,"es","Spanish",0.0],["transformador de 75 kva precio",0,0.0,"es","Spanish",0.0],["transformador de 75 kva precio colombia",0,0.0,"es","Spanish",0.0],["transformador de 75 kva quantos amperes aguenta",0,0.0,"es","Spanish",0.0],["transformador de 75 kva trifasico tipo poste",0,0.0,"es","Spanish",0.0],["transformador de 75 kva trifasico tipo poste precio",0,0.0,"es","Spanish",0.0],["transformador de 75 kva trif\u00e1sico tipo poste",0,0.0,"es","Spanish",0.0],["transformador de poste 75 kva",0,0.0,"es","Spanish",0.0],["transformador pedestal prolec 75 kva",0,0.0,"es","Spanish",0.0],["transformador prolec 75 kva",0,0.0,"es","Spanish",0.0],["transformador seco de 75 kva",0,0.0,"es","Spanish",0.0],["transformador siemens 75 kva",0,0.0,"es","Spanish",0.0],["transformador tipo seco 75 kva",0,0.0,"es","Spanish",0.0],["transformador tipo seco de 75 kva 440 220 v trifasico",0,0.0,"es","Spanish",0.0],["transformador tipo seco de 75 kva 440-220 v. trifasico",0,0.0,"es","Spanish",0.0],["transformador tipo seco de 75 kva 440220 v trifasico",0,0.0,"es","Spanish",0.0],["transformador tipo seco de 75 kva 440220 v. trifasico",0,0.0,"es","Spanish",0.0],["transformador trifasico 75 kva/pre\u00e7o",0,0.0,"es","Spanish",0.0],["transformador trifasico de 75 kva",0,0.0,"es","Spanish",0.0],["transformador trif\u00e1sico 75 kva pre\u00e7o",0,0.0,"es","Spanish",0.0],["transformadores 75 kva",0,0.0,"es","Spanish",0.0],["transformadores de 75 kva",0,0.0,"es","Spanish",0.0],["transformer 75 kva 480 to 380",0,0.0,"hub","480 to 208 & configuration",0.0],["transformer 75 kva 480 to 380y 219",0,0.0,"hub","480 to 208 & configuration",0.0],["transformer 75 kva outdoor",0,0.0,"pad","Pad & pole-mount",0.0],["transformer bank 3 phase 75 kva 480-120 240v",0,0.0,"hub","480 to 208 & configuration",0.0],["transformer bank 3 phase 75 kva 480-120 240v akme",0,0.0,"hub","480 to 208 & configuration",0.0],["transformer dry type 75 kva 480d208y120",0,0.0,"hub","480 to 208 & configuration",0.0],["weight of a 480 to 208 75 kva transformer",0,0.0,"dims","Dimensions, weight & heat",0.0],["wholesale 75 kva dry type transformer",0,0.0,"price","Price, used & rental",0.0],["wire size to feed 75 kva transformer",0,0.0,"wire","Breaker, wire & ground",0.0],["wiring 75 kva transformer",0,0.0,"hub","480 to 208 & configuration",0.0]];
+const PAGES=[
+ {id:'hub',build:'Live',name:'75 kVA Transformer (hub)',url:'/sizes/75-kva-transformer/',intent:'Mixed',status:'Built: deploying',conv:2.5,
+  primary:'75 kva transformer (1,000) + transformer 75 kva (480)',owns:'Head terms, 480 to 208 (all variants), amps (260 + 110 + 110), specs, rating, impedance, what is / what does it do',
+  h:['H1: 75 kVA Transformer: Amps, Breaker and Wire Sizes, Dimensions and Price','H2: Benefits of a 75 kVA Transformer for Your Building','H3: Why Choose Us for Your 75 kVA Transformer','H6: Get Your 75 kVA Transformer Quoted Today'],
+  asset:'8-number quick-answer strip, full NEC sizing table, delta-wye SVG diagram, heat calculator, catalog cross-reference',conv2:'Dry-type default form, nameplate-photo prompt, used/rental option',img:'75kva-hero.webp, 75kva-install.webp'},
+ {id:'brand',build:1,name:'75 kVA Transformer Brands & Catalog Numbers',url:'/sizes/75-kva-transformer/brands/',intent:'Buy',status:'Build next',conv:4,
+  primary:'square d 75 kva transformer (110)',owns:'Square D, Eaton/Cutler-Hammer, Siemens, Hammond, Acme, GE, SolaHD, isolation, catalog-number searches',
+  h:['H1: 75 kVA Transformer Brands: Square D, Eaton, Siemens, Acme and Hammond Compared','H2: Benefits of Comparing 75 kVA Transformer Brands','H3: Why Choose Us to Compare 75 kVA Transformer Brands','H6: Get 75 kVA Transformer Quotes on Any Brand Today'],
+  asset:'Catalog-number cross-reference finder with equivalents and spec diffs',conv2:'"Quote this catalog number + equivalents"',img:'75kva-brands.webp (generic, no logos)'},
+ {id:'price',build:2,name:'75 kVA Transformer Price, Used & Rental',url:'/sizes/75-kva-transformer/price/',intent:'Buy',status:'Build',conv:5,
+  primary:'75 kva transformer price (110)',owns:'cost (70), used for sale ($6.30), used ($4.47), for sale, rental (40), how much is',
+  h:['H1: 75 kVA Transformer Price (2026): New, Used and Rental','H2: Benefits of Comparing 75 kVA Transformer Prices','H3: Why Choose Us for 75 kVA Transformer Price Quotes','H6: Get Your 75 kVA Transformer Price Today'],
+  asset:'Dated price matrix, used-unit inspection checklist, buy-vs-rent calculator',conv2:'Form at the top: "Get 3 prices"',img:'75kva-price.webp'},
+ {id:'wire',build:3,name:'75 kVA Breaker, Wire & Ground Calculator',url:'/sizes/75-kva-transformer/breaker-wire-size/',intent:'Research',status:'Build',conv:1.5,
+  primary:'75 kva transformer breaker size / wire size',owns:'breaker, wire, feeder, secondary/primary wire, fuse, ground, bonding jumper, building steel, disconnect, panel size, how to wire',
+  h:['H1: 75 kVA Transformer Breaker, Wire and Ground Size Calculator','H2: Benefits of Sizing 75 kVA Transformer Breakers and Wire Right','H3: Why Choose Us for 75 kVA Transformer Breaker and Wire Sizing','H6: Get a 75 kVA Transformer Quote With Your Breaker and Wire Sizes'],
+  asset:'Interactive NEC calculator for 4 configurations, with Cu/Al, 60/75/90°C, length and voltage drop, and a printable result',conv2:'"Email me this sizing + a quote"',img:'SVG only'},
+ {id:'es',build:4,name:'Transformador de 75 kVA',url:'/es/transformador-75-kva/',intent:'Buy',status:'Needs Spanish responder',conv:3,
+  primary:'75 kva transformador (50) + transformador 75 kva (40)',owns:'cuanto cuesta, amperaje, cuantas casas, peso, trifásico, monofásico, tipo poste, seco, precio',
+  h:['H1: Transformador de 75 kVA: Amperaje, Precio, Peso y Cotización','H2: Beneficios de un Transformador de 75 kVA','H3: Por Qué Elegirnos para su Transformador de 75 kVA','H6: Cotice su Transformador de 75 kVA Hoy'],
+  asset:'Spanish hub essentials, including "¿cuántas casas alimenta?"',conv2:'Spanish quote form',img:'Reuses hub images'},
+ {id:'dims',build:5,name:'75 kVA Dimensions, Weight & Heat',url:'/sizes/75-kva-transformer/dimensions/',intent:'Research',status:'Build',conv:1.5,
+  primary:'75 kva transformer dimensions (170)',owns:'weight (90), size, how much does it weigh, heat/BTU, wall mount, bracket, clearance, mezzanine',
+  h:['H1: 75 kVA Transformer Dimensions, Weight and Heat Output by Brand','H2: Benefits of Knowing Your 75 kVA Transformer Dimensions Early','H3: Why Choose Us for 75 kVA Transformer Dimensions and Quotes','H6: Get 75 kVA Transformer Dimensions and Quotes Today'],
+  asset:'Brand-by-brand dimension table, electrical-room planner (clearances, NEC 450.13, HVAC tons)',conv2:'"Will it fit? Send your room size"',img:'75kva-room.webp'},
+ {id:'special',build:6,name:'75 kVA Step-Up & Special Transformers',url:'/sizes/75-kva-transformer/step-up/',intent:'Buy',status:'Build',conv:3,
+  primary:'75 kva step up transformer ($3.92)',owns:'208 to 480, 240 to 480, 600 V to 480 V, buck-boost, K-13',
+  h:['H1: 75 kVA Step-Up Transformer: 208 to 480 V and 240 to 480 V','H2: Benefits of a Purpose-Built 75 kVA Step-Up Transformer','H3: Why Choose Us for Your 75 kVA Step-Up Transformer','H6: Quote Your 75 kVA Step-Up Transformer Today'],
+  asset:'Reverse-feed decision tool, plus a buck-boost vs isolation selector',conv2:'Form preset to step-up',img:'SVG only'},
+ {id:'pad',build:7,name:'75 kVA Pad & Pole-Mount',url:'/sizes/75-kva-transformer/pad-mount/',intent:'Buy',status:'Consider merging',conv:4,
+  primary:'75 kva pad mounted transformer ($5.11)',owns:'pad mount, pole mounted, oil filled, outdoor, NEMA 3R',
+  h:['H1: 75 kVA Pad Mounted and Pole Mounted Transformers','H2: Benefits of a 75 kVA Pad Mounted Transformer','H3: Why Choose Us for Your 75 kVA Pad Mounted Transformer','H6: Quote Your 75 kVA Pad Mounted Transformer Today'],
+  asset:'Utility vs private ownership guide',conv2:'Form preset to pad/pole',img:'75kva-pole.webp'},
+];
+const PAGE_BY={};PAGES.forEach(p=>PAGE_BY[p.id]=p);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=n=>Math.round(n).toLocaleString('en-US');
+const agg={};
+KW.forEach(([k,v,c,p,t,val])=>{const a=agg[p]||(agg[p]={n:0,v:0,val:0,top:0});a.n++;a.v+=v;a.val+=val;a.top=Math.max(a.top,c)});
+const maxVal=Math.max(...PAGES.map(p=>agg[p.id].val));
+const pill=i=>i==='Buy'?'<span class="pill p-c">Buy</span>':i==='Research'?'<span class="pill p-i">Research</span>':'<span class="pill p-l">Mixed</span>';
+document.getElementById('plan-rows').innerHTML=PAGES.map(p=>{const a=agg[p.id];return `<tr${p.build===1?' class="first"':''}><td><strong>${esc(p.build)}</strong></td><td><strong>${esc(p.name)}</strong><div class="bar"><i style="width:${(a.val/maxVal*100).toFixed(0)}%"></i></div></td><td><code>${esc(p.url)}</code></td><td class="num">${a.n}</td><td class="num">${fmt(a.v)}</td><td class="num">$${a.top.toFixed(2)}</td><td class="num"><strong>$${fmt(a.val)}</strong></td><td>${pill(p.intent)}</td><td>${esc(p.status)}</td></tr>`}).join('');
+document.getElementById('brief-list').innerHTML=PAGES.map(p=>{const a=agg[p.id];return `<article class="brief${p.build==='Live'||p.build===1?' go':''}"><h3>${p.build==='Live'?'Hub':'#'+p.build}: ${esc(p.name)}</h3><div class="url">${esc(p.url)}</div><div class="stat"><span><b>${fmt(a.v)}</b> searches/mo</span><span><b>$${fmt(a.val)}</b> ad value</span><span><b>${a.n}</b> keywords</span></div><dl><dt>Primary keyword</dt><dd>${esc(p.primary)}</dd><dt>Also owns</dt><dd>${esc(p.owns)}</dd><dt>Headings</dt><dd><ul class="hs">${p.h.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></dd><dt>Only-here asset</dt><dd>${esc(p.asset)}</dd><dt>Conversion</dt><dd>${esc(p.conv2)}</dd><dt>Images (WebP)</dt><dd>${esc(p.img)}</dd></dl></article>`}).join('');
+const QS=[
+ ['How many amps can a 75 kVA transformer handle?',80,'hub','Answered (FAQ + amps table)'],
+ ['How many watts / kW is a 75 kVA transformer?',0,'hub','Answered (load check)'],
+ ['What size breaker do you need for a 75 kVA transformer?',20,'hub','Answered; calculator planned (#3)'],
+ ['What size wire do you need for a 75 kVA transformer?',20,'hub','Answered; calculator planned (#3)'],
+ ['What size ground do you need for a 75 kVA transformer?',0,'hub','Answered (FAQ + table)'],
+ ['What size fuse or disconnect for a 75 kVA transformer?',0,'wire','Planned (#3)'],
+ ['How do you wire a 75 kVA transformer?',20,'hub','Answered (diagram); step-by-step planned (#3)'],
+ ['How much does a 75 kVA transformer weigh?',40,'hub','Answered (FAQ); full table planned (#5)'],
+ ['How big is a 75 kVA transformer?',0,'hub','Answered (FAQ)'],
+ ['How much heat does a 75 kVA transformer give off?',20,'hub','Answered (FAQ + calculator)'],
+ ['Can you hang a 75 kVA transformer? / on a mezzanine?',0,'hub','Answered (FAQ)'],
+ ['How much does a 75 kVA transformer cost?',0,'hub','Answered (FAQ); price page planned (#2)'],
+ ['Can a 75 kVA transformer step up 208 to 480?',0,'hub','Answered (FAQ); page planned (#6)'],
+ ['How much single-phase load can a 75 kVA carry?',0,'hub','Answered (phase-balance note)'],
+ ['Can a 60 kW generator start a 75 kVA transformer?',0,'hub','To add (inrush note)'],
+ ['How do you test a 75 kVA transformer?',0,'hub','To add (next FAQ rotation)'],
+ ['¿Cuántas casas alimenta un transformador de 75 kVA?',40,'es','Planned (#4); English answer on hub'],
+ ['¿Cuánto cuesta / cuánto pesa un transformador de 75 kVA?',40,'es','Planned (#4)'],
+ ['¿Cuántos amperes da un transformador de 75 kVA?',40,'es','Planned (#4)'],
+];
+document.getElementById('q-rows').innerHTML=QS.map(([q,v,p,s])=>`<tr><td><strong>${esc(q)}</strong></td><td class="num">${v}</td><td>${esc(PAGE_BY[p].name)}</td><td>${esc(s)}</td></tr>`).join('');
+const ids=['cap','close','deal','fee','flat','vol'];
+function model(){const g=Object.fromEntries(ids.map(i=>[i,Math.max(0,parseFloat(document.getElementById('m-'+i).value)||0)]));let V=0,L=0,R=0;const rows=PAGES.map(p=>{const v=agg[p.id].v*g.vol*g.cap/100;const c=p.conv;const l=v*c/100;const r=l*g.close/100*g.deal*g.fee/100+l*g.flat;V+=v;L+=l;R+=r;return `<tr><td>${esc(p.name)}</td><td class="num">${fmt(v)}</td><td class="num">${c.toFixed(1)}%</td><td class="num">${l.toFixed(1)}</td><td class="num">$${fmt(r)}</td></tr>`});document.getElementById('m-rows').innerHTML=rows.join('');document.getElementById('m-rev').textContent='$'+fmt(R);document.getElementById('m-visits').textContent=fmt(V);document.getElementById('m-leads').textContent=L.toFixed(1);document.getElementById('m-deals').textContent=(L*g.close/100).toFixed(1)}
+document.getElementById('mform').addEventListener('input',model);document.getElementById('mform').addEventListener('submit',e=>e.preventDefault());model();
+const FILTERS=[['all','All'],['hub','Hub'],['brand','Brands'],['price','Price'],['wire','Breaker & wire'],['es','Spanish'],['dims','Dimensions'],['special','Step-up'],['pad','Pad & pole'],['intl','Excluded']];
+let cur='all';const fEl=document.getElementById('filters');
+fEl.innerHTML=FILTERS.map(([id,l])=>`<button type="button" data-f="${id}" aria-pressed="${id==='all'}">${esc(l)}</button>`).join('');
+fEl.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=b.dataset.f;fEl.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));renderKw()});
+document.getElementById('q').addEventListener('input',renderKw);
+function renderKw(){const q=document.getElementById('q').value.trim().toLowerCase();const rows=KW.filter(r=>(cur==='all'||r[3]===cur)&&(!q||r[0].includes(q)));const vol=rows.reduce((s,r)=>s+r[1],0);document.getElementById('kwcount').textContent=`${rows.length} keywords · ${fmt(vol)} searches a month`;document.getElementById('kw-rows').innerHTML=rows.map(([k,v,c,p,t])=>`<tr><td>${esc(k)}</td><td class="num">${v}</td><td class="num">${c?'$'+c.toFixed(2):'—'}</td><td>${esc(t)}</td><td>${p==='intl'?'Excluded':esc(PAGE_BY[p].name)}</td></tr>`).join('')}
+renderKw();
+}
+</script>
+</body>
+</html>

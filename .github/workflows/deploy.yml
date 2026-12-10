@@ -66,13 +66,18 @@ jobs:
 
       - name: Version CSS and JS links (cache busting)
         run: |
+          # Build id for the self-heal script in every page: a stale cached page compares it with /version.txt and reloads.
+          build=$(git rev-parse --short=8 HEAD); echo "$build" > version.txt
+          find . -name '*.html' -not -path './reports/*' -not -path './scripts/*' -not -path './.git/*' -print0 | xargs -0 sed -i "s/__BUILD__/$build/g"
           # Stamps each asset link with a short hash of the file, e.g. styles.css?v=1a2b3c4d,
           # so browsers and SiteGround's cache always fetch the new file after a change.
           for f in assets/*.css assets/*.js; do
             h=$(sha1sum "$f" | cut -c1-8)
-            sed -i "s#\(${f}\)\"#\1?v=${h}\"#g" *.html sitemap.xsl
+            find . -name '*.html' -not -path './reports/*' -not -path './scripts/*' -not -path './.git/*' -print0 \
+              | xargs -0 sed -i "s#\(${f}\)\"#\1?v=${h}\"#g"
+            sed -i "s#\(${f}\)\"#\1?v=${h}\"#g" sitemap.xsl
           done
-          grep -ho 'assets/[a-z-]*\.\(css\|js\)?v=[0-9a-f]*' *.html | sort | uniq -c
+          grep -rho --include='*.html' --exclude-dir=reports --exclude-dir=scripts 'assets/[a-z-]*\.\(css\|js\)?v=[0-9a-f]*' . | sort | uniq -c
 
       - name: Upload site with rsync
         env:
@@ -144,13 +149,14 @@ jobs:
       - name: Check the live site matches this deploy
         run: |
           base=https://kva-transformer-quotes.com
-          for path in /500-kva-transformer.html /sitemap.xml /llms.txt; do
+          for path in /sizes/500-kva-transformer/ /sizes/75-kva-transformer/ /sitemap.xml /llms.txt; do
             echo "== $path"; curl -sS -o /dev/null -D - "$base$path?nocache=$GITHUB_RUN_ID" | grep -iE '^(HTTP|content-type|cache-control|x-proxy-cache|x-cache|age|last-modified)'
           done
-          echo "CSS link a browser gets for / and /500-kva-transformer.html (no query string):"
+          echo "CSS link a browser gets for / and /sizes/75-kva-transformer/ (no query string):"
           curl -sS "$base/" | grep -o 'assets/styles.css[^"]*' | head -1
-          curl -sS "$base/500-kva-transformer.html" | grep -o 'assets/styles.css[^"]*' | head -1
-          html=$(curl -sS "$base/500-kva-transformer.html?nocache=$GITHUB_RUN_ID")
+          curl -sS "$base/sizes/75-kva-transformer/" | grep -o 'assets/styles.css[^"]*' | head -1
+          html=$(curl -sS "$base/sizes/75-kva-transformer/?nocache=$GITHUB_RUN_ID")
+          echo "Old 500 kVA URL should 301 to the new folder:"; curl -sS -o /dev/null -D - "$base/500-kva-transformer.html?nocache=$GITHUB_RUN_ID" | grep -iE '^(HTTP|location)'
           echo "CSS/JS links served in live HTML:"; echo "$html" | grep -o 'assets/[a-z-]*\.\(css\|js\)[^"]*' | sort -u
           for f in assets/styles.css assets/size-tools.js assets/script.js; do
             live=$(curl -sS "$base/$f?nocache=$GITHUB_RUN_ID" | sha1sum | cut -c1-8); local=$(sha1sum "$f" | cut -c1-8)

@@ -17,7 +17,10 @@ SITE = "https://kva-transformer-quotes.com"
 # file, URL path, priority, change frequency, section. Order = order shown.
 PAGES = [
     ("index.html", "/", "1.0", "weekly", "Start here"),
-    ("500-kva-transformer.html", "/500-kva-transformer.html", "0.9", "monthly", "Transformer guides"),
+    ("sizes/index.html", "/sizes/", "0.9", "monthly", "Transformer sizes"),
+    ("sizes/75-kva-transformer/index.html", "/sizes/75-kva-transformer/", "0.9", "monthly", "Transformer sizes"),
+    ("sizes/500-kva-transformer/index.html", "/sizes/500-kva-transformer/", "0.9", "monthly", "Transformer sizes"),
+    ("sizes/500-kva-transformer/faq/index.html", "/sizes/500-kva-transformer/faq/", "0.7", "monthly", "Transformer sizes"),
     ("contact.html", "/contact.html", "0.7", "monthly", "Company"),
     ("about.html", "/about.html", "0.6", "monthly", "Company"),
     ("sitemap.html", "/sitemap.html", "0.3", "weekly", "Site information"),
@@ -26,7 +29,7 @@ PAGES = [
 ]
 SECTION_NOTES = {
     "Start here": "Request quotes, size your transformer and see how the manufacturer network works.",
-    "Transformer guides": "Size-by-size guides with amps, dimensions, breaker sizing, pricing and lead times.",
+    "Transformer sizes": "Size-by-size guides with amps, dimensions, breaker and wire sizing, pricing and lead times.",
     "Company": "Who we are, how we're paid and how to reach us.",
     "Site information": "Policies and this sitemap.",
 }
@@ -96,7 +99,7 @@ def build_html(rows, sections, updated):
       </section>""")
     out = (tmpl.replace("{{SECTIONS}}", "\n".join(blocks))
                .replace("{{COUNT}}", str(len(rows)))
-               .replace("{{GUIDES}}", str(sum(r["section"] == "Transformer guides" for r in rows)))
+               .replace("{{GUIDES}}", str(sum(r["section"] == "Transformer sizes" for r in rows)))
                .replace("{{UPDATED}}", nice_date(updated)))
     Path("sitemap.html").write_text(out, encoding="utf-8")
 
@@ -123,14 +126,16 @@ def main() -> None:
     missing = [f for f in files if f != "sitemap.html" and not Path(f).is_file()]
     if missing:
         raise SystemExit(f"Pages listed in the sitemap but missing: {', '.join(missing)}")
-    unlisted = sorted({p.name for p in Path(".").glob("*.html")} - set(files))
+    def is_page(p):  # skip redirect stubs and non-site folders
+        return p.parts[0] not in ("reports", "scripts", ".github") and 'http-equiv="refresh"' not in p.read_text(encoding="utf-8")
+    unlisted = sorted({p.as_posix() for p in Path(".").rglob("*.html") if is_page(p)} - set(files))
     if unlisted:
         raise SystemExit(f"Pages not in the sitemap (add them to PAGES): {', '.join(unlisted)}")
 
     rows = []
     for file, path, prio, freq, section in PAGES:
         title, desc = page_meta(file)
-        rows.append({"file": file, "path": path, "href": file if file != "index.html" else "index.html",
+        rows.append({"file": file, "path": path, "href": path,
                      "prio": prio, "freq": freq, "section": section, "title": title, "desc": desc,
                      "mod": lastmod(file) if file != "sitemap.html" else date.today().isoformat()})
     content_mods = [r["mod"] for r in rows if r["file"] != "sitemap.html"]

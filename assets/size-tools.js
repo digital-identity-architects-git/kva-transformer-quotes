@@ -88,6 +88,23 @@
   }
   if ($('fault-tool')) { on(['fault-volts', 'fault-z'], fault); fault(); }
 
+  // Heat output (losses) estimate: no-load + load loss x (load fraction)^2
+  function heat() {
+    const el = $('heat-tool');
+    const pct = num($('heat-load')) / 100;
+    const k = Number($('heat-type').value);
+    const out = $('heat-out');
+    if (!(pct >= 0 && pct <= 1.5)) { out.innerHTML = '<p>Enter a load between 0 and 150%.</p>'; return; }
+    const kw = (Number(el.dataset.nl) + Number(el.dataset.ll) * pct * pct) * k;
+    const btu = kw * 3412;
+    out.innerHTML =
+      '<div class="fit-stats"><div><span class="label">Heat given off</span><strong>' + fmt(kw, 2) + ' kW</strong></div>' +
+      '<div><span class="label">In BTU per hour</span><strong>' + fmt(btu) + '</strong></div>' +
+      '<div><span class="label">Cooling needed</span><strong>' + fmt(btu / 12000, 2) + ' tons</strong></div></div>' +
+      (pct > 1 ? '<p class="verdict warn">Above 100% load the unit runs hot and ages fast. Size up.</p>' : '');
+  }
+  if ($('heat-tool')) { on(['heat-load', 'heat-type'], heat); heat(); }
+
   // Highlight the current section in the on-page nav
   const links = Array.from(document.querySelectorAll('.toc a[href^="#"]'));
   const sections = links.map((a) => document.querySelector(a.getAttribute('href'))).filter(Boolean);

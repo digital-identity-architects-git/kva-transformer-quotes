@@ -9,7 +9,10 @@
       <strong>
         <xsl:choose>
             <xsl:when test="s:loc='https://kva-transformer-quotes.com/'">kVA Transformer Quotes</xsl:when>
-            <xsl:when test="s:loc='https://kva-transformer-quotes.com/500-kva-transformer.html'">500 kVA Transformer: Amps, Sizes, Weight, Price &amp; Quotes</xsl:when>
+            <xsl:when test="s:loc='https://kva-transformer-quotes.com/sizes/'">kVA Transformer Sizes: Chart of Standard Ratings, Amps &amp; Uses</xsl:when>
+            <xsl:when test="s:loc='https://kva-transformer-quotes.com/sizes/75-kva-transformer/'">75 kVA Transformer: Amps, Breaker &amp; Wire Size, Weight, Price</xsl:when>
+            <xsl:when test="s:loc='https://kva-transformer-quotes.com/sizes/500-kva-transformer/'">500 kVA Transformer: Amps, Sizes, Weight, Price &amp; Quotes</xsl:when>
+            <xsl:when test="s:loc='https://kva-transformer-quotes.com/sizes/500-kva-transformer/faq/'">500 kVA Transformer Questions: 24 Answers (Amps, Weight, Oil, Price)</xsl:when>
             <xsl:when test="s:loc='https://kva-transformer-quotes.com/contact.html'">Contact Us &amp; Request a Quote</xsl:when>
             <xsl:when test="s:loc='https://kva-transformer-quotes.com/about.html'">About Us</xsl:when>
             <xsl:when test="s:loc='https://kva-transformer-quotes.com/sitemap.html'">Sitemap</xsl:when>
@@ -21,7 +24,10 @@
       <p>
         <xsl:choose>
             <xsl:when test="s:loc='https://kva-transformer-quotes.com/'">Get kVA transformer quotes from a network of manufacturers, stocking distributors and remanufacturers. One request, competing prices and lead times on dry-type, pad-mount and pole-mount units, 1 to 5,000 kVA. Free to you.</xsl:when>
-            <xsl:when test="s:loc='https://kva-transformer-quotes.com/500-kva-transformer.html'">500 kVA transformer guide: amps, size, weight, cable sizing, installation and 2026 prices. Compare 500 kVA transformer quotes from manufacturers and distributors, free.</xsl:when>
+            <xsl:when test="s:loc='https://kva-transformer-quotes.com/sizes/'">kVA transformer sizes chart: every standard three-phase and single-phase rating with full-load amps at 208, 240 and 480 V and typical uses. Get quotes on any size.</xsl:when>
+            <xsl:when test="s:loc='https://kva-transformer-quotes.com/sizes/75-kva-transformer/'">75 kVA transformer guide: 480 to 208 amps, breaker, wire and ground sizes, dimensions, weight, heat output and 2026 prices. Compare 75 kVA transformer quotes free.</xsl:when>
+            <xsl:when test="s:loc='https://kva-transformer-quotes.com/sizes/500-kva-transformer/'">500 kVA transformer guide: amps, size, weight, cable sizing, installation and 2026 prices. Compare 500 kVA transformer quotes from manufacturers and distributors, free.</xsl:when>
+            <xsl:when test="s:loc='https://kva-transformer-quotes.com/sizes/500-kva-transformer/faq/'">500 kVA transformer questions answered: amps, kW, size, weight, oil, impedance, losses, fuse, breaker, cable and ground sizes, price and lead time.</xsl:when>
             <xsl:when test="s:loc='https://kva-transformer-quotes.com/contact.html'">Request a quote on a kVA transformer or ask a sizing question. We reply within one business day.</xsl:when>
             <xsl:when test="s:loc='https://kva-transformer-quotes.com/about.html'">Learn about kVA Transformer Quotes: help sizing, selecting and pricing dry-type, pad-mount and control transformers.</xsl:when>
             <xsl:when test="s:loc='https://kva-transformer-quotes.com/sitemap.html'">Every page on kVA Transformer Quotes, grouped by topic.</xsl:when>
@@ -85,9 +91,9 @@
             <div class="sm-grid"><xsl:apply-templates select="s:urlset/s:url[s:loc='https://kva-transformer-quotes.com/']"/></div>
           </section>
           <section class="sm-section">
-            <div class="sm-head"><h2>Transformer guides</h2></div>
-            <p class="sm-note">Size-by-size guides with amps, dimensions, breaker sizing, pricing and lead times.</p>
-            <div class="sm-grid"><xsl:apply-templates select="s:urlset/s:url[s:loc='https://kva-transformer-quotes.com/500-kva-transformer.html']"/></div>
+            <div class="sm-head"><h2>Transformer sizes</h2></div>
+            <p class="sm-note">Size-by-size guides with amps, dimensions, breaker and wire sizing, pricing and lead times.</p>
+            <div class="sm-grid"><xsl:apply-templates select="s:urlset/s:url[s:loc='https://kva-transformer-quotes.com/sizes/' or s:loc='https://kva-transformer-quotes.com/sizes/75-kva-transformer/' or s:loc='https://kva-transformer-quotes.com/sizes/500-kva-transformer/' or s:loc='https://kva-transformer-quotes.com/sizes/500-kva-transformer/faq/']"/></div>
           </section>
           <section class="sm-section">
             <div class="sm-head"><h2>Company</h2></div>

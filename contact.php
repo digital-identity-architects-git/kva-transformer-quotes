@@ -6,12 +6,17 @@ $from = 'info@kva-transformer-quotes.com';
 
 function back($status) {
     // Send visitors back to the page they came from (a size page or contact.html).
-    $page = 'contact.html';
+    // source is a folder page like "sizes/75-kva-transformer" or a root page like "index".
+    $page = '/contact.html';
     $src = isset($_POST['source']) ? (string) $_POST['source'] : '';
-    if (preg_match('/^[a-z0-9-]+$/', $src) && is_file(__DIR__ . '/' . $src . '.html')) {
-        $page = $src . '.html';
+    if (preg_match('#^[a-z0-9-]+(/[a-z0-9-]+)*$#', $src)) {
+        if (is_file(__DIR__ . '/' . $src . '/index.html')) {
+            $page = '/' . $src . '/';
+        } elseif (is_file(__DIR__ . '/' . $src . '.html')) {
+            $page = $src === 'index' ? '/' : '/' . $src . '.html';
+        }
     }
-    $anchor = $page === 'contact.html' ? '#form' : '#quote';
+    $anchor = $page === '/contact.html' ? '#form' : '#quote';
     header('Location: ' . $page . '?status=' . $status . $anchor, true, 303);
     exit;
 }

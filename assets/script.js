@@ -108,7 +108,7 @@
         '<div><div class="label">Calculated load</div><div class="big">' + fmt(kva, 2) + ' kVA</div></div>' +
         '<div><div class="label">Recommended standard size</div><div class="big">' +
         (std ? fmt(std) + ' kVA' : 'Custom') + '</div></div>' +
-        (std ? '<a class="btn btn-small" href="contact.html?kva=' + std + '&phase=' + encodeURIComponent(phaseName) + '#form">Quote this size</a>' : '') +
+        (std ? '<a class="btn btn-small" href="/contact.html?kva=' + std + '&phase=' + encodeURIComponent(phaseName) + '#form">Quote this size</a>' : '') +
         '</div>' +
         (std ? '' : '<p class="fine">That is above standard sizes. Contact us with the details for a custom quote.</p>');
     } else {

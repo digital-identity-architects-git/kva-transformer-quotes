@@ -1,8 +1,12 @@
 #!/usr/bin/env python3
-"""Rewrite the Sizes dropdown and footer links on every page from one list.
-Run from the repo root after adding a page: python3 scripts/apply_chrome.py
+"""One header and one footer for every page.
+Rebuilds the whole site header (logo, menu, Sizes dropdown, Get a Quote) and footer on every page from
+the lists below, adds them to any page that is missing them, and keeps the shared head tags in place.
+Run from the repo root after adding or editing a page:  python3 scripts/apply_chrome.py
+The deploy runs it too, so nothing reaches the server with a different header or footer.
+--check only reports pages that would change.
 """
-import re
+import re, sys
 from pathlib import Path
 
 SIZES_MENU = [  # (URL, label) shown under "Sizes" in the main nav
@@ -45,23 +49,68 @@ def pages():
             continue
         yield p
 
+MAIN_NAV = [("/", "Home"), ("SIZES", None), ("/faq/", "FAQ"), ("/about.html", "About"), ("/contact.html", "Contact")]
+
+def quote_target(src, me):
+    """The header's Get a Quote button jumps to the page's own quote form when it has one."""
+    if me == "/contact.html": return "#form"
+    for anchor in ("quote", "quote-cta"):
+        if f'id="{anchor}"' in src: return "#" + anchor
+    return "/contact.html#form"
+
+def header_html(me, src):
+    cur = lambda u: ' aria-current="page"' if u == me else ""
+    links = []
+    for u, label in MAIN_NAV:
+        if u == "SIZES":
+            menu = "\n".join(f'          <a href="{su}"{cur(su)}>{sl}</a>' for su, sl in SIZES_MENU)
+            in_sizes = ' aria-current="page"' if me.startswith("/sizes/") else ""
+            links.append(f'      <div class="dropdown">\n        <button class="dropdown-toggle" aria-expanded="false" aria-haspopup="true"{in_sizes}>Sizes</button>\n'
+                         f'        <div class="dropdown-menu">\n{menu}\n        </div>\n      </div>')
+        else:
+            links.append(f'      <a href="{u}"{cur(u)}>{label}</a>')
+    links.append(f'      <a class="btn btn-small" href="{quote_target(src, me)}">Get a Quote</a>')
+    return ('<header class="site-header">\n  <div class="container header-inner">\n'
+            '    <a class="logo" href="/">\n      <img src="/assets/logo-mark.png" width="50" height="56" alt="">\n'
+            '      <span class="logo-text"><strong>KVA</strong><span>Transformer Quotes</span></span>\n    </a>\n'
+            '    <nav class="nav" aria-label="Main">\n' + "\n".join(links) + '\n    </nav>\n  </div>\n</header>')
+
+def footer_html():
+    foot = "\n".join(f'      <a href="{u}">{l}</a>' for u, l in FOOTER)
+    return ('<footer class="site-footer">\n  <div class="container footer-grid">\n'
+            '    <p>&copy; <span id="year"></span> kVA Transformer Quotes &middot; Independent affiliate of transformer manufacturers and distributors</p>\n'
+            '    <nav class="footer-links" aria-label="Footer">\n' + foot + '\n    </nav>\n  </div>\n</footer>')
+
+check = "--check" in sys.argv
+changed = []
 for p in list(pages()) + [Path("scripts/sitemap-page.html")]:
     me = "/sitemap.html" if p.name == "sitemap-page.html" else url_for(p)
     src = p.read_text(encoding="utf-8")
-    in_sizes = me.startswith("/sizes/")
-    cur = lambda u: ' aria-current="page"' if u == me else ""
-    menu = "\n".join(f'          <a href="{u}"{cur(u)}>{l}</a>' for u, l in SIZES_MENU)
-    dropdown = (f'      <div class="dropdown">\n        <button class="dropdown-toggle" aria-expanded="false" aria-haspopup="true"'
-                f'{" aria-current=\"page\"" if in_sizes else ""}>Sizes</button>\n        <div class="dropdown-menu">\n{menu}\n        </div>\n      </div>')
-    out = re.sub(r'      <div class="dropdown">.*?\n        </div>\n      </div>', lambda m: dropdown, src, count=1, flags=re.S)
-    # Top-level FAQ link in the main nav, right after the Sizes dropdown
-    out = re.sub(r'      <a href="/faq/"[^>]*>FAQ</a>\n', '', out)
-    out = out.replace('      <a href="/about.html"', f'      <a href="/faq/"{cur("/faq/")}>FAQ</a>\n      <a href="/about.html"', 1)
-    foot = "\n".join(f'      <a href="{u}">{l}</a>' for u, l in FOOTER)
-    out = re.sub(r'(<nav class="footer-links" aria-label="Footer">\n).*?(\n    </nav>)', lambda m: m.group(1) + foot + m.group(2), out, count=1, flags=re.S)
+    out = src
+    # Header: replace whatever is there, or add it right after <body>
+    hdr = header_html(me, src)
+    if re.search(r'<header class="site-header">.*?</header>', out, re.S):
+        out = re.sub(r'<header class="site-header">.*?</header>', lambda m: hdr, out, count=1, flags=re.S)
+    else:
+        out = re.sub(r'(<body[^>]*>\n?)', lambda m: m.group(1) + "\n" + hdr + "\n", out, count=1)
+    # Footer: replace, or add before the closing scripts
+    ftr = footer_html()
+    if re.search(r'<footer class="site-footer">.*?</footer>', out, re.S):
+        out = re.sub(r'<footer class="site-footer">.*?</footer>', lambda m: ftr, out, count=1, flags=re.S)
+    else:
+        out = out.replace("</main>", "</main>\n\n" + ftr, 1) if "</main>" in out else out.replace("</body>", ftr + "\n</body>", 1)
+    # The shared script runs the mobile menu, dropdown and footer year
+    if '/assets/script.js' not in out:
+        out = out.replace("</body>", '<script src="/assets/script.js"></script>\n</body>', 1)
+    if 'href="/assets/styles.css"' not in out:
+        out = out.replace("</head>", '  <link rel="stylesheet" href="/assets/styles.css">\n</head>', 1)
     out = re.sub(r'  <script data-fresh>.*?</script>\n', '', out)
     out = out.replace("</head>", FRESH + "</head>", 1)
     out = re.sub(r'  <!-- site-head:start -->.*?<!-- site-head:end -->\n', '', out, flags=re.S)
     out = re.sub(r'(<meta charset="UTF-8">\n)', lambda m: m.group(1) + HEAD_TAGS, out, count=1)
     if out != src:
-        p.write_text(out, encoding="utf-8"); print("updated", p)
+        changed.append(str(p))
+        if not check: p.write_text(out, encoding="utf-8")
+        print(("would update " if check else "updated ") + str(p))
+if check and changed:
+    sys.exit("Header/footer out of date on the pages above: run python3 scripts/apply_chrome.py")

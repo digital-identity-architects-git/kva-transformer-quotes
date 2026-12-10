@@ -61,6 +61,11 @@ jobs:
           if [ -n "$bad" ]; then echo "::error::Non-WebP images referenced:"; echo "$bad"; exit 1; fi
           echo "All non-logo images are WebP."
 
+      - name: Same header and footer on every page
+        # Rebuilds the site header and footer on every page from scripts/apply_chrome.py, so a page edited
+        # or added anywhere else still ships with the standard menu, footer, tracking and scripts.
+        run: python3 scripts/apply_chrome.py
+
       - name: Build sitemap.xml
         run: python3 scripts/build_sitemap.py
 

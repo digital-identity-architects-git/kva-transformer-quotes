@@ -11,7 +11,7 @@
 }
 .site-header *, .site-footer * { box-sizing: border-box; }
 .site-header :focus-visible, .site-footer :focus-visible { outline: 3px solid var(--c-cyan); outline-offset: 2px; }
-.site-header .container, .site-footer .container { width: min(1140px, 90%); margin: 0 auto; padding: 0; }
+.site-header .container, .site-footer .container { width: min(calc(50% + 570px), 1540px, 90%); margin: 0 auto; padding: 0; }
 
 /* Header */
 .site-header { background: rgba(255,255,255,.96); backdrop-filter: saturate(1.4) blur(8px); border-bottom: 1px solid var(--c-line); position: sticky; top: 0; z-index: 50; margin: 0; }

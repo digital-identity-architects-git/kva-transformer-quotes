@@ -13,7 +13,7 @@ html{scroll-behavior:smooth;scroll-padding-top:84px}
 body{margin:0;font-family:var(--sans);color:var(--text);background:var(--paper);font-size:17px;line-height:1.68;-webkit-font-smoothing:antialiased}
 img{max-width:100%;height:auto;display:block}
 a{color:var(--blue)}
-.wrap{max-width:1240px;margin:0 auto;padding:0 22px}
+.wrap{width:min(calc(50% + 570px),1540px,90%);margin:0 auto}
 .mono{font-family:var(--mono)}
 
 /* shared buttons + footer brand */

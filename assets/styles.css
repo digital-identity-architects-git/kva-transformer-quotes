@@ -30,7 +30,7 @@ h1 { font-weight: 800; }
 h2 { font-weight: 750; }
 h3 { font-weight: 700; }
 [hidden] { display: none !important; }
-.container { width: min(1140px, 90%); margin: 0 auto; }
+.container { width: min(calc(50% + 570px), 1540px, 90%); margin: 0 auto; }
 .narrow { width: min(760px, 90%); }
 :focus-visible { outline: 3px solid var(--cyan); outline-offset: 2px; }
 
@@ -360,6 +360,22 @@ table.compare td:nth-child(2) { font-weight: 400; color: var(--text); }
 .more-fields summary { padding: 11px 44px 11px 14px; font-size: .88rem; color: var(--blue); }
 .more-fields > .row, .more-fields > label { padding: 0 14px; }
 .more-fields > label { margin-bottom: 14px; }
+/* Desktop: keep the whole hero (copy and form) inside one laptop screen */
+@media (min-width: 961px) {
+  .home-hero { padding: 36px 0 56px; }
+  .home-hero .hero-grid { gap: 48px; }
+  .home-hero .eyebrow { margin-bottom: 12px; }
+  .home-hero h1 { font-size: clamp(2rem, 3.2vw, 2.6rem); margin-bottom: 14px; }
+  .home-hero .lead { font-size: 1.08rem; max-width: none; margin-bottom: 0; }
+  .home-hero .checks { margin: 16px 0 18px; }
+  .home-hero .checks li { margin-bottom: 7px; }
+  .home-hero .hero-proof div { padding: 10px; }
+  .hero-form { padding: 24px 26px 16px; }
+  .hero-form .muted { margin-bottom: 12px; }
+  .hero-form label { margin-bottom: 10px; }
+  .hero-form input, .hero-form select { padding-top: 9px; padding-bottom: 9px; }
+  .hero-form .more-fields { margin-bottom: 12px; }
+}
 
 .partner-strip { background: var(--navy-deep); color: #cfdbea; border-top: 1px solid rgba(255,255,255,.08); }
 .partner-strip-inner { display: flex; align-items: center; gap: 12px 28px; flex-wrap: wrap; justify-content: center; padding: 18px 0; }

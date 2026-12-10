@@ -1,0 +1,2 @@
+sizes/75-kva-transformer/index.html
+sizes/500-kva-transformer/index.html

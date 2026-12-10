@@ -592,3 +592,20 @@ table.data.chart tr.has-guide td:first-child { font-weight: 800; color: var(--na
 .route span { display: block; font-weight: 500; font-size: .8rem; color: #bcd0e6; margin-bottom: 2px; }
 @media (max-width: 900px) { .route { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .price-card > .h-plain { margin: 0 0 8px; }
+
+/* FAQ index (/faq/): heading, short description and an arrow to each FAQ page */
+.faq-hub-group { margin-bottom: 48px; }
+.faq-hub-group:last-child { margin-bottom: 0; }
+.faq-hub-group > h2 { font-size: clamp(1.5rem, 2.4vw, 1.9rem); margin: 0 0 6px; }
+.faq-hub-intro { color: var(--muted); margin: 0 0 18px; max-width: 65ch; }
+.faq-hub-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+.faq-hub-link { display: flex; align-items: center; gap: 20px; padding: 22px 24px; background: #fff; border: 1px solid var(--line, #dfe6ef); border-left: 4px solid var(--orange, #f26b1d); border-radius: 12px; text-decoration: none; color: inherit; box-shadow: 0 1px 2px rgba(10,34,63,.04); transition: border-color .15s, box-shadow .15s, transform .15s; }
+.faq-hub-link:hover, .faq-hub-link:focus-visible { border-color: var(--cyan, #1aa8d4); border-left-color: var(--orange, #f26b1d); box-shadow: 0 8px 24px rgba(10,34,63,.10); transform: translateY(-1px); }
+.faq-hub-body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+.faq-hub-meta { font-size: .75rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--blue, #154a72); }
+.faq-hub-link h3 { margin: 0; font-size: 1.25rem; color: var(--navy, #0a223f); }
+.faq-hub-desc { color: var(--muted); line-height: 1.5; }
+.faq-hub-arrow { flex: none; display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; background: var(--navy, #0a223f); color: #fff; transition: background .15s, transform .15s; }
+.faq-hub-link:hover .faq-hub-arrow, .faq-hub-link:focus-visible .faq-hub-arrow { background: var(--orange-btn, #c8500c); transform: translateX(3px); }
+.faq-hub-note { margin: 14px 0 0; font-size: .92rem; color: var(--muted); padding-left: 14px; border-left: 2px solid var(--line, #dfe6ef); }
+@media (max-width: 560px) { .faq-hub-link { padding: 18px; gap: 14px; } .faq-hub-arrow { width: 38px; height: 38px; } }

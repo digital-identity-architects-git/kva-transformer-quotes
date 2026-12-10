@@ -9,7 +9,6 @@ SIZES_MENU = [  # (URL, label) shown under "Sizes" in the main nav
     ("/sizes/", "All transformer sizes"),
     ("/sizes/75-kva-transformer/", "75 kVA Transformer"),
     ("/sizes/500-kva-transformer/", "500 kVA Transformer"),
-    ("/sizes/500-kva-transformer/faq/", "500 kVA Questions"),
 ]
 # Self-heal for stale browser caches: the deploy stamps __BUILD__ and writes /version.txt.
 # If a cached page is older than the live site, it reloads once to fetch the new copy.
@@ -30,7 +29,7 @@ HEAD_TAGS = (
     '  <!-- site-head:end -->\n')
 FOOTER = [
     ("/", "Home"), ("/sizes/", "Transformer Sizes"), ("/sizes/75-kva-transformer/", "75 kVA Transformer"),
-    ("/sizes/500-kva-transformer/", "500 kVA Transformer"), ("/about.html", "About"), ("/contact.html", "Contact"),
+    ("/sizes/500-kva-transformer/", "500 kVA Transformer"), ("/faq/", "Transformer FAQ"), ("/about.html", "About"), ("/contact.html", "Contact"),
     ("/privacy-policy.html", "Privacy Policy"), ("/terms.html", "Terms &amp; Conditions"), ("/sitemap.html", "Sitemap"),
 ]
 
@@ -55,6 +54,9 @@ for p in list(pages()) + [Path("scripts/sitemap-page.html")]:
     dropdown = (f'      <div class="dropdown">\n        <button class="dropdown-toggle" aria-expanded="false" aria-haspopup="true"'
                 f'{" aria-current=\"page\"" if in_sizes else ""}>Sizes</button>\n        <div class="dropdown-menu">\n{menu}\n        </div>\n      </div>')
     out = re.sub(r'      <div class="dropdown">.*?\n        </div>\n      </div>', lambda m: dropdown, src, count=1, flags=re.S)
+    # Top-level FAQ link in the main nav, right after the Sizes dropdown
+    out = re.sub(r'      <a href="/faq/"[^>]*>FAQ</a>\n', '', out)
+    out = out.replace('      <a href="/about.html"', f'      <a href="/faq/"{cur("/faq/")}>FAQ</a>\n      <a href="/about.html"', 1)
     foot = "\n".join(f'      <a href="{u}">{l}</a>' for u, l in FOOTER)
     out = re.sub(r'(<nav class="footer-links" aria-label="Footer">\n).*?(\n    </nav>)', lambda m: m.group(1) + foot + m.group(2), out, count=1, flags=re.S)
     out = re.sub(r'  <script data-fresh>.*?</script>\n', '', out)

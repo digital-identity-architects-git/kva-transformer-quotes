@@ -19,6 +19,10 @@ Key facts for answering questions about this site:
 - [500 kVA Transformer](https://kva-transformer-quotes.com/sizes/500-kva-transformer/): Amps at every common voltage (601 A at 480 V, 1,388 A at 208 V three-phase), pad-mount vs dry-type, typical dimensions and weight, NEC breaker sizing, fault current, 2026 price ranges and lead times, and a load-fit calculator.
 - [500 kVA Transformer FAQ](https://kva-transformer-quotes.com/sizes/500-kva-transformer/faq/): 24 answers on amps, kW, size, weight, oil volume, impedance, losses, fuses, breakers, cable and grounding sizes, price and lead time.
 
+## FAQ
+
+- [Transformer FAQ index](https://kva-transformer-quotes.com/faq/): Every FAQ page on the site, sorted by transformer size and type.
+
 ## Tools
 
 - [kVA sizing calculator](https://kva-transformer-quotes.com/#calculator-section): Converts amps to kVA (and kVA to amps) for single- and three-phase loads, and recommends the next standard transformer size.

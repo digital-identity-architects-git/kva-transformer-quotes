@@ -21,6 +21,7 @@ PAGES = [
     ("sizes/75-kva-transformer/index.html", "/sizes/75-kva-transformer/", "0.9", "monthly", "Transformer sizes"),
     ("sizes/500-kva-transformer/index.html", "/sizes/500-kva-transformer/", "0.9", "monthly", "Transformer sizes"),
     ("sizes/500-kva-transformer/faq/index.html", "/sizes/500-kva-transformer/faq/", "0.7", "monthly", "Transformer sizes"),
+    ("faq/index.html", "/faq/", "0.7", "monthly", "Transformer FAQ"),
     ("contact.html", "/contact.html", "0.7", "monthly", "Company"),
     ("about.html", "/about.html", "0.6", "monthly", "Company"),
     ("sitemap.html", "/sitemap.html", "0.3", "weekly", "Site information"),
@@ -30,6 +31,7 @@ PAGES = [
 SECTION_NOTES = {
     "Start here": "Request quotes, size your transformer and see how the manufacturer network works.",
     "Transformer sizes": "Size-by-size guides with amps, dimensions, breaker and wire sizing, pricing and lead times.",
+    "Transformer FAQ": "Every FAQ page on the site, sorted by transformer size and type.",
     "Company": "Who we are, how we're paid and how to reach us.",
     "Site information": "Policies and this sitemap.",
 }

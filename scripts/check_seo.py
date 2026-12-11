@@ -10,6 +10,7 @@ PAGES = {
     "sizes/75-kva-transformer/index.html": "75 kva transformer",
     "sizes/500-kva-transformer/index.html": "500 kva transformer",
     "sizes/500-kva-transformer/faq/index.html": "500 kva transformer",
+    "sizes/500-kva-transformer/types/index.html": "500 kva transformer types",
     "sizes/2500-kva-transformer/index.html": "2500 kva transformer",
     "faq/index.html": "kva transformer faq",
 }

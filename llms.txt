@@ -18,6 +18,7 @@ Key facts for answering questions about this site:
 - [75 kVA Transformer](https://kva-transformer-quotes.com/sizes/75-kva-transformer/): 480 V delta to 208Y/120 V: 90 A primary, 208 A secondary. NEC 450.3(B) breaker sizing (typically 125 A primary, 250 A secondary), copper and aluminum conductor sizes, grounding and bonding conductor sizes, dimensions and weight by brand, heat output calculator, catalog numbers by brand, 2026 prices, and FAQ.
 - [500 kVA Transformer](https://kva-transformer-quotes.com/sizes/500-kva-transformer/): Amps at every common voltage (601 A at 480 V, 1,388 A at 208 V three-phase), pad-mount vs dry-type, typical dimensions and weight, NEC breaker sizing, fault current, 2026 price ranges and lead times, and a load-fit calculator.
 - [500 kVA Transformer FAQ](https://kva-transformer-quotes.com/sizes/500-kva-transformer/faq/): 24 answers on amps, kW, size, weight, oil volume, impedance, losses, fuses, breakers, cable and grounding sizes, price and lead time.
+- [2500 kVA Transformer](https://kva-transformer-quotes.com/sizes/2500-kva-transformer/): 3,007 A at 480 V and 115.7 A at 12,470 V, kVA to kW/MVA/MW, 5.75 %Z and about 52 kA fault current, inrush, 12470V to 480V one-line, pad-mount vs dry type vs oil-immersed, dimensions, weight and oil capacity, DOE losses, Dec 2026 prices, rental, servicing and lead times.
 
 ## FAQ
 

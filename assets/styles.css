@@ -470,7 +470,7 @@ h3.section-title { font-size: clamp(1.7rem, 3vw, 2.25rem); font-weight: 750; col
 .service p { flex: 1; margin: 8px 0 14px; font-size: .95rem; }
 .service span { font-weight: 700; color: var(--orange-btn); font-size: .9rem; }
 
-.guide-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; margin-top: 40px; }
+.guide-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 22px; margin-top: 40px; }
 .guide-card { display: flex; flex-direction: column; gap: 8px; text-decoration: none; color: var(--text); padding: 26px; border-radius: var(--radius); border: 1px solid var(--line); background: #fff; box-shadow: var(--shadow); transition: transform .2s, box-shadow .2s; }
 .guide-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); color: var(--text); }
 .guide-card .tag { align-self: flex-start; }
@@ -584,7 +584,7 @@ table.data.sizing td:last-child { color: var(--muted); font-size: .9rem; }
 @media (max-width: 860px) { .size-guides { grid-template-columns: 1fr; } }
 table.data.chart td a { font-weight: 700; }
 table.data.chart tr.has-guide td:first-child { font-weight: 800; color: var(--navy); }
-@media (max-width: 1100px) and (min-width: 861px) { .guide-grid { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 1100px) and (min-width: 861px) { .guide-grid { grid-template-columns: repeat(3, 1fr); } }
 .two-col > *, .size-hero-grid > * { min-width: 0; }
 /* Quick-answer strip under a size hero: the numbers people came for, one tap from the detail */
 .quick { background: #fff; border-bottom: 1px solid var(--line); padding: 26px 0 30px; }

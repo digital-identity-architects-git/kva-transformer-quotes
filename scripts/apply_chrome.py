@@ -13,6 +13,7 @@ SIZES_MENU = [  # (URL, label) shown under "Sizes" in the main nav
     ("/sizes/", "All transformer sizes"),
     ("/sizes/75-kva-transformer/", "75 kVA Transformer"),
     ("/sizes/500-kva-transformer/", "500 kVA Transformer"),
+    ("/sizes/2500-kva-transformer/", "2500 kVA Transformer"),
 ]
 # Self-heal for stale browser caches: the deploy stamps __BUILD__ and writes /version.txt.
 # If a cached page is older than the live site, it reloads once to fetch the new copy.
@@ -33,7 +34,7 @@ HEAD_TAGS = (
     '  <!-- site-head:end -->\n')
 FOOTER = [
     ("/", "Home"), ("/sizes/", "Transformer Sizes"), ("/sizes/75-kva-transformer/", "75 kVA Transformer"),
-    ("/sizes/500-kva-transformer/", "500 kVA Transformer"), ("/faq/", "Transformer FAQ"), ("/about.html", "About"), ("/contact.html", "Contact"),
+    ("/sizes/500-kva-transformer/", "500 kVA Transformer"), ("/sizes/2500-kva-transformer/", "2500 kVA Transformer"), ("/faq/", "Transformer FAQ"), ("/about.html", "About"), ("/contact.html", "Contact"),
     ("/privacy-policy.html", "Privacy Policy"), ("/terms.html", "Terms &amp; Conditions"), ("/sitemap.html", "Sitemap"),
 ]
 

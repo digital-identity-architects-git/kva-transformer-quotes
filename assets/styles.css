@@ -212,6 +212,9 @@ details p { color: var(--text); margin: 0; padding: 0 22px 20px; }
 .dropdown-menu a { display: block; padding: 10px 12px; border-radius: 7px; }
 .dropdown-menu a:hover { background: var(--bg-soft); }
 .nav .dropdown-menu a[aria-current="page"]::after { display: none; }
+/* Sub-pages (Types, FAQ) nested under each size guide */
+.dropdown-menu a.sub { margin-left: 14px; padding: 6px 12px; font-size: .88rem; font-weight: 500; color: #5b6474; border-left: 2px solid var(--line); border-radius: 0 7px 7px 0; }
+.dropdown-menu a.sub:hover, .dropdown-menu a.sub[aria-current="page"] { color: var(--blue, #154a72); }
 
 /* ===== Size pages ===== */
 .size-hero { color: #fff; padding: 56px 0 72px;
@@ -511,6 +514,7 @@ h3.section-title { font-size: clamp(1.7rem, 3vw, 2.25rem); font-weight: 750; col
   .nav.open { position: absolute; top: 100%; left: -5%; right: -5%; flex-direction: column; align-items: stretch; gap: 0; background: #fff; border-bottom: 1px solid var(--line); box-shadow: var(--shadow-lg); padding: 8px 5% 16px; }
   .nav.open a:not(.btn), .nav.open .dropdown { display: block; padding: 12px 0; border-bottom: 1px solid var(--line); }
   .nav.open .dropdown-toggle { padding: 0; }
+  .nav.open .dropdown-menu a.sub { margin-left: 14px; padding: 8px 0 8px 12px; border-bottom: 0; }
   .nav.open .dropdown-menu { position: static; display: block; box-shadow: none; border: 0; padding: 6px 0 0 12px; min-width: 0; }
   .nav.open .btn { margin-top: 14px; }
   .nav.open a[aria-current="page"]::after { display: none; }

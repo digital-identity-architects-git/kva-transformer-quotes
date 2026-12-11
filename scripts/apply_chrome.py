@@ -50,6 +50,12 @@ def pages():
             continue
         yield p
 
+# Sub-pages listed under each size guide in the Sizes menu, found automatically when the folder exists.
+SIZE_CHILDREN = [("types/", "Types"), ("faq/", "FAQ")]
+def size_children(u):
+    if u == "/sizes/": return []
+    return [(u + c, l) for c, l in SIZE_CHILDREN if Path(u.strip("/"), c, "index.html").exists()]
+
 MAIN_NAV = [("/", "Home"), ("SIZES", None), ("/faq/", "FAQ"), ("/about.html", "About"), ("/contact.html", "Contact")]
 
 def quote_target(src, me):
@@ -64,7 +70,12 @@ def header_html(me, src):
     links = []
     for u, label in MAIN_NAV:
         if u == "SIZES":
-            menu = "\n".join(f'          <a href="{su}"{cur(su)}>{sl}</a>' for su, sl in SIZES_MENU)
+            items = []
+            for su, sl in SIZES_MENU:
+                items.append(f'          <a href="{su}"{cur(su)}>{sl}</a>')
+                for cu, cl in size_children(su):
+                    items.append(f'          <a class="sub" href="{cu}"{cur(cu)}>{sl.replace(" Transformer", "")} {cl}</a>')
+            menu = "\n".join(items)
             in_sizes = ' aria-current="page"' if me.startswith("/sizes/") else ""
             links.append(f'      <div class="dropdown">\n        <button class="dropdown-toggle" aria-expanded="false" aria-haspopup="true"{in_sizes}>Sizes</button>\n'
                          f'        <div class="dropdown-menu">\n{menu}\n        </div>\n      </div>')

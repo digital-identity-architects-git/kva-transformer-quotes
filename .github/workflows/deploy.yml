@@ -191,6 +191,18 @@ jobs:
           for f in $(cd /tmp/srvimg && find . -name '*.webp' | sort); do echo "  ${f#./}: $(file -b /tmp/srvimg/$f)"; done
           true
 
+      - name: Check every image the pages use is on the live site
+        run: |
+          base=https://kva-transformer-quotes.com
+          miss=0
+          for img in $(grep -rhoE --include='*.html' --exclude-dir=reports --exclude-dir=scripts '(https://kva-transformer-quotes.com)?/assets/img/[A-Za-z0-9._-]+' . | sed 's#^https://kva-transformer-quotes.com##' | sort -u); do
+            code=$(curl -s -o /dev/null -w '%{http_code} %{content_type} %{size_download}' "$base$img?nocache=$GITHUB_RUN_ID")
+            echo "  $code $img"
+            case "$code" in 200*) ;; *) miss=1 ;; esac
+          done
+          [ $miss = 0 ] && echo "All images found." || echo "::warning::Some images are missing on the live site (see list above)."
+          true
+
       - name: Check the live site matches this deploy
         run: |
           base=https://kva-transformer-quotes.com

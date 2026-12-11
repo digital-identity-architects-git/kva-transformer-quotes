@@ -77,3 +77,7 @@
 .site-footer .footer-links { display: flex; gap: 24px; flex-wrap: wrap; }
 .site-footer .footer-links a { color: #c6d2e3; text-decoration: none; font-weight: 400; }
 .site-footer .footer-links a:hover { color: #fff; }
+
+/* Disclosure link in the footer line */
+.site-footer p a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+.site-footer p a:hover { color: #fff; }

@@ -629,3 +629,7 @@ table.data.chart tr.has-guide td:first-child { font-weight: 800; color: var(--na
 .faq-hub-link:hover .faq-hub-arrow, .faq-hub-link:focus-visible .faq-hub-arrow { background: var(--orange-btn, #c8500c); transform: translateX(3px); }
 .faq-hub-note { margin: 14px 0 0; font-size: .92rem; color: var(--muted); padding-left: 14px; border-left: 2px solid var(--line, #dfe6ef); }
 @media (max-width: 560px) { .faq-hub-link { padding: 18px; gap: 14px; } .faq-hub-arrow { width: 38px; height: 38px; } }
+
+/* Disclosure link in the footer line */
+.site-footer p a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+.site-footer p a:hover { color: #fff; }

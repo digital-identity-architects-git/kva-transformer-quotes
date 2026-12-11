@@ -35,7 +35,7 @@ HEAD_TAGS = (
 FOOTER = [
     ("/", "Home"), ("/sizes/", "Transformer Sizes"), ("/sizes/75-kva-transformer/", "75 kVA Transformer"),
     ("/sizes/500-kva-transformer/", "500 kVA Transformer"), ("/sizes/2500-kva-transformer/", "2500 kVA Transformer"), ("/faq/", "Transformer FAQ"), ("/learn/", "Learn"), ("/about.html", "About"), ("/contact.html", "Contact"),
-    ("/privacy-policy.html", "Privacy Policy"), ("/terms.html", "Terms &amp; Conditions"), ("/sitemap.html", "Sitemap"),
+    ("/privacy-policy.html", "Privacy Policy"), ("/affiliate-disclosure.html", "Affiliate Disclosure"), ("/terms.html", "Terms &amp; Conditions"), ("/sitemap.html", "Sitemap"),
 ]
 
 def url_for(p: Path) -> str:
@@ -90,7 +90,7 @@ def header_html(me, src):
 def footer_html():
     foot = "\n".join(f'      <a href="{u}">{l}</a>' for u, l in FOOTER)
     return ('<footer class="site-footer">\n  <div class="container footer-grid">\n'
-            '    <p>&copy; <span id="year"></span> kVA Transformer Quotes &middot; Independent affiliate of transformer manufacturers and distributors</p>\n'
+            '    <p>&copy; <span id="year"></span> kVA Transformer Quotes &middot; Independent affiliate of transformer manufacturers and distributors. We may earn referral fees and commissions; see our <a href="/affiliate-disclosure.html">Affiliate Disclosure</a>.</p>\n'
             '    <nav class="footer-links" aria-label="Footer">\n' + foot + '\n    </nav>\n  </div>\n</footer>')
 
 check = "--check" in sys.argv

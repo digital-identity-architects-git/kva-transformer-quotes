@@ -23,6 +23,7 @@
             <xsl:when test="s:loc='https://kva-transformer-quotes.com/sitemap.html'">Sitemap</xsl:when>
             <xsl:when test="s:loc='https://kva-transformer-quotes.com/privacy-policy.html'">Privacy Policy</xsl:when>
             <xsl:when test="s:loc='https://kva-transformer-quotes.com/terms.html'">Terms &amp; Conditions</xsl:when>
+            <xsl:when test="s:loc='https://kva-transformer-quotes.com/affiliate-disclosure.html'">Affiliate Disclosure</xsl:when>
           <xsl:otherwise><xsl:value-of select="s:loc"/></xsl:otherwise>
         </xsl:choose>
       </strong>
@@ -43,6 +44,7 @@
             <xsl:when test="s:loc='https://kva-transformer-quotes.com/sitemap.html'">Every page on kVA Transformer Quotes, grouped by topic.</xsl:when>
             <xsl:when test="s:loc='https://kva-transformer-quotes.com/privacy-policy.html'">How kVA Transformer Quotes collects, uses and protects your information.</xsl:when>
             <xsl:when test="s:loc='https://kva-transformer-quotes.com/terms.html'">Terms and conditions for using kva-transformer-quotes.com.</xsl:when>
+            <xsl:when test="s:loc='https://kva-transformer-quotes.com/affiliate-disclosure.html'">How kVA Transformer Quotes earns money: supplier referral fees and retailer affiliate commissions, and how we keep our guides independent.</xsl:when>
           <xsl:otherwise></xsl:otherwise>
         </xsl:choose>
       </p>
@@ -123,7 +125,7 @@
           <section class="sm-section">
             <div class="sm-head"><h2>Site information</h2></div>
             <p class="sm-note">Policies and this sitemap.</p>
-            <div class="sm-grid"><xsl:apply-templates select="s:urlset/s:url[s:loc='https://kva-transformer-quotes.com/sitemap.html' or s:loc='https://kva-transformer-quotes.com/privacy-policy.html' or s:loc='https://kva-transformer-quotes.com/terms.html']"/></div>
+            <div class="sm-grid"><xsl:apply-templates select="s:urlset/s:url[s:loc='https://kva-transformer-quotes.com/sitemap.html' or s:loc='https://kva-transformer-quotes.com/privacy-policy.html' or s:loc='https://kva-transformer-quotes.com/terms.html' or s:loc='https://kva-transformer-quotes.com/affiliate-disclosure.html']"/></div>
           </section>
         </div>
         <footer class="site-footer">

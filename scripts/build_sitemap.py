@@ -31,6 +31,7 @@ PAGES = [
     ("sitemap.html", "/sitemap.html", "0.3", "weekly", "Site information"),
     ("privacy-policy.html", "/privacy-policy.html", "0.3", "yearly", "Site information"),
     ("terms.html", "/terms.html", "0.3", "yearly", "Site information"),
+    ("affiliate-disclosure.html", "/affiliate-disclosure.html", "0.3", "yearly", "Site information"),
 ]
 SECTION_NOTES = {
     "Start here": "Request quotes, size your transformer and see how the manufacturer network works.",

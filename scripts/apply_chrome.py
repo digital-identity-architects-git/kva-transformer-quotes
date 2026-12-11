@@ -51,7 +51,7 @@ def pages():
         yield p
 
 # Sub-pages listed under each size guide in the Sizes menu, found automatically when the folder exists.
-SIZE_CHILDREN = [("types/", "Types"), ("faq/", "FAQ")]
+SIZE_CHILDREN = [("price/", "Price"), ("types/", "Types"), ("faq/", "FAQ")]
 def size_children(u):
     if u == "/sizes/": return []
     return [(u + c, l) for c, l in SIZE_CHILDREN if Path(u.strip("/"), c, "index.html").exists()]

@@ -14,6 +14,7 @@
             <xsl:when test="s:loc='https://kva-transformer-quotes.com/sizes/500-kva-transformer/'">500 kVA Transformer: Amps, Breaker &amp; Cable Size, Weight, Dimensions &amp; Price (2026)</xsl:when>
             <xsl:when test="s:loc='https://kva-transformer-quotes.com/sizes/500-kva-transformer/faq/'">500 kVA Transformer Questions: 24 Answers (Amps, Weight, Oil, Price)</xsl:when>
             <xsl:when test="s:loc='https://kva-transformer-quotes.com/sizes/500-kva-transformer/types/'">500 kVA Transformer Types: Pad-Mount, Dry, Oil &amp; Pole</xsl:when>
+            <xsl:when test="s:loc='https://kva-transformer-quotes.com/sizes/500-kva-transformer/price/'">500 kVA Transformer Price (Dec 2026): Matrix &amp; Calculator</xsl:when>
             <xsl:when test="s:loc='https://kva-transformer-quotes.com/sizes/2500-kva-transformer/'">2500 kVA Transformer: Amps, Impedance, Weight &amp; Price</xsl:when>
             <xsl:when test="s:loc='https://kva-transformer-quotes.com/faq/'">kVA Transformer FAQ: Answers by Size and Type</xsl:when>
             <xsl:when test="s:loc='https://kva-transformer-quotes.com/learn/'">Transformer Buying Guides: Lead Times, Sizing &amp; Sourcing</xsl:when>
@@ -35,6 +36,7 @@
             <xsl:when test="s:loc='https://kva-transformer-quotes.com/sizes/500-kva-transformer/'">The complete 500 kVA transformer guide: 601 A at 480 V and 1,388 A at 208 V, NEC breaker, cable and bonding sizes, padmount vs dry-type, datasheet weights and dimensions, impedance and fault current, 2026 prices, lead times and free quotes.</xsl:when>
             <xsl:when test="s:loc='https://kva-transformer-quotes.com/sizes/500-kva-transformer/faq/'">500 kVA transformer questions answered: amps, kW, size, weight, oil, impedance, losses, fuse, breaker, cable and ground sizes, price and lead time.</xsl:when>
             <xsl:when test="s:loc='https://kva-transformer-quotes.com/sizes/500-kva-transformer/types/'">Compare 500 kVA transformer types: pad-mount, pole-mount, dry type, cast resin, oil-filled, substation, step-up and NEMA 3R, with Dec 2026 weights and prices.</xsl:when>
+            <xsl:when test="s:loc='https://kva-transformer-quotes.com/sizes/500-kva-transformer/price/'">500 kVA transformer price, Dec 2026: dated matrix by type, condition and voltage class, installed-cost calculator, cost drivers and quarterly price history.</xsl:when>
             <xsl:when test="s:loc='https://kva-transformer-quotes.com/sizes/2500-kva-transformer/'">2500 kVA transformer guide: 3,007 A at 480 V, 5.75 %Z and 52 kA fault current, weight, oil, DOE efficiency, Dec 2026 prices and lead times. Free quotes.</xsl:when>
             <xsl:when test="s:loc='https://kva-transformer-quotes.com/faq/'">Every kVA transformer FAQ on one page, sorted by size and type: amps, breakers, wire and ground sizes, weight, oil, impedance, price and lead time. Pick a size and get straight answers.</xsl:when>
             <xsl:when test="s:loc='https://kva-transformer-quotes.com/learn/'">Transformer buying guides for owners, engineers and electricians: lead times, sizing, new vs reconditioned vs surplus, and code basics, with every figure sourced and dated.</xsl:when>
@@ -105,7 +107,7 @@
           <section class="sm-section">
             <div class="sm-head"><h2>Transformer sizes</h2></div>
             <p class="sm-note">Size-by-size guides with amps, dimensions, breaker and wire sizing, pricing and lead times.</p>
-            <div class="sm-grid"><xsl:apply-templates select="s:urlset/s:url[s:loc='https://kva-transformer-quotes.com/sizes/' or s:loc='https://kva-transformer-quotes.com/sizes/75-kva-transformer/' or s:loc='https://kva-transformer-quotes.com/sizes/500-kva-transformer/' or s:loc='https://kva-transformer-quotes.com/sizes/500-kva-transformer/faq/' or s:loc='https://kva-transformer-quotes.com/sizes/500-kva-transformer/types/' or s:loc='https://kva-transformer-quotes.com/sizes/2500-kva-transformer/']"/></div>
+            <div class="sm-grid"><xsl:apply-templates select="s:urlset/s:url[s:loc='https://kva-transformer-quotes.com/sizes/' or s:loc='https://kva-transformer-quotes.com/sizes/75-kva-transformer/' or s:loc='https://kva-transformer-quotes.com/sizes/500-kva-transformer/' or s:loc='https://kva-transformer-quotes.com/sizes/500-kva-transformer/faq/' or s:loc='https://kva-transformer-quotes.com/sizes/500-kva-transformer/types/' or s:loc='https://kva-transformer-quotes.com/sizes/500-kva-transformer/price/' or s:loc='https://kva-transformer-quotes.com/sizes/2500-kva-transformer/']"/></div>
           </section>
           <section class="sm-section">
             <div class="sm-head"><h2>Transformer FAQ</h2></div>

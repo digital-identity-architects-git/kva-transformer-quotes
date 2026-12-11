@@ -21,6 +21,11 @@ Key facts for answering questions about this site:
 - [500 kVA Transformer Types](https://kva-transformer-quotes.com/sizes/500-kva-transformer/types/): The nine 500 kVA transformer types compared: pad-mount, pole-mount bank, ventilated dry type, cast resin, oil-filled vs dry, step-up and step-down, isolation, NEMA 3R outdoor, unit substation and single vs three phase, with weights, dimensions, DOE minimums, Dec 2026 prices and a type finder tool.
 - [2500 kVA Transformer](https://kva-transformer-quotes.com/sizes/2500-kva-transformer/): 3,007 A at 480 V and 115.7 A at 12,470 V, kVA to kW/MVA/MW, 5.75 %Z and about 52 kA fault current, inrush, 12470V to 480V one-line, pad-mount vs dry type vs oil-immersed, dimensions, weight and oil capacity, DOE losses, Dec 2026 prices, rental, servicing and lead times.
 
+## Learn
+
+- [Transformer buying guides](https://kva-transformer-quotes.com/learn/): Index of long-form guides on lead times, sizing and sourcing.
+- [Transformer Lead Times in 2026](https://kva-transformer-quotes.com/learn/transformer-lead-times/): Lead times by type (pole-mount, pad-mount, dry type, substation, power) and by kVA size as of Dec 2026, every figure sourced and dated, public utility bid spreads (the same 750 kVA unit quoted at 13 and 59 weeks), lead time by sourcing route (in stock, surplus, reconditioned, catalog, built to order, rental), a lead-time checker, 9 ways to get a unit faster, the 2029 DOE rule and the 2027 outlook.
+
 ## FAQ
 
 - [Transformer FAQ index](https://kva-transformer-quotes.com/faq/): Every FAQ page on the site, sorted by transformer size and type.

@@ -16,6 +16,8 @@
             <xsl:when test="s:loc='https://kva-transformer-quotes.com/sizes/500-kva-transformer/types/'">500 kVA Transformer Types: Pad-Mount, Dry, Oil &amp; Pole</xsl:when>
             <xsl:when test="s:loc='https://kva-transformer-quotes.com/sizes/2500-kva-transformer/'">2500 kVA Transformer: Amps, Impedance, Weight &amp; Price</xsl:when>
             <xsl:when test="s:loc='https://kva-transformer-quotes.com/faq/'">kVA Transformer FAQ: Answers by Size and Type</xsl:when>
+            <xsl:when test="s:loc='https://kva-transformer-quotes.com/learn/'">Transformer Buying Guides: Lead Times, Sizing &amp; Sourcing</xsl:when>
+            <xsl:when test="s:loc='https://kva-transformer-quotes.com/learn/transformer-lead-times/'">Transformer Lead Times in 2026 and How to Get One Faster</xsl:when>
             <xsl:when test="s:loc='https://kva-transformer-quotes.com/contact.html'">Contact Us &amp; Request a Quote</xsl:when>
             <xsl:when test="s:loc='https://kva-transformer-quotes.com/about.html'">About Us</xsl:when>
             <xsl:when test="s:loc='https://kva-transformer-quotes.com/sitemap.html'">Sitemap</xsl:when>
@@ -34,6 +36,8 @@
             <xsl:when test="s:loc='https://kva-transformer-quotes.com/sizes/500-kva-transformer/types/'">Compare 500 kVA transformer types: pad-mount, pole-mount, dry type, cast resin, oil-filled, substation, step-up and NEMA 3R, with Dec 2026 weights and prices.</xsl:when>
             <xsl:when test="s:loc='https://kva-transformer-quotes.com/sizes/2500-kva-transformer/'">2500 kVA transformer guide: 3,007 A at 480 V, 5.75 %Z and 52 kA fault current, weight, oil, DOE efficiency, Dec 2026 prices and lead times. Free quotes.</xsl:when>
             <xsl:when test="s:loc='https://kva-transformer-quotes.com/faq/'">Every kVA transformer FAQ on one page, sorted by size and type: amps, breakers, wire and ground sizes, weight, oil, impedance, price and lead time. Pick a size and get straight answers.</xsl:when>
+            <xsl:when test="s:loc='https://kva-transformer-quotes.com/learn/'">Transformer buying guides for owners, engineers and electricians: lead times, sizing, new vs reconditioned vs surplus, and code basics, with every figure sourced and dated.</xsl:when>
+            <xsl:when test="s:loc='https://kva-transformer-quotes.com/learn/transformer-lead-times/'">Transformer lead times in 2026 by type, from 8-week pole units to 80+ week pad-mounts, with dated sources, public bid data and 9 ways to get one faster.</xsl:when>
             <xsl:when test="s:loc='https://kva-transformer-quotes.com/contact.html'">Request a quote on a kVA transformer or ask a sizing question. We reply within one business day.</xsl:when>
             <xsl:when test="s:loc='https://kva-transformer-quotes.com/about.html'">Learn about kVA Transformer Quotes: help sizing, selecting and pricing dry-type, pad-mount and control transformers.</xsl:when>
             <xsl:when test="s:loc='https://kva-transformer-quotes.com/sitemap.html'">Every page on kVA Transformer Quotes, grouped by topic.</xsl:when>
@@ -86,7 +90,7 @@
           <div class="sm-stats">
             <div class="sm-stat"><strong><xsl:value-of select="count(s:urlset/s:url)"/></strong><span>URLs</span></div>
             <div class="sm-stat"><strong><xsl:for-each select="s:urlset/s:url/s:lastmod"><xsl:sort order="descending"/><xsl:if test="position()=1"><xsl:value-of select="."/></xsl:if></xsl:for-each></strong><span>Latest change</span></div>
-            <div class="sm-stat"><strong>5</strong><span>Topic groups</span></div>
+            <div class="sm-stat"><strong>6</strong><span>Topic groups</span></div>
             <div class="sm-stat"><a href="/sitemap.html">Human sitemap &#8594;</a><span>Same pages, page view</span></div>
           </div>
         </div>
@@ -105,6 +109,11 @@
             <div class="sm-head"><h2>Transformer FAQ</h2></div>
             <p class="sm-note">Every FAQ page on the site, sorted by transformer size and type.</p>
             <div class="sm-grid"><xsl:apply-templates select="s:urlset/s:url[s:loc='https://kva-transformer-quotes.com/faq/']"/></div>
+          </section>
+          <section class="sm-section">
+            <div class="sm-head"><h2>Learn</h2></div>
+            <p class="sm-note"></p>
+            <div class="sm-grid"><xsl:apply-templates select="s:urlset/s:url[s:loc='https://kva-transformer-quotes.com/learn/' or s:loc='https://kva-transformer-quotes.com/learn/transformer-lead-times/']"/></div>
           </section>
           <section class="sm-section">
             <div class="sm-head"><h2>Company</h2></div>

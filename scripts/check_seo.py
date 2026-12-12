@@ -13,6 +13,7 @@ PAGES = {
     "sizes/500-kva-transformer/types/index.html": "500 kva transformer types",
     "sizes/500-kva-transformer/price/index.html": "500 kva transformer price",
     "sizes/75-kva-transformer/brands/index.html": "75 kva transformer brands",
+    "sizes/75-kva-transformer/price/index.html": "75 kva transformer price",
     "sizes/2500-kva-transformer/index.html": "2500 kva transformer",
     "faq/index.html": "kva transformer faq",
     "learn/index.html": "transformer buying guides",

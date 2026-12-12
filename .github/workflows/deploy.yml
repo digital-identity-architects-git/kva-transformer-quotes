@@ -177,8 +177,6 @@ jobs:
           SSH="ssh -i $HOME/.ssh/sg_key -p $SG_PORT -o StrictHostKeyChecking=accept-new -o BatchMode=yes -o IdentitiesOnly=yes $SG_USER@$SG_HOST"
           echo "Image files on the server:"
           $SSH "cd $SG_PATH && find . -path ./.well-known -prune -o -type f \( -iname '*.webp' -o -iname '*.png' -o -iname '*.jpg' -o -iname '*.jpeg' \) -printf '%p  %s bytes\n'" | sed 's#^\./##' | sort | tee /tmp/server-images.txt
-          echo "Any file named like a price-page image, anywhere in the account (any folder, any extension):"
-          $SSH "find ~ -path '*/.git' -prune -o -type f -iname '*500-kva-transformer-price*' -printf '%p  %s bytes  %TY-%Tm-%Td %TH:%TM\n'" 2>/dev/null | sed "s#^$HOME#~#" || true
           echo "Images referenced by pages but missing on the server:"
           missing=0
           for img in $(grep -rhoE 'assets/img/[A-Za-z0-9_/.-]+\.webp' --include='*.html' . | sort -u); do

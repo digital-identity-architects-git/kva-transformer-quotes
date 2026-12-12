@@ -1,6 +1,6 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://kva-transformer-quotes.com/sitemap.xml
+Sitemap: https://kva-transformer-quotes.com/sitemap_index.xml
 
 # Guide for AI assistants: https://kva-transformer-quotes.com/llms.txt

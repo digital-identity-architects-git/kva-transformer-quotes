@@ -1,6 +1,10 @@
 #!/usr/bin/env python3
-"""Build sitemap.xml (for search engines), sitemap.xsl (styled view of the XML)
+"""Build the XML sitemaps (for search engines), sitemap.xsl (styled view of every XML file)
 and sitemap.html (designed page for people) from one list of pages.
+
+XML files: sitemap_index.xml lists page-sitemap.xml, size-sitemap.xml and post-sitemap.xml.
+sitemap.xml is a copy of the index, so anything already submitted keeps working.
+Each URL carries the images its page shows (Google image sitemap extension).
 
 Run from the repository root: python3 scripts/build_sitemap.py
 The deploy runs it automatically, so all three always match what's live.
@@ -41,6 +45,40 @@ SECTION_NOTES = {
     "Company": "Who we are, how we're paid and how to reach us.",
     "Site information": "Policies and this sitemap.",
 }
+# Child sitemaps: file, label, one-line description, icon text, lede for its styled view.
+SITEMAPS = [
+    ("page-sitemap.xml", "Pages", "Home, hubs, the FAQ, the Learn index, company and policy pages.", "P",
+     "Home, hubs, company and policy pages: the site's core pages, one row each."),
+    ("size-sitemap.xml", "Size guides", "Size-by-size transformer guides and their price, type and FAQ pages.", "kVA",
+     "Every transformer size guide and its price, type and FAQ pages."),
+    ("post-sitemap.xml", "Guides & articles", "Buying guides from the Learn section: lead times, sourcing and sizing.", "A",
+     "Buying guides and articles from the Learn section."),
+]
+
+
+def sitemap_for(file: str, section: str) -> str:
+    if file.startswith("learn/") and file != "learn/index.html":
+        return "post-sitemap.xml"
+    if file.startswith("sizes/"):
+        return "size-sitemap.xml"
+    return "page-sitemap.xml"
+
+
+def page_images(file: str):
+    if file == "sitemap.html":
+        return []
+    src = Path(file).read_text(encoding="utf-8")
+    out = []
+    for m in re.finditer(r'<img\b[^>]*\bsrc="([^"]+)"', src):
+        u = m.group(1)
+        if "/assets/img/" not in u:
+            continue
+        u = u if u.startswith("http") else SITE + "/" + u.lstrip("/")
+        if u not in out:
+            out.append(u)
+    return out
+
+
 FREQ_LABEL = {"daily": "Daily", "weekly": "Weekly", "monthly": "Monthly", "yearly": "Yearly"}
 
 
@@ -73,15 +111,32 @@ def esc(s: str) -> str:
     return html.escape(s, quote=True)
 
 
-def build_xml(rows):
-    lines = ['<?xml version="1.0" encoding="UTF-8"?>',
-             '<?xml-stylesheet type="text/xsl" href="/sitemap.xsl"?>',
-             '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
-    for r in rows:
-        lines += ["  <url>", f"    <loc>{SITE}{r['path']}</loc>", f"    <lastmod>{r['mod']}</lastmod>",
-                  f"    <changefreq>{r['freq']}</changefreq>", f"    <priority>{r['prio']}</priority>", "  </url>"]
-    lines.append("</urlset>")
-    Path("sitemap.xml").write_text("\n".join(lines) + "\n", encoding="utf-8")
+# sitemap.xsl gives the full styled view where the browser supports XSLT (Firefox, Safari).
+# Chrome and Edge removed XSLT; they fall back to the CSS stylesheet, which styles the raw XML.
+HEAD = ['<?xml version="1.0" encoding="UTF-8"?>', '<?xml-stylesheet type="text/xsl" href="/sitemap.xsl"?>',
+        '<?xml-stylesheet type="text/css" href="/assets/xml-sitemap-raw.css"?>']
+
+
+def build_xml(rows, maps):
+    for fname, *_ in SITEMAPS:
+        items = [r for r in rows if r["map"] == fname]
+        lines = HEAD + [f"<?kvq-sitemap {fname}?>",
+                        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
+                        'xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">']
+        for r in items:
+            lines += ["  <url>", f"    <loc>{SITE}{r['path']}</loc>", f"    <lastmod>{r['mod']}</lastmod>",
+                      f"    <changefreq>{r['freq']}</changefreq>", f"    <priority>{r['prio']}</priority>"]
+            for img in r["images"]:
+                lines.append(f"    <image:image><image:loc>{esc(img)}</image:loc></image:image>")
+            lines.append("  </url>")
+        lines.append("</urlset>")
+        Path(fname).write_text("\n".join(lines) + "\n", encoding="utf-8")
+    idx = HEAD + ["<?kvq-sitemap index?>", '<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
+    for fname, *_ in SITEMAPS:
+        idx += ["  <sitemap>", f"    <loc>{SITE}/{fname}</loc>", f"    <lastmod>{maps[fname]['mod']}</lastmod>", "  </sitemap>"]
+    idx.append("</sitemapindex>")
+    for fname in ("sitemap_index.xml", "sitemap.xml"):
+        Path(fname).write_text("\n".join(idx) + "\n", encoding="utf-8")
 
 
 def build_html(rows, sections, updated):
@@ -112,20 +167,27 @@ def build_html(rows, sections, updated):
     Path("sitemap.html").write_text(out, encoding="utf-8")
 
 
-def build_xsl(rows, sections):
+def build_xsl(rows, maps):
     tmpl = Path("scripts/sitemap-xsl.xsl").read_text(encoding="utf-8")
-    title_when = "\n".join(f'            <xsl:when test="s:loc=\'{SITE}{r["path"]}\'">{esc(r["title"])}</xsl:when>' for r in rows)
-    desc_when = "\n".join(f'            <xsl:when test="s:loc=\'{SITE}{r["path"]}\'">{esc(r["desc"])}</xsl:when>' for r in rows)
-    sec_blocks = []
-    for sec in sections:
-        locs = " or ".join(f"s:loc='{SITE}{r['path']}'" for r in rows if r["section"] == sec)
-        sec_blocks.append(f"""          <section class="sm-section">
-            <div class="sm-head"><h2>{esc(sec)}</h2></div>
-            <p class="sm-note">{esc(SECTION_NOTES.get(sec, ''))}</p>
-            <div class="sm-grid"><xsl:apply-templates select="s:urlset/s:url[{locs}]"/></div>
-          </section>""")
+    w = lambda test, val: f'      <xsl:when test="{test}">{esc(val)}</xsl:when>'
+    title_when = "\n".join(w(f"$loc='{SITE}{r['path']}'", r["title"]) for r in rows)
+    desc_when = "\n".join(w(f"$loc='{SITE}{r['path']}'", r["desc"]) for r in rows)
+    map_when, head_when, lede_when, tabs = [], [], [], []
+    head_when.append(w("$kind='index'", "XML Sitemap Index"))
+    lede_when.append(w("$kind='index'", f"{len(rows)} pages split into {len(SITEMAPS)} sitemaps by type. Open one to see every page it lists."))
+    tabs.append('              <a class="xs-tab" href="/sitemap_index.xml"><xsl:if test="$kind=\'index\'"><xsl:attribute name="aria-current">page</xsl:attribute></xsl:if>All sitemaps</a>')
+    for fname, label, desc, icon, lede in SITEMAPS:
+        m = maps[fname]
+        for field, val in (("name", label), ("desc", desc), ("icon", icon), ("urls", m["urls"]), ("images", m["images"])):
+            map_when.append(w(f"$loc='{SITE}/{fname}' and $field='{field}'", str(val)))
+        head_when.append(w(f"$kind='{fname}'", f"{label} sitemap"))
+        lede_when.append(w(f"$kind='{fname}'", lede))
+        tabs.append(f'              <a class="xs-tab" href="/{fname}"><xsl:if test="$kind=\'{fname}\'"><xsl:attribute name="aria-current">page</xsl:attribute></xsl:if>{esc(label)} <span>{m["urls"]}</span></a>')
     out = (tmpl.replace("{{TITLE_WHEN}}", title_when).replace("{{DESC_WHEN}}", desc_when)
-               .replace("{{SECTIONS}}", "\n".join(sec_blocks)).replace("{{NSECTIONS}}", str(len(sections))))
+               .replace("{{MAP_WHEN}}", "\n".join(map_when)).replace("{{HEAD_WHEN}}", "\n".join(head_when))
+               .replace("{{LEDE_WHEN}}", "\n".join(lede_when)).replace("{{TABS}}", "\n".join(tabs))
+               .replace("{{TOTAL_URLS}}", str(len(rows))).replace("{{TOTAL_IMAGES}}", str(sum(len(r["images"]) for r in rows)))
+               .replace("{{LATEST}}", max(r["mod"] for r in rows)))
     Path("sitemap.xsl").write_text(out, encoding="utf-8")
 
 
@@ -145,17 +207,25 @@ def main() -> None:
         title, desc = page_meta(file)
         rows.append({"file": file, "path": path, "href": path,
                      "prio": prio, "freq": freq, "section": section, "title": title, "desc": desc,
-                     "mod": lastmod(file) if file != "sitemap.html" else date.today().isoformat()})
+                     "mod": lastmod(file) if file != "sitemap.html" else date.today().isoformat(),
+                     "map": sitemap_for(file, section), "images": page_images(file)})
     content_mods = [r["mod"] for r in rows if r["file"] != "sitemap.html"]
     updated = max(content_mods)
     for r in rows:
         if r["file"] == "sitemap.html":
             r["mod"] = updated
     sections = list(dict.fromkeys(r["section"] for r in rows))
-    build_xml(rows)
+    maps = {}
+    for fname, *_ in SITEMAPS:
+        items = [r for r in rows if r["map"] == fname]
+        if not items:
+            raise SystemExit(f"{fname} would be empty")
+        maps[fname] = {"urls": len(items), "images": sum(len(r["images"]) for r in items), "mod": max(r["mod"] for r in items)}
+    build_xml(rows, maps)
     build_html(rows, sections, updated)
-    build_xsl(rows, sections)
-    print(f"sitemap.xml, sitemap.xsl, sitemap.html: {len(rows)} URLs in {len(sections)} sections")
+    build_xsl(rows, maps)
+    print("sitemap_index.xml (+ sitemap.xml copy): " + ", ".join(f"{f} {m['urls']} URLs/{m['images']} images" for f, m in maps.items()))
+    print(f"sitemap.xsl, sitemap.html: {len(rows)} URLs in {len(sections)} sections")
 
 
 if __name__ == "__main__":

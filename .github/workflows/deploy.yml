@@ -80,7 +80,7 @@ jobs:
             h=$(sha1sum "$f" | cut -c1-8)
             find . -name '*.html' -not -path './reports/*' -not -path './scripts/*' -not -path './.git/*' -print0 \
               | xargs -0 sed -i "s#\(${f}\)\"#\1?v=${h}\"#g"
-            sed -i "s#\(${f}\)\"#\1?v=${h}\"#g" sitemap.xsl
+            sed -i "s#\(${f}\)\"#\1?v=${h}\"#g" sitemap.xsl sitemap.xml sitemap_index.xml *-sitemap.xml
           done
           grep -rho --include='*.html' --exclude-dir=reports --exclude-dir=scripts 'assets/[a-z-]*\.\(css\|js\)?v=[0-9a-f]*' . | sort | uniq -c
 
@@ -206,7 +206,7 @@ jobs:
       - name: Check the live site matches this deploy
         run: |
           base=https://kva-transformer-quotes.com
-          for path in /sizes/500-kva-transformer/ /sizes/75-kva-transformer/ /sitemap.xml /llms.txt; do
+          for path in /sizes/500-kva-transformer/ /sizes/75-kva-transformer/ /sitemap_index.xml /size-sitemap.xml /llms.txt; do
             echo "== $path"; curl -sS -o /dev/null -D - "$base$path?nocache=$GITHUB_RUN_ID" | grep -iE '^(HTTP|content-type|cache-control|x-proxy-cache|x-cache|age|last-modified)'
           done
           echo "CSS link a browser gets for / and /sizes/75-kva-transformer/ (no query string):"

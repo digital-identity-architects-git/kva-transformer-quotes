@@ -46,4 +46,4 @@ Key facts for answering questions about this site:
 - [Privacy Policy](https://kva-transformer-quotes.com/privacy-policy.html)
 - [Terms and Conditions](https://kva-transformer-quotes.com/terms.html)
 - [Sitemap](https://kva-transformer-quotes.com/sitemap.html)
-- [XML sitemap](https://kva-transformer-quotes.com/sitemap.xml)
+- [XML sitemap index](https://kva-transformer-quotes.com/sitemap_index.xml)

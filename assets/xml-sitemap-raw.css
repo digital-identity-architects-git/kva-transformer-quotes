@@ -1,0 +1,27 @@
+/* Fallback view of the XML sitemaps for browsers without XSLT (Chrome and Edge removed it).
+   Styles the raw XML elements directly; browsers with XSLT use sitemap.xsl instead. */
+@namespace s url("http://www.sitemaps.org/schemas/sitemap/0.9");
+@namespace image url("http://www.google.com/schemas/sitemap-image/1.1");
+
+s|urlset, s|sitemapindex { display: block; max-width: 1080px; margin: 0 auto; padding: 0 24px 64px;
+  font: 15px/1.55 Inter, "Segoe UI", system-ui, -apple-system, sans-serif; color: #3b4a5f; background: #f4f7fb; }
+:root { background: #f4f7fb; }
+s|urlset::before, s|sitemapindex::before { display: block; margin: 0 -24px 28px; padding: 44px 24px 40px; color: #fff;
+  font-size: 2rem; font-weight: 800; letter-spacing: -.02em;
+  background: radial-gradient(600px 300px at 90% 0%, rgba(26,168,212,.22), transparent 60%), linear-gradient(140deg, #154a72, #0a223f 60%, #071a31); }
+s|sitemapindex::before { content: "kVA Transformer Quotes \2014  XML Sitemap Index"; }
+s|urlset::before { content: "kVA Transformer Quotes \2014  XML Sitemap"; }
+s|url, s|sitemap { display: grid; grid-template-columns: 1fr auto auto auto; gap: 6px 18px; align-items: center;
+  margin: 0 0 12px; padding: 16px 20px; background: #fff; border: 1px solid #e2e8f0; border-left: 4px solid #154a72;
+  border-radius: 12px; box-shadow: 0 1px 2px rgba(10,34,63,.06), 0 8px 22px rgba(10,34,63,.06); }
+s|loc { display: block; font: 600 .95rem/1.4 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; color: #0a223f; word-break: break-all; }
+s|lastmod, s|changefreq, s|priority { display: block; font-size: .8rem; white-space: nowrap; }
+s|lastmod::before { content: "Updated "; color: #94a3b8; }
+s|changefreq { background: #e2f4fb; color: #0c5a78; font-weight: 750; padding: 2px 9px; border-radius: 999px; font-size: .72rem; text-transform: uppercase; letter-spacing: .06em; }
+s|priority::before { content: "Priority "; color: #94a3b8; }
+s|priority { font-weight: 700; color: #0a223f; }
+image|image { display: block; grid-column: 1 / -1; }
+image|loc { display: block; font: .76rem/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; color: #1a7fa3; padding-left: 18px; position: relative; word-break: break-all; }
+image|loc::before { content: "\25A3"; position: absolute; left: 0; color: #f26b1d; }
+s|sitemap { grid-template-columns: 1fr auto; }
+@media (max-width: 640px) { s|url, s|sitemap { grid-template-columns: 1fr; } }

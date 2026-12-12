@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-stylesheet type="text/xsl" href="/sitemap.xsl"?>
+<?xml-stylesheet type="text/css" href="/assets/xml-sitemap-raw.css"?>
+<?kvq-sitemap index?>
+<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <sitemap>
+    <loc>https://kva-transformer-quotes.com/page-sitemap.xml</loc>
+    <lastmod>2026-12-12</lastmod>
+  </sitemap>
+  <sitemap>
+    <loc>https://kva-transformer-quotes.com/size-sitemap.xml</loc>
+    <lastmod>2026-12-12</lastmod>
+  </sitemap>
+  <sitemap>
+    <loc>https://kva-transformer-quotes.com/post-sitemap.xml</loc>
+    <lastmod>2026-12-11</lastmod>
+  </sitemap>
+</sitemapindex>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-stylesheet type="text/xsl" href="/sitemap.xsl"?>
+<?xml-stylesheet type="text/css" href="/assets/xml-sitemap-raw.css"?>
+<?kvq-sitemap post-sitemap.xml?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://kva-transformer-quotes.com/learn/transformer-lead-times/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://kva-transformer-quotes.com/assets/img/transformer-lead-times-hero.webp</image:loc></image:image>
+    <image:image><image:loc>https://kva-transformer-quotes.com/assets/img/transformer-lead-times-reconditioned-testing.webp</image:loc></image:image>
+  </url>
+</urlset>

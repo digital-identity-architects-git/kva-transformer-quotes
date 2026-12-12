@@ -23,6 +23,7 @@ PAGES = [
     ("index.html", "/", "1.0", "weekly", "Start here"),
     ("sizes/index.html", "/sizes/", "0.9", "monthly", "Transformer sizes"),
     ("sizes/75-kva-transformer/index.html", "/sizes/75-kva-transformer/", "0.9", "monthly", "Transformer sizes"),
+    ("sizes/75-kva-transformer/brands/index.html", "/sizes/75-kva-transformer/brands/", "0.8", "monthly", "Transformer sizes"),
     ("sizes/500-kva-transformer/index.html", "/sizes/500-kva-transformer/", "0.9", "monthly", "Transformer sizes"),
     ("sizes/500-kva-transformer/faq/index.html", "/sizes/500-kva-transformer/faq/", "0.7", "monthly", "Transformer sizes"),
     ("sizes/500-kva-transformer/types/index.html", "/sizes/500-kva-transformer/types/", "0.8", "monthly", "Transformer sizes"),

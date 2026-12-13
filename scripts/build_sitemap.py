@@ -33,6 +33,8 @@ PAGES = [
     ("faq/index.html", "/faq/", "0.7", "monthly", "Transformer FAQ"),
     ("learn/index.html", "/learn/", "0.6", "weekly", "Learn"),
     ("learn/transformer-lead-times/index.html", "/learn/transformer-lead-times/", "0.7", "monthly", "Learn"),
+    ("learn/how-to-calculate-transformer-kva/index.html", "/learn/how-to-calculate-transformer-kva/", "0.8", "monthly", "Learn"),
+    ("learn/what-is-kva-on-a-transformer/index.html", "/learn/what-is-kva-on-a-transformer/", "0.7", "monthly", "Learn"),
     ("types/index.html", "/types/", "0.8", "monthly", "Learn"),
     ("voltages/index.html", "/voltages/", "0.8", "monthly", "Learn"),
     ("contact.html", "/contact.html", "0.7", "monthly", "Company"),

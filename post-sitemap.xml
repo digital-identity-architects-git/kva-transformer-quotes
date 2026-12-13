@@ -5,11 +5,27 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://kva-transformer-quotes.com/learn/transformer-lead-times/</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image><image:loc>https://kva-transformer-quotes.com/assets/img/transformer-lead-times-hero.webp</image:loc></image:image>
     <image:image><image:loc>https://kva-transformer-quotes.com/assets/img/transformer-lead-times-reconditioned-testing.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://kva-transformer-quotes.com/learn/how-to-calculate-transformer-kva/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://kva-transformer-quotes.com/assets/img/how-to-calculate-transformer-kva-hero.webp</image:loc></image:image>
+    <image:image><image:loc>https://kva-transformer-quotes.com/assets/img/how-to-calculate-transformer-kva-nameplate.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://kva-transformer-quotes.com/learn/what-is-kva-on-a-transformer/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://kva-transformer-quotes.com/assets/img/what-is-kva-on-a-transformer-hero.webp</image:loc></image:image>
+    <image:image><image:loc>https://kva-transformer-quotes.com/assets/img/what-is-kva-on-a-transformer-nameplate.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://kva-transformer-quotes.com/types/</loc>

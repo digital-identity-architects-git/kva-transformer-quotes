@@ -36,6 +36,7 @@ PAGES = [
     ("learn/how-to-calculate-transformer-kva/index.html", "/learn/how-to-calculate-transformer-kva/", "0.8", "monthly", "Learn"),
     ("learn/what-is-kva-on-a-transformer/index.html", "/learn/what-is-kva-on-a-transformer/", "0.7", "monthly", "Learn"),
     ("types/index.html", "/types/", "0.8", "monthly", "Learn"),
+    ("brands/index.html", "/brands/", "0.8", "monthly", "Learn"),
     ("voltages/index.html", "/voltages/", "0.8", "monthly", "Learn"),
     ("contact.html", "/contact.html", "0.7", "monthly", "Company"),
     ("about.html", "/about.html", "0.6", "monthly", "Company"),
@@ -63,7 +64,7 @@ SITEMAPS = [
 
 
 def sitemap_for(file: str, section: str) -> str:
-    if (file.startswith("learn/") and file != "learn/index.html") or file in ("types/index.html", "voltages/index.html"):
+    if (file.startswith("learn/") and file != "learn/index.html") or file in ("types/index.html", "voltages/index.html", "brands/index.html"):
         return "post-sitemap.xml"
     if file.startswith("sizes/"):
         return "size-sitemap.xml"

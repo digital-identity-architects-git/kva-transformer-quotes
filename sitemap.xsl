@@ -31,6 +31,7 @@
       <xsl:when test="$loc='https://kva-transformer-quotes.com/learn/how-to-calculate-transformer-kva/'">How to Calculate Transformer kVA: Formulas, Examples, Calculator</xsl:when>
       <xsl:when test="$loc='https://kva-transformer-quotes.com/learn/what-is-kva-on-a-transformer/'">What Is kVA on a Transformer? kVA vs kW, Ratings and Amps</xsl:when>
       <xsl:when test="$loc='https://kva-transformer-quotes.com/types/'">Transformer Types Compared: Dry, Pad-Mount, Pole &amp; Specialty</xsl:when>
+      <xsl:when test="$loc='https://kva-transformer-quotes.com/brands/'">Transformer Brands: Manufacturers, Catalog Numbers &amp; Lead Times</xsl:when>
       <xsl:when test="$loc='https://kva-transformer-quotes.com/voltages/'">Transformer Voltage Configurations: Primary and Secondary</xsl:when>
       <xsl:when test="$loc='https://kva-transformer-quotes.com/contact.html'">Contact Us &amp; Request a Quote</xsl:when>
       <xsl:when test="$loc='https://kva-transformer-quotes.com/about.html'">About Us</xsl:when>
@@ -60,6 +61,7 @@
       <xsl:when test="$loc='https://kva-transformer-quotes.com/learn/how-to-calculate-transformer-kva/'">How to calculate transformer kVA for single- and three-phase loads: the formulas, 6 worked examples, NEC sizing rules, motors, derating and a free sizing calculator.</xsl:when>
       <xsl:when test="$loc='https://kva-transformer-quotes.com/learn/what-is-kva-on-a-transformer/'">kVA on a transformer is its apparent power rating: volts times amps it can deliver without overheating. See kVA vs kW, why it&#x27;s rated in kVA, and amps by size.</xsl:when>
       <xsl:when test="$loc='https://kva-transformer-quotes.com/types/'">Compare transformer types side by side: dry-type, pad-mount, pole-mount, substation, network and specialty units, with Dec 2026 prices, lead times and NEC rules.</xsl:when>
+      <xsl:when test="$loc='https://kva-transformer-quotes.com/brands/'">Transformer brands compared: who makes and owns Square D, Eaton, Siemens, ABB, Hitachi, Prolec GE, Howard, ERMCO and more, with a catalog number decoder and lead times.</xsl:when>
       <xsl:when test="$loc='https://kva-transformer-quotes.com/voltages/'">Transformer voltage configurations explained: every common primary and secondary pairing, delta vs wye, 480Y/277, 208Y/120, high leg delta and a picker tool.</xsl:when>
       <xsl:when test="$loc='https://kva-transformer-quotes.com/contact.html'">Request a quote on a kVA transformer or ask a sizing question. We reply within one business day.</xsl:when>
       <xsl:when test="$loc='https://kva-transformer-quotes.com/about.html'">Learn about kVA Transformer Quotes: help sizing, selecting and pricing dry-type, pad-mount and control transformers.</xsl:when>
@@ -87,8 +89,8 @@
       <xsl:when test="$loc='https://kva-transformer-quotes.com/post-sitemap.xml' and $field='name'">Guides &amp; articles</xsl:when>
       <xsl:when test="$loc='https://kva-transformer-quotes.com/post-sitemap.xml' and $field='desc'">Buying and reference guides: lead times, transformer types and voltage configurations.</xsl:when>
       <xsl:when test="$loc='https://kva-transformer-quotes.com/post-sitemap.xml' and $field='icon'">A</xsl:when>
-      <xsl:when test="$loc='https://kva-transformer-quotes.com/post-sitemap.xml' and $field='urls'">5</xsl:when>
-      <xsl:when test="$loc='https://kva-transformer-quotes.com/post-sitemap.xml' and $field='images'">15</xsl:when>
+      <xsl:when test="$loc='https://kva-transformer-quotes.com/post-sitemap.xml' and $field='urls'">6</xsl:when>
+      <xsl:when test="$loc='https://kva-transformer-quotes.com/post-sitemap.xml' and $field='images'">17</xsl:when>
     </xsl:choose>
   </xsl:template>
 
@@ -104,7 +106,7 @@
     </xsl:variable>
     <xsl:variable name="lede">
       <xsl:choose>
-      <xsl:when test="$kind='index'">23 pages split into 3 sitemaps by type. Open one to see every page it lists.</xsl:when>
+      <xsl:when test="$kind='index'">24 pages split into 3 sitemaps by type. Open one to see every page it lists.</xsl:when>
       <xsl:when test="$kind='page-sitemap.xml'">Home, hubs, company and policy pages: the site&#x27;s core pages, one row each.</xsl:when>
       <xsl:when test="$kind='size-sitemap.xml'">Every transformer size guide and its price, type and FAQ pages.</xsl:when>
       <xsl:when test="$kind='post-sitemap.xml'">Buying guides, transformer types and voltage configurations.</xsl:when>
@@ -152,7 +154,7 @@
               <a class="xs-tab" href="/sitemap_index.xml"><xsl:if test="$kind='index'"><xsl:attribute name="aria-current">page</xsl:attribute></xsl:if>All sitemaps</a>
               <a class="xs-tab" href="/page-sitemap.xml"><xsl:if test="$kind='page-sitemap.xml'"><xsl:attribute name="aria-current">page</xsl:attribute></xsl:if>Pages <span>9</span></a>
               <a class="xs-tab" href="/size-sitemap.xml"><xsl:if test="$kind='size-sitemap.xml'"><xsl:attribute name="aria-current">page</xsl:attribute></xsl:if>Size guides <span>9</span></a>
-              <a class="xs-tab" href="/post-sitemap.xml"><xsl:if test="$kind='post-sitemap.xml'"><xsl:attribute name="aria-current">page</xsl:attribute></xsl:if>Guides &amp; articles <span>5</span></a>
+              <a class="xs-tab" href="/post-sitemap.xml"><xsl:if test="$kind='post-sitemap.xml'"><xsl:attribute name="aria-current">page</xsl:attribute></xsl:if>Guides &amp; articles <span>6</span></a>
             </nav>
           </div>
         </section>
@@ -162,8 +164,8 @@
             <xsl:choose>
               <xsl:when test="$isIndex">
                 <div class="sm-stat"><strong><xsl:value-of select="count(s:sitemapindex/s:sitemap)"/></strong><span>Sitemaps</span></div>
-                <div class="sm-stat"><strong>23</strong><span>URLs listed</span></div>
-                <div class="sm-stat"><strong>47</strong><span>Images listed</span></div>
+                <div class="sm-stat"><strong>24</strong><span>URLs listed</span></div>
+                <div class="sm-stat"><strong>49</strong><span>Images listed</span></div>
                 <div class="sm-stat"><strong class="xs-date" data-date="2026-12-13">2026-12-13</strong><span>Latest change</span></div>
               </xsl:when>
               <xsl:otherwise>

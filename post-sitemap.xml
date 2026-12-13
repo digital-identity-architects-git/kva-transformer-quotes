@@ -40,6 +40,14 @@
     <image:image><image:loc>https://kva-transformer-quotes.com/assets/img/transformer-types-specialty-lineup.webp</image:loc></image:image>
   </url>
   <url>
+    <loc>https://kva-transformer-quotes.com/brands/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://kva-transformer-quotes.com/assets/img/transformer-brands-hero.webp</image:loc></image:image>
+    <image:image><image:loc>https://kva-transformer-quotes.com/assets/img/transformer-brands-factory-floor.webp</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://kva-transformer-quotes.com/voltages/</loc>
     <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>

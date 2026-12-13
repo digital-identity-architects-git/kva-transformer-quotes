@@ -1,0 +1,980 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+  <!-- site-head:start -->
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TBL6HNBX"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+  <!-- site-head:end -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Transformer Voltage Configurations: Primary and Secondary</title>
+<meta name="description" content="Transformer voltage configurations explained: every common primary and secondary pairing, delta vs wye, 480Y/277, 208Y/120, high leg delta and a picker tool.">
+<link rel="canonical" href="https://kva-transformer-quotes.com/voltages/">
+<meta name="theme-color" content="#0b1220">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="KVA Transformer Quotes">
+<meta property="og:title" content="Transformer Voltage Configurations: Primary and Secondary Combinations Explained">
+<meta property="og:description" content="A combination matrix of US primary and secondary voltages, wye and delta diagrams, a nameplate voltage decoder and a configuration picker that turns your answer into a quote request.">
+<meta property="og:image" content="https://kva-transformer-quotes.com/assets/img/transformer-voltage-configurations-hero.webp">
+<meta property="og:image:width" content="1448">
+<meta property="og:image:height" content="1086">
+<meta property="og:image:alt" content="Transformer voltage configurations: Open low-voltage compartment of a three-phase pad-mount transformer showing X0 to X3 bushings and the nameplate">
+<meta property="og:url" content="https://kva-transformer-quotes.com/voltages/">
+<meta property="og:locale" content="en_US">
+<meta property="article:published_time" content="2026-12-13">
+<meta property="article:modified_time" content="2026-12-13">
+<meta property="article:section" content="Voltage guides">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" as="image" href="https://kva-transformer-quotes.com/assets/img/transformer-voltage-configurations-hero.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/size-guide.css">
+
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebPage",
+   "@id": "https://kva-transformer-quotes.com/voltages/#webpage",
+   "url": "https://kva-transformer-quotes.com/voltages/",
+   "name": "Transformer Voltage Configurations: Primary and Secondary",
+   "description": "Transformer voltage configurations explained: every common primary and secondary pairing, delta vs wye, 480Y/277, 208Y/120, high leg delta and a picker tool.",
+   "inLanguage": "en-US",
+   "isPartOf": {"@type": "WebSite", "@id": "https://kva-transformer-quotes.com/#website", "url": "https://kva-transformer-quotes.com/", "name": "KVA Transformer Quotes"},
+   "breadcrumb": {"@id": "https://kva-transformer-quotes.com/voltages/#breadcrumb"},
+   "primaryImageOfPage": {"@id": "https://kva-transformer-quotes.com/voltages/#hero-image"},
+   "datePublished": "2026-12-13",
+   "dateModified": "2026-12-13"
+  },
+  {
+   "@type": "BreadcrumbList",
+   "@id": "https://kva-transformer-quotes.com/voltages/#breadcrumb",
+   "itemListElement": [
+    {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://kva-transformer-quotes.com/"},
+    {"@type": "ListItem", "position": 2, "name": "Transformer Voltage Configurations", "item": "https://kva-transformer-quotes.com/voltages/"}
+   ]
+  },
+  {
+   "@type": "ImageObject",
+   "@id": "https://kva-transformer-quotes.com/voltages/#hero-image",
+   "url": "https://kva-transformer-quotes.com/assets/img/transformer-voltage-configurations-hero.webp",
+   "width": 1448,
+   "height": 1086,
+   "caption": "Low-voltage compartment of a three-phase pad-mount transformer with X0 to X3 bushings"
+  },
+  {
+   "@type": "Article",
+   "@id": "https://kva-transformer-quotes.com/voltages/#article",
+   "mainEntityOfPage": {"@id": "https://kva-transformer-quotes.com/voltages/#webpage"},
+   "headline": "Transformer Voltage Configurations: Primary and Secondary Combinations Explained",
+   "description": "Transformer voltage configurations explained: every common primary and secondary pairing, delta vs wye, 480Y/277, 208Y/120, high leg delta and a picker tool.",
+   "image": {"@id": "https://kva-transformer-quotes.com/voltages/#hero-image"},
+   "datePublished": "2026-12-13",
+   "dateModified": "2026-12-13",
+   "inLanguage": "en-US",
+   "articleSection": "Voltage guides",
+   "keywords": "transformer voltage configurations, transformer primary and secondary voltage, common transformer voltages, delta vs wye transformer, delta wye transformer, three phase transformer configurations, high leg delta transformer, open delta transformer, grounded wye transformer, transformer vector group, transformer voltage rating, single phase transformer voltage, transformer taps",
+   "about": [
+    {"@type": "Thing", "name": "Distribution transformer"},
+    {"@type": "Thing", "name": "Three-phase electric power"},
+    {"@type": "Thing", "name": "Delta-wye transformer"}
+   ],
+   "author": {"@type": "Organization", "@id": "https://kva-transformer-quotes.com/#org", "name": "KVA Transformer Quotes", "url": "https://kva-transformer-quotes.com/about.html"},
+   "publisher": {"@type": "Organization", "@id": "https://kva-transformer-quotes.com/#org", "name": "KVA Transformer Quotes", "url": "https://kva-transformer-quotes.com/", "logo": {"@type": "ImageObject", "url": "https://kva-transformer-quotes.com/assets/logo.png"}},
+   "citation": [
+    "IEEE Std C57.12.00, General Requirements for Liquid-Immersed Distribution, Power, and Regulating Transformers",
+    "IEEE Std C57.12.34, Pad-Mounted, Compartmental-Type, Self-Cooled, Three-Phase Distribution Transformers",
+    "ANSI C84.1, Electric Power Systems and Equipment: Voltage Ratings (60 Hz)",
+    "NFPA 70, National Electrical Code, 2023 edition",
+    "https://www.gevernova.com/grid-solutions/products/brochures/CommercialThreePhasePadMounted.pdf"
+   ]
+  },
+  {
+   "@type": "HowTo",
+   "@id": "https://kva-transformer-quotes.com/voltages/#howto",
+   "name": "How to specify a transformer voltage configuration",
+   "step": [
+    {"@type": "HowToStep", "name": "Get the primary from the utility", "text": "Ask the utility for the primary voltage, whether the system is grounded wye or delta, and its transformer specification."},
+    {"@type": "HowToStep", "name": "Choose the secondary from the loads", "text": "Pick 480Y/277 for large mixed loads and 277 V lighting, 208Y/120 for receptacle-heavy buildings, 120/240 single-phase for small services, or a delta secondary for motor-only loads."},
+    {"@type": "HowToStep", "name": "Pick the winding connection", "text": "Use delta to grounded wye for most buildings, grounded wye to grounded wye where the utility requires it, and delta to delta for three-wire motor systems."},
+    {"@type": "HowToStep", "name": "Confirm taps, impedance and phase shift", "text": "Confirm the tap range, %Z against the fault study, and the 30 degree phase shift if the unit will parallel another source."}
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "@id": "https://kva-transformer-quotes.com/voltages/#faq",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "What are the most common transformer voltage configurations?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "In the US, the most common three-phase configurations are a 12470GrdY/7200 or 13200 V primary feeding a 480Y/277 V or 208Y/120 V secondary, and a 480 V delta primary feeding a 208Y/120 V secondary in dry-type units. Single-phase services are almost always 120/240 V. Delta secondaries such as 480 V or 240 V three-wire are used for motor loads that need no neutral."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What is the difference between a delta and a wye transformer?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "A wye winding connects each phase to a common neutral point, so it supplies two voltages, such as 480 V between phases and 277 V to neutral. A delta winding connects each winding between two phases, so it supplies one voltage and no neutral. Wye secondaries suit mixed lighting and receptacle loads; delta secondaries suit motor-only loads."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What does 480Y/277 mean on a transformer?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "480Y/277 means a wye-connected winding with 480 V between any two phases and 277 V from each phase to the neutral, with the neutral brought out to an X0 bushing. It is a four-wire system that runs three-phase motors at 480 V and lighting at 277 V."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What does 12470GrdY/7200 mean?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "12470GrdY/7200 means a grounded-wye winding for a 12,470 V system, with 7,200 V from each phase to neutral. \"Grd\" means the winding has reduced insulation at the neutral end, so it may only be used on a system whose neutral is effectively grounded, which is typical of US four-wire utility distribution."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can a 480 V delta transformer supply 277 V lighting?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. A 480 V three-wire delta secondary has no neutral, so there is no 277 V. You need a 480Y/277 V wye secondary, or a separate transformer that derives a neutral. The same applies to 120 V loads on a 240 V delta unless it is a four-wire high leg delta."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What is a high leg delta transformer?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "A high leg delta is a 240/120 V four-wire, three-phase delta with one winding center-tapped to form a neutral. Two phases read 120 V to neutral and the third, the high leg, reads about 208 V. The NEC requires the high leg to be marked orange (110.15) and placed on the B phase in panelboards (408.3(E)(1))."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Is 208 V the same as 240 V?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. 208 V comes from a 208Y/120 V wye system and 240 V from a 120/240 V single-phase or 240 V delta system. Equipment rated 240 V runs at reduced output on 208 V: a 240 V resistive heater delivers about 75% of its rated heat at 208 V, because power varies with the square of voltage."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Why does a delta-wye transformer have a 30 degree phase shift?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Each secondary wye phase is magnetically tied to a primary delta winding that sits between two phases, so its voltage is displaced by 30 degrees. IEEE C57.12.00 standardizes the low-voltage side lagging the high-voltage side by 30 degrees, which matches IEC vector group Dyn1. Transformers with different phase shifts cannot be paralleled."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can I use a step-down transformer as a step-up transformer?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Often, but only if the manufacturer allows reverse feeding. When a delta-wye unit is reverse fed, the X0 neutral is normally left unconnected, so the output is three-wire with no neutral, and inrush current can be much higher, so size the primary protection under NEC 450.3. Small units with compensated windings also deliver slightly low voltage."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What is the difference between 120/240 and 240/120?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "120/240 describes a single-phase winding in two 120 V sections that can be connected in series for 120/240 V three-wire service or in parallel for 120 V. 240/120 describes a 240 V winding with a mid-tap of limited capacity, or on a three-phase unit, a four-wire high leg delta."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What information do suppliers need to quote a transformer configuration?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Give the primary voltage and connection, the secondary voltage, kVA, phase, pad-mount or dry type, the utility specification if there is one, tap and impedance requirements, and your ZIP code for freight. If you are replacing a unit, a clear photo of the old nameplate answers most of these at once."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+<link rel="stylesheet" href="/assets/chrome.css">
+  <script data-fresh>(function(){var b="__BUILD__";if(b.charAt(0)==="_"||!window.fetch)return;fetch("/version.txt",{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(v){v=v.trim();var k="kvaReload"+v;if(v&&v!==b&&!sessionStorage.getItem(k)){sessionStorage.setItem(k,"1");location.reload();}}).catch(function(){})})();</script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="logo" href="/">
+      <img src="/assets/logo-mark.png" width="50" height="56" alt="">
+      <span class="logo-text"><strong>KVA</strong><span>Transformer Quotes</span></span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="/">Home</a>
+      <div class="dropdown">
+        <button class="dropdown-toggle" aria-expanded="false" aria-haspopup="true">Sizes</button>
+        <div class="dropdown-menu">
+          <a href="/sizes/">All transformer sizes</a>
+          <a href="/sizes/75-kva-transformer/">75 kVA Transformer</a>
+          <a class="sub" href="/sizes/75-kva-transformer/price/">75 kVA Price</a>
+          <a class="sub" href="/sizes/75-kva-transformer/brands/">75 kVA Brands</a>
+          <a href="/sizes/500-kva-transformer/">500 kVA Transformer</a>
+          <a class="sub" href="/sizes/500-kva-transformer/price/">500 kVA Price</a>
+          <a class="sub" href="/sizes/500-kva-transformer/types/">500 kVA Types</a>
+          <a class="sub" href="/sizes/500-kva-transformer/faq/">500 kVA FAQ</a>
+          <a href="/sizes/2500-kva-transformer/">2500 kVA Transformer</a>
+        </div>
+      </div>
+      <a href="/faq/">FAQ</a>
+      <a href="/learn/">Learn</a>
+      <a href="/about.html">About</a>
+      <a href="/contact.html">Contact</a>
+      <a class="btn btn-small" href="#quote">Get a Quote</a>
+    </nav>
+  </div>
+</header>
+
+<style id="page-css">
+.mx td,.mx th{text-align:center;padding:9px 8px}
+.mx td:first-child,.mx th:first-child{text-align:left;white-space:nowrap}
+.mx td small{display:block;font-size:12px;color:var(--muted);font-weight:400}
+.mx .cell{font:700 17px var(--sans);background:none;border:0;cursor:pointer;padding:4px 10px;border-radius:8px;min-width:44px;min-height:36px}
+.mx .cell:hover,.mx .cell:focus-visible{background:#fff3d6;outline:2px solid var(--amber)}
+.mx .c1{color:var(--green)}.mx .c2{color:var(--amber-d)}.mx .c3{color:var(--muted)}.mx .c0{color:#c4cad6;cursor:default}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--muted);margin:6px 0 22px}
+.legend b{margin-right:4px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px}
+.chip{font:600 13.5px var(--mono);padding:7px 12px;border-radius:99px;border:1px solid #33456c;background:var(--ink3);color:#e6ebf5;cursor:pointer;min-height:36px}
+.chip:hover,.chip:focus-visible{border-color:var(--amber);color:var(--amber);outline:none}
+.dec{margin-top:16px;display:grid;gap:8px}
+.dec .row{display:grid;grid-template-columns:160px 1fr;gap:12px;background:#0f1729;border:1px solid #2a3a5e;border-radius:10px;padding:10px 14px;font-size:15px}
+.dec .row b{color:var(--muted-d);font-size:12.5px;text-transform:uppercase;letter-spacing:.05em;font-weight:600}
+.dec .row span{color:#fff}
+.dec .warn{color:#ffb020}
+@media(max-width:560px){.dec .row{grid-template-columns:1fr;gap:2px}}
+.tool .btn.add{margin-top:16px}
+.tool .notes{margin:14px 0 0;padding-left:18px;font-size:14.5px;color:#cfd7e8}
+.tool .notes li{margin-bottom:4px}
+.tool .notes a,.tool .fine a{color:var(--amber)}
+.answer-card .kpis .v{font-size:19px}
+</style>
+
+<div class="hero">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <span>Transformer Voltage Configurations</span></nav>
+    <div class="hero-grid">
+      <div>
+        <span class="eyebrow">Voltage guide · Updated Dec 2026</span>
+        <h1>Transformer Voltage Configurations: <span>Primary and Secondary Combinations Explained</span></h1>
+        <p class="lede">Most US transformers come down to a handful of combinations: a <strong>utility primary</strong> such as 12470GrdY/7200 or 13200 delta, a <strong>secondary of 480Y/277, 208Y/120 or 120/240</strong>, and a <strong>delta–wye or wye–wye</strong> connection between them. This guide puts every common pairing in one matrix, shows what each nameplate string means, and lets you pick a configuration and send it straight to suppliers. Get it right and you can buy from stock. Get it wrong and the unit sits on a pallet while everyone argues about the neutral.</p>
+        <div class="hero-cta">
+          <a class="btn" href="#picker">Pick Your Configuration →</a>
+          <a class="btn ghost" href="#combinations">See the combination matrix</a>
+        </div>
+        <div class="trust"><span>Primary × secondary matrix</span><span>Nameplate voltage decoder</span><span>IEEE C57 and NEC cited</span><span>Free competing quotes</span></div>
+      </div>
+      <div class="hero-fig">
+        <img src="https://kva-transformer-quotes.com/assets/img/transformer-voltage-configurations-hero.webp" alt="Transformer voltage configurations: Open low-voltage compartment of a three-phase pad-mount transformer showing X0 to X3 bushings and the nameplate" fetchpriority="high" width="1448" height="1086">
+        <div class="plate">HV 12470GrdY/7200 · LV 480Y/277<br>Δ–Y shift <b>30° lag</b> · Y–Y <b>0°</b><br>High leg on 240/120 Δ <b>208 V</b></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="wrap answer">
+  <div class="answer-card">
+    <div>
+      <h2>The short answer</h2>
+      <p>A transformer configuration is three choices: the <strong>primary voltage and connection</strong> the utility gives you, the <strong>secondary voltage and connection</strong> your loads need, and the <strong>phase</strong>. For most US buildings that means a delta or grounded-wye primary feeding a <strong>480Y/277 V</strong> secondary (large and industrial loads) or a <strong>208Y/120 V</strong> secondary (offices, retail, apartments). Single-phase services get <strong>120/240 V</strong>. Delta secondaries are for motor loads with no neutral. Use the <a href="#combinations">matrix</a> to see which pairings are common, then the <a href="#picker">picker</a> to build yours.</p>
+    </div>
+    <div class="kpis">
+      <div class="kpi"><div class="v">480Y/277</div><div class="l">Commercial and industrial, 277 V lighting</div></div>
+      <div class="kpi"><div class="v">208Y/120</div><div class="l">Offices, retail, multifamily</div></div>
+      <div class="kpi"><div class="v">120/240</div><div class="l">Single-phase services</div></div>
+      <div class="kpi"><div class="v">12470Y</div><div class="l">Common 15 kV class utility primary</div></div>
+      <div class="kpi"><div class="v">30°</div><div class="l">Delta–wye phase shift (ANSI lag)</div></div>
+      <div class="kpi"><div class="v">208 V</div><div class="l">High leg to neutral, 240/120 V delta</div></div>
+    </div>
+  </div>
+</div>
+
+<div class="wrap layout">
+  <aside class="toc" aria-label="On this page">
+    <div class="t">On this page</div>
+    <ol>
+      <li><a href="#benefits">Benefits</a></li>
+      <li><a href="#basics">What a configuration is</a></li>
+      <li><a href="#combinations">Combination matrix</a></li>
+      <li><a href="#secondary">Common secondary voltages</a></li>
+      <li><a href="#primary">Primary voltages</a></li>
+      <li><a href="#wye-delta">Delta vs wye</a></li>
+      <li><a href="#winding">Winding connections</a></li>
+      <li><a href="#phase-shift">Phase shift and vector groups</a></li>
+      <li><a href="#single-phase">Single-phase configurations</a></li>
+      <li><a href="#notation">Reading voltage ratings</a></li>
+      <li><a href="#picker">Configuration picker</a></li>
+      <li><a href="#taps">Taps and nameplate voltage</a></li>
+      <li><a href="#reverse">Reverse feeding</a></li>
+      <li><a href="#grounding">Grounding and NEC</a></li>
+      <li><a href="#sizes">Amps by size</a></li>
+      <li><a href="#network">Why us</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a href="#sources">Sources</a></li>
+      <li><a href="#quote">Get a quote</a></li>
+    </ol>
+    <a class="btn" href="#quote">Quote My Configuration</a>
+  </aside>
+
+  <main>
+
+<section id="benefits">
+  <span class="kicker">01 · Payoff</span>
+  <h2>Benefits of Getting Transformer Voltage Configurations Right</h2>
+  <p>Specifying the right configuration the first time saves weeks, not just paperwork. Here's what it buys you.</p>
+  <div class="cards">
+    <div class="card"><div class="ico">⏱</div><h4>More units to choose from</h4><p>Standard pairings like 480Δ–208Y/120 and 12470GrdY/7200–480Y/277 open up stock, reconditioned and surplus inventory.</p></div>
+    <div class="card"><div class="ico">✓</div><h4>Utility approval on the first pass</h4><p>A primary connection that matches the utility spec avoids the resubmittal loop.</p></div>
+    <div class="card"><div class="ico">N</div><h4>The neutral you actually need</h4><p>277 V lighting and 120 V receptacles need a wye or four-wire delta; motor-only loads don't.</p></div>
+    <div class="card"><div class="ico">30°</div><h4>No surprises at the tie breaker</h4><p>Matching phase shift keeps paralleling, transfer schemes and future expansions possible.</p></div>
+    <div class="card"><div class="ico">%Z</div><h4>Protection that still coordinates</h4><p>The right voltage, taps and impedance keep fault current and breaker settings where the study put them.</p></div>
+  </div>
+</section>
+
+<section id="basics">
+  <span class="kicker">02 · The basics</span>
+  <h2>What Transformer Voltage Configurations Mean</h2>
+  <p>Transformer voltage configurations describe how a unit connects the voltage you have to the voltage you need. Every configuration has three parts, and all three are on the nameplate:</p>
+  <ol class="steps">
+    <li><b>Primary (H) side</b>The utility or upstream system voltage, and whether that winding is connected in delta or wye. Example: <span class="mono">12470GrdY/7200</span>, a grounded-wye winding on a 12,470 V system.</li>
+    <li><b>Secondary (X) side</b>The voltage your loads run on, and its connection. Example: <span class="mono">480Y/277</span>, a four-wire wye with 480 V between phases and 277 V to neutral.</li>
+    <li><b>Phase and connection</b>Single-phase or three-phase, plus how the two windings relate: delta–wye, wye–wye, delta–delta or wye–delta. That choice sets the neutral, the ground-fault path and the phase shift.</li>
+  </ol>
+  <p>The utility decides the primary, your loads decide the secondary, and the connection follows from both. If you're replacing a unit, the old nameplate already answers all three questions. If you're comparing equipment types rather than voltages, see the <a href="/types/">transformer types guide</a>.</p>
+</section>
+
+<section id="combinations">
+  <span class="kicker">03 · The matrix</span>
+  <h2>Transformer Primary and Secondary Voltage Combinations: The Matrix</h2>
+  <p>About two dozen combinations cover nearly every US job, and only a few of them are routinely sitting in someone's yard. Each row is a transformer primary and secondary voltage pairing; the symbol tells you how readily it's available. Select any cell to load it into the <a href="#picker">configuration picker</a>.</p>
+  <div class="tbl-wrap"><table class="mx">
+    <thead><tr><th>Primary ↓ · Secondary →</th><th>120/240 1Ø</th><th>208Y/120</th><th>480Y/277</th><th>240/120 Δ 4W</th><th>240 Δ</th><th>480 Δ</th><th>600Y/347</th></tr></thead>
+    <tbody>
+      <tr><td class="mono">480<small>LV dry type</small></td><td><button type="button" class="cell c1" data-p="p480" data-s="s120240" aria-label="480 V delta (dry type) to 120/240 1Ø: common">●</button></td><td><button type="button" class="cell c1" data-p="p480" data-s="s208" aria-label="480 V delta (dry type) to 208Y/120: common">●</button></td><td><button type="button" class="cell c2" data-p="p480" data-s="s480y" aria-label="480 V delta (dry type) to 480Y/277: standard build">●</button></td><td><button type="button" class="cell c2" data-p="p480" data-s="s240hl" aria-label="480 V delta (dry type) to 240/120 Δ 4W: standard build">●</button></td><td><button type="button" class="cell c2" data-p="p480" data-s="s240d" aria-label="480 V delta (dry type) to 240 Δ: standard build">●</button></td><td><button type="button" class="cell c2" data-p="p480" data-s="s480d" aria-label="480 V delta (dry type) to 480 Δ: standard build">●</button></td><td><button type="button" class="cell c3" data-p="p480" data-s="s600y" aria-label="480 V delta (dry type) to 600Y/347: special order">○</button></td></tr>
+      <tr><td class="mono">208<small>step-up</small></td><td><button type="button" class="cell c2" data-p="p208" data-s="s120240" aria-label="208 V (step-up) to 120/240 1Ø: standard build">●</button></td><td><button type="button" class="cell c3" data-p="p208" data-s="s208" aria-label="208 V (step-up) to 208Y/120: special order">○</button></td><td><button type="button" class="cell c2" data-p="p208" data-s="s480y" aria-label="208 V (step-up) to 480Y/277: standard build">●</button></td><td><button type="button" class="cell c3" data-p="p208" data-s="s240hl" aria-label="208 V (step-up) to 240/120 Δ 4W: special order">○</button></td><td><button type="button" class="cell c3" data-p="p208" data-s="s240d" aria-label="208 V (step-up) to 240 Δ: special order">○</button></td><td><button type="button" class="cell c2" data-p="p208" data-s="s480d" aria-label="208 V (step-up) to 480 Δ: standard build">●</button></td><td><button type="button" class="cell c3" data-p="p208" data-s="s600y" aria-label="208 V (step-up) to 600Y/347: special order">○</button></td></tr>
+      <tr><td class="mono">600<small>LV, mostly Canada</small></td><td><button type="button" class="cell c2" data-p="p600" data-s="s120240" aria-label="600 V delta to 120/240 1Ø: standard build">●</button></td><td><button type="button" class="cell c2" data-p="p600" data-s="s208" aria-label="600 V delta to 208Y/120: standard build">●</button></td><td><button type="button" class="cell c2" data-p="p600" data-s="s480y" aria-label="600 V delta to 480Y/277: standard build">●</button></td><td><button type="button" class="cell c3" data-p="p600" data-s="s240hl" aria-label="600 V delta to 240/120 Δ 4W: special order">○</button></td><td><button type="button" class="cell c3" data-p="p600" data-s="s240d" aria-label="600 V delta to 240 Δ: special order">○</button></td><td><button type="button" class="cell c2" data-p="p600" data-s="s480d" aria-label="600 V delta to 480 Δ: standard build">●</button></td><td><button type="button" class="cell c2" data-p="p600" data-s="s600y" aria-label="600 V delta to 600Y/347: standard build">●</button></td></tr>
+      <tr><td class="mono">4160<small>5 kV class</small></td><td><button type="button" class="cell c3" data-p="p4160" data-s="s120240" aria-label="4160 V delta to 120/240 1Ø: special order">○</button></td><td><button type="button" class="cell c2" data-p="p4160" data-s="s208" aria-label="4160 V delta to 208Y/120: standard build">●</button></td><td><button type="button" class="cell c1" data-p="p4160" data-s="s480y" aria-label="4160 V delta to 480Y/277: common">●</button></td><td><button type="button" class="cell c3" data-p="p4160" data-s="s240hl" aria-label="4160 V delta to 240/120 Δ 4W: special order">○</button></td><td><button type="button" class="cell c3" data-p="p4160" data-s="s240d" aria-label="4160 V delta to 240 Δ: special order">○</button></td><td><button type="button" class="cell c2" data-p="p4160" data-s="s480d" aria-label="4160 V delta to 480 Δ: standard build">●</button></td><td><button type="button" class="cell c3" data-p="p4160" data-s="s600y" aria-label="4160 V delta to 600Y/347: special order">○</button></td></tr>
+      <tr><td class="mono">12470GrdY/7200<small>15 kV class</small></td><td><button type="button" class="cell c1" data-p="p12470" data-s="s120240" aria-label="12470GrdY/7200 to 120/240 1Ø: common">●</button></td><td><button type="button" class="cell c1" data-p="p12470" data-s="s208" aria-label="12470GrdY/7200 to 208Y/120: common">●</button></td><td><button type="button" class="cell c1" data-p="p12470" data-s="s480y" aria-label="12470GrdY/7200 to 480Y/277: common">●</button></td><td><button type="button" class="cell c2" data-p="p12470" data-s="s240hl" aria-label="12470GrdY/7200 to 240/120 Δ 4W: standard build">●</button></td><td><button type="button" class="cell c3" data-p="p12470" data-s="s240d" aria-label="12470GrdY/7200 to 240 Δ: special order">○</button></td><td><button type="button" class="cell c2" data-p="p12470" data-s="s480d" aria-label="12470GrdY/7200 to 480 Δ: standard build">●</button></td><td><button type="button" class="cell c3" data-p="p12470" data-s="s600y" aria-label="12470GrdY/7200 to 600Y/347: special order">○</button></td></tr>
+      <tr><td class="mono">13200GrdY/7620<small>15 kV class</small></td><td><button type="button" class="cell c1" data-p="p13200y" data-s="s120240" aria-label="13200GrdY/7620 to 120/240 1Ø: common">●</button></td><td><button type="button" class="cell c1" data-p="p13200y" data-s="s208" aria-label="13200GrdY/7620 to 208Y/120: common">●</button></td><td><button type="button" class="cell c1" data-p="p13200y" data-s="s480y" aria-label="13200GrdY/7620 to 480Y/277: common">●</button></td><td><button type="button" class="cell c2" data-p="p13200y" data-s="s240hl" aria-label="13200GrdY/7620 to 240/120 Δ 4W: standard build">●</button></td><td><button type="button" class="cell c3" data-p="p13200y" data-s="s240d" aria-label="13200GrdY/7620 to 240 Δ: special order">○</button></td><td><button type="button" class="cell c2" data-p="p13200y" data-s="s480d" aria-label="13200GrdY/7620 to 480 Δ: standard build">●</button></td><td><button type="button" class="cell c3" data-p="p13200y" data-s="s600y" aria-label="13200GrdY/7620 to 600Y/347: special order">○</button></td></tr>
+      <tr><td class="mono">13200 · 13800<small>15 kV class</small></td><td><button type="button" class="cell c2" data-p="p13200d" data-s="s120240" aria-label="13200 or 13800 V delta to 120/240 1Ø: standard build">●</button></td><td><button type="button" class="cell c2" data-p="p13200d" data-s="s208" aria-label="13200 or 13800 V delta to 208Y/120: standard build">●</button></td><td><button type="button" class="cell c1" data-p="p13200d" data-s="s480y" aria-label="13200 or 13800 V delta to 480Y/277: common">●</button></td><td><button type="button" class="cell c3" data-p="p13200d" data-s="s240hl" aria-label="13200 or 13800 V delta to 240/120 Δ 4W: special order">○</button></td><td><button type="button" class="cell c3" data-p="p13200d" data-s="s240d" aria-label="13200 or 13800 V delta to 240 Δ: special order">○</button></td><td><button type="button" class="cell c2" data-p="p13200d" data-s="s480d" aria-label="13200 or 13800 V delta to 480 Δ: standard build">●</button></td><td><button type="button" class="cell c3" data-p="p13200d" data-s="s600y" aria-label="13200 or 13800 V delta to 600Y/347: special order">○</button></td></tr>
+      <tr><td class="mono">24940GrdY/14400<small>25 kV class</small></td><td><button type="button" class="cell c2" data-p="p24940" data-s="s120240" aria-label="24940GrdY/14400 to 120/240 1Ø: standard build">●</button></td><td><button type="button" class="cell c2" data-p="p24940" data-s="s208" aria-label="24940GrdY/14400 to 208Y/120: standard build">●</button></td><td><button type="button" class="cell c2" data-p="p24940" data-s="s480y" aria-label="24940GrdY/14400 to 480Y/277: standard build">●</button></td><td><button type="button" class="cell c3" data-p="p24940" data-s="s240hl" aria-label="24940GrdY/14400 to 240/120 Δ 4W: special order">○</button></td><td><button type="button" class="cell c3" data-p="p24940" data-s="s240d" aria-label="24940GrdY/14400 to 240 Δ: special order">○</button></td><td><button type="button" class="cell c3" data-p="p24940" data-s="s480d" aria-label="24940GrdY/14400 to 480 Δ: special order">○</button></td><td><button type="button" class="cell c3" data-p="p24940" data-s="s600y" aria-label="24940GrdY/14400 to 600Y/347: special order">○</button></td></tr>
+      <tr><td class="mono">34500GrdY/19920<small>35 kV class</small></td><td><button type="button" class="cell c3" data-p="p34500" data-s="s120240" aria-label="34500GrdY/19920 to 120/240 1Ø: special order">○</button></td><td><button type="button" class="cell c3" data-p="p34500" data-s="s208" aria-label="34500GrdY/19920 to 208Y/120: special order">○</button></td><td><button type="button" class="cell c2" data-p="p34500" data-s="s480y" aria-label="34500GrdY/19920 to 480Y/277: standard build">●</button></td><td><span class="cell c0" title="not a normal pairing">–</span></td><td><span class="cell c0" title="not a normal pairing">–</span></td><td><button type="button" class="cell c3" data-p="p34500" data-s="s480d" aria-label="34500GrdY/19920 to 480 Δ: special order">○</button></td><td><button type="button" class="cell c3" data-p="p34500" data-s="s600y" aria-label="34500GrdY/19920 to 600Y/347: special order">○</button></td></tr>
+    </tbody>
+  </table></div>
+  <div class="legend"><span><b class="yes">●</b>Common: usually in stock, surplus or reconditioned</span><span><b class="meh">●</b>Standard catalog build</span><span><b>○</b>Special order or uncommon</span><span><b>–</b>Not a normal pairing</span></div>
+  <p class="caption">Availability is our read of the US market as of Dec 2026, from supplier stock lists and quote requests. Stock moves weekly; an amber cell can be on a shelf and a green one can be gone by Friday.</p>
+  <div class="note blue"><b>Shortcut</b>If your spec lands on a green cell, quote in-stock, reconditioned and surplus units alongside new. Those combinations are where the weeks-not-months options live, as shown in our <a href="/learn/transformer-lead-times/">transformer lead times guide</a>.</div>
+</section>
+
+<section id="secondary">
+  <span class="kicker">04 · Secondary side</span>
+  <h2>Common Transformer Voltages in the US</h2>
+  <p>Seven secondary systems cover almost every US building, and two of them, 480Y/277 and 208Y/120, cover most commercial work. These are the common transformer voltages listed as nominal system voltages in ANSI C84.1, with the loads each one is built for.</p>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th>Secondary</th><th>Phase · wires</th><th class="num">Line-line</th><th class="num">Line-neutral</th><th>Typical loads</th></tr></thead>
+    <tbody>
+      <tr class="hl"><td class="mono">480Y/277</td><td>3Ø · 4-wire</td><td class="num">480 V</td><td class="num">277 V</td><td>Large commercial and industrial, HVAC, motors, 277 V lighting</td></tr>
+      <tr class="hl"><td class="mono">208Y/120</td><td>3Ø · 4-wire</td><td class="num">208 V</td><td class="num">120 V</td><td>Offices, retail, schools, multifamily, receptacle-heavy loads</td></tr>
+      <tr><td class="mono">120/240</td><td>1Ø · 3-wire</td><td class="num">240 V</td><td class="num">120 V</td><td>Homes, small shops, single-phase services</td></tr>
+      <tr><td class="mono">240/120 Δ</td><td>3Ø · 4-wire</td><td class="num">240 V</td><td class="num">120 V (high leg 208 V)</td><td>Farms, older shops mixing 3Ø motors with 120 V loads</td></tr>
+      <tr><td class="mono">480 Δ</td><td>3Ø · 3-wire</td><td class="num">480 V</td><td class="num">none</td><td>Motor-only industrial loads, older plants</td></tr>
+      <tr><td class="mono">240 Δ</td><td>3Ø · 3-wire</td><td class="num">240 V</td><td class="num">none</td><td>Irrigation pumps, older industrial</td></tr>
+      <tr><td class="mono">600Y/347</td><td>3Ø · 4-wire</td><td class="num">600 V</td><td class="num">347 V</td><td>Canada mainly; some US industrial</td></tr>
+    </tbody>
+  </table></div>
+  <p>The rule of thumb: if you need a neutral, you need a wye or a four-wire delta. If the panel schedule is all motors and you'll never hang a 120 V or 277 V load, a three-wire delta keeps things simple.</p>
+
+  <h3>High Leg Delta Transformer: 240/120 V Four-Wire</h3>
+  <p>A high leg delta transformer gives you 240 V three-phase and 120/240 V single-phase from one bank, at the cost of one phase sitting at about 208 V to neutral. One delta winding is center-tapped to make the neutral, so the two phases on that winding read 120 V to neutral and the third, the high leg, reads 240 × √3 ÷ 2 ≈ 208 V. Connect a 120 V load to it and the load finds out quickly.</p>
+  <div class="diagram">
+    <svg viewBox="0 0 900 300" role="img" aria-labelledby="hl-t hl-d" xmlns="http://www.w3.org/2000/svg" font-family="Inter,Arial,sans-serif">
+      <title id="hl-t">240/120 V four-wire high leg delta</title>
+      <desc id="hl-d">A delta triangle with phases A, B and C at the corners. The winding between A and C is center-tapped to form the neutral N. A to N and C to N measure 120 volts. A to B, B to C and C to A measure 240 volts. B, the high leg, measures about 208 volts to neutral and must be marked orange.</desc>
+      <g stroke="#0b1220" stroke-width="3" fill="none">
+        <line x1="150" y1="250" x2="450" y2="250"/>
+        <line x1="150" y1="250" x2="300" y2="40" stroke="#dc2626"/>
+        <line x1="450" y1="250" x2="300" y2="40" stroke="#dc2626"/>
+      </g>
+      <line x1="300" y1="250" x2="300" y2="40" stroke="#dc2626" stroke-width="2" stroke-dasharray="6 6"/>
+      <g font-size="15" fill="#0b1220" font-weight="700" text-anchor="middle">
+        <circle cx="150" cy="250" r="7" fill="#0b1220"/><text x="130" y="276">A</text>
+        <circle cx="450" cy="250" r="7" fill="#0b1220"/><text x="470" y="276">C</text>
+        <circle cx="300" cy="40" r="7" fill="#dc2626"/><text x="300" y="26" fill="#dc2626">B (high leg)</text>
+        <circle cx="300" cy="250" r="7" fill="#ffb020" stroke="#0b1220"/><text x="300" y="282">N</text>
+      </g>
+      <g font-size="13.5" fill="#5b6478" text-anchor="middle">
+        <text x="225" y="242">120 V</text><text x="375" y="242">120 V</text>
+        <text x="196" y="140" transform="rotate(-54 196 140)">240 V</text>
+        <text x="404" y="140" transform="rotate(54 404 140)">240 V</text>
+        <text x="292" y="170" fill="#dc2626" text-anchor="end">208 V to N</text>
+      </g>
+      <g font-size="14" fill="#0b1220">
+        <text x="560" y="70" font-weight="700">Measure from the neutral</text>
+        <text x="560" y="102">A–N: 120 V</text>
+        <text x="560" y="128">C–N: 120 V</text>
+        <text x="560" y="154" fill="#dc2626" font-weight="700">B–N: ≈ 208 V (high leg)</text>
+        <text x="560" y="190" font-weight="700">Between phases</text>
+        <text x="560" y="222">A–B, B–C, C–A: 240 V</text>
+        <text x="560" y="258" fill="#5b6478" font-size="12.5">Mark the high leg orange, NEC 110.15.</text><text x="560" y="278" fill="#5b6478" font-size="12.5">B phase in panelboards, NEC 408.3(E)(1).</text>
+      </g>
+    </svg>
+  </div>
+
+  <h3>Corner Grounded Delta and Ungrounded Delta</h3>
+  <p>A three-wire delta secondary has no neutral, so it's either ungrounded, corner grounded or impedance grounded. Ungrounded systems keep running through a first ground fault but need ground detectors under NEC 250.21(B). A corner grounded delta grounds one phase conductor, which NEC 250.26 lets you do and which makes that phase read 0 V to ground and the other two read full line voltage. High-resistance grounding of a wye, under NEC 250.36, is the modern way to get continuity of service without either quirk. Replacing an old delta service? Find out which of the three you have before anyone orders a new unit.</p>
+</section>
+
+<section id="primary">
+  <span class="kicker">05 · Primary side</span>
+  <h2>Transformer Primary Voltage: Utility Distribution Classes</h2>
+  <p>Your transformer primary voltage is whatever the utility runs past the site, and you don't get to pick it. US distribution primaries fall into four insulation classes. The grounded-wye systems carry a neutral, which is why the nameplate shows both voltages.</p>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th>System voltage</th><th class="num">Line-neutral</th><th>Class</th><th class="num">Typical HV BIL</th><th>Usual connection</th></tr></thead>
+    <tbody>
+      <tr><td class="mono">2400 · 4160 · 4800</td><td class="num">2,400 V (on 4160Y)</td><td>5 kV</td><td class="num">45–60 kV</td><td>Delta or wye; older urban and industrial plant systems</td></tr>
+      <tr><td class="mono">7200 · 8320Y/4800</td><td class="num">4,800 V</td><td>15 kV</td><td class="num">75 kV</td><td>Older utility circuits</td></tr>
+      <tr class="hl"><td class="mono">12470GrdY/7200</td><td class="num">7,200 V</td><td>15 kV</td><td class="num">95 kV</td><td>Grounded wye; very common US distribution primary</td></tr>
+      <tr class="hl"><td class="mono">13200GrdY/7620</td><td class="num">7,620 V</td><td>15 kV</td><td class="num">95 kV</td><td>Grounded wye</td></tr>
+      <tr><td class="mono">13200 · 13800 delta</td><td class="num">none</td><td>15 kV</td><td class="num">95 kV</td><td>Delta; industrial and campus systems</td></tr>
+      <tr><td class="mono">13800GrdY/7970</td><td class="num">7,970 V</td><td>15 kV</td><td class="num">95 kV</td><td>Grounded wye</td></tr>
+      <tr><td class="mono">22860GrdY/13200 · 24940GrdY/14400</td><td class="num">13,200–14,400 V</td><td>25 kV</td><td class="num">125 kV</td><td>Grounded wye; newer suburban and rural feeders</td></tr>
+      <tr><td class="mono">34500GrdY/19920</td><td class="num">19,920 V</td><td>35 kV</td><td class="num">150 kV</td><td>Grounded wye; large sites, wind and solar collection</td></tr>
+    </tbody>
+  </table></div>
+  <p class="caption">BIL values are typical dead-front pad-mount ratings from a major maker's published table; confirm against the utility spec and the submittal.</p>
+
+  <h3>Dual Voltage Transformer Primaries</h3>
+  <p>A dual voltage transformer has a primary you can reconnect for two system voltages, written with an "×" such as <span class="mono">24940GrdY/14400 × 12470GrdY/7200</span>. Utilities buy them for circuits scheduled to convert to a higher voltage, and they're a good surplus find because they fit more sites. Confirm the full kVA rating applies in both positions, and that the switch or link is set for your system before energizing, because the factory doesn't know your feeder.</p>
+</section>
+
+<section id="wye-delta">
+  <span class="kicker">06 · Connections</span>
+  <h2>Delta vs Wye Transformer Connections</h2>
+  <p>Wye gives you a neutral and two voltages; delta gives you one voltage and no neutral. That's the whole delta vs wye transformer decision for the secondary, and the diagrams show why: in a wye, each winding sits between a phase and the common neutral point, so line voltage is √3 times the winding voltage. In a delta, each winding sits between two phases, so line voltage equals winding voltage.</p>
+  <div class="diagram">
+    <svg viewBox="0 0 900 300" role="img" aria-labelledby="wd-t wd-d" xmlns="http://www.w3.org/2000/svg" font-family="Inter,Arial,sans-serif">
+      <title id="wd-t">Wye and delta connections compared</title>
+      <desc id="wd-d">Left: a wye connection with three windings meeting at neutral N, labeled 277 volts phase to neutral and 480 volts phase to phase for a 480Y/277 system. Right: a delta connection with three windings forming a triangle, each 480 volts phase to phase, with no neutral.</desc>
+      <text x="225" y="28" font-size="16" font-weight="700" text-anchor="middle" fill="#0b1220">Wye (480Y/277, 4-wire)</text>
+      <g stroke="#2f7cf6" stroke-width="3">
+        <line x1="225" y1="160" x2="225" y2="60"/>
+        <line x1="225" y1="160" x2="138" y2="210"/>
+        <line x1="225" y1="160" x2="312" y2="210"/>
+      </g>
+      <line x1="138" y1="210" x2="312" y2="210" stroke="#9aa6bf" stroke-width="1.5" stroke-dasharray="5 5"/>
+      <g font-size="14" font-weight="700" fill="#0b1220" text-anchor="middle">
+        <circle cx="225" cy="60" r="7" fill="#0b1220"/><text x="225" y="48">X1</text>
+        <circle cx="138" cy="210" r="7" fill="#0b1220"/><text x="118" y="232">X2</text>
+        <circle cx="312" cy="210" r="7" fill="#0b1220"/><text x="332" y="232">X3</text>
+        <circle cx="225" cy="160" r="8" fill="#ffb020" stroke="#0b1220"/><text x="250" y="166" text-anchor="start">X0 (N)</text>
+      </g>
+      <g font-size="13" fill="#5b6478" text-anchor="middle">
+        <text x="200" y="112" text-anchor="end">277 V</text>
+        <text x="225" y="250">480 V phase to phase</text>
+        <text x="225" y="272">277 V phase to neutral</text>
+      </g>
+      <text x="675" y="28" font-size="16" font-weight="700" text-anchor="middle" fill="#0b1220">Delta (480, 3-wire)</text>
+      <g stroke="#0b1220" stroke-width="3" fill="none">
+        <polygon points="675,60 575,215 775,215"/>
+      </g>
+      <g font-size="14" font-weight="700" fill="#0b1220" text-anchor="middle">
+        <circle cx="675" cy="60" r="7" fill="#0b1220"/><text x="675" y="48">X1</text>
+        <circle cx="575" cy="215" r="7" fill="#0b1220"/><text x="555" y="236">X2</text>
+        <circle cx="775" cy="215" r="7" fill="#0b1220"/><text x="795" y="236">X3</text>
+      </g>
+      <g font-size="13" fill="#5b6478" text-anchor="middle">
+        <text x="605" y="130" text-anchor="end">480 V</text>
+        <text x="745" y="130" text-anchor="start">480 V</text>
+        <text x="675" y="207">480 V</text>
+        <text x="675" y="250">480 V phase to phase</text>
+        <text x="675" y="272">no neutral</text>
+      </g>
+    </svg>
+  </div>
+  <div class="vs">
+    <div class="card"><h4>Wye secondary</h4><ul><li>Two voltages: 480/277 or 208/120</li><li>Neutral point, solidly grounded in most buildings</li><li>Single-phase loads spread across three phases</li><li>Ground faults trip quickly and predictably</li><li>Default for new commercial work</li></ul></div>
+    <div class="card"><h4>Delta secondary</h4><ul><li>One voltage: 480 or 240, unless center-tapped</li><li>No neutral for 120 V or 277 V loads</li><li>Triplen harmonic currents circulate in the winding</li><li>Can run as open delta if one unit of a bank fails</li><li>Common on motor-only and older industrial systems</li></ul></div>
+  </div>
+  <figure>
+    <img src="https://kva-transformer-quotes.com/assets/img/transformer-voltage-configurations-bushings.webp" alt="Transformer voltage configurations: Close view of H1, H2, H3 primary bushings and X0, X1, X2, X3 secondary bushings on a pad-mount transformer, showing the neutral X0 bushing" width="1376" height="768" loading="lazy">
+    <figcaption>A four-wire wye secondary has an X0 neutral bushing; a three-wire delta secondary doesn't. It's the fastest field check there is.</figcaption>
+  </figure>
+</section>
+
+<section id="winding">
+  <span class="kicker">07 · Winding connections</span>
+  <h2>Three Phase Transformer Configurations: Five Winding Connections</h2>
+  <p>There are five three phase transformer configurations you'll meet in US distribution, and delta–wye outsells the rest combined in commercial work. The connection decides the phase shift, whether the transformer passes ground-fault current to the utility, and what happens to harmonics.</p>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th>Connection</th><th>Phase shift (ANSI)</th><th>Secondary neutral</th><th>Ground faults and harmonics</th><th>Where you'll see it</th></tr></thead>
+    <tbody>
+      <tr class="hl"><td>Delta – grounded wye</td><td class="num">30° lag</td><td>Yes, new neutral</td><td>Isolates zero-sequence current; triplens circulate in the delta</td><td>Most building services and dry types</td></tr>
+      <tr><td>Grounded wye – grounded wye</td><td class="num">0°</td><td>Yes, shared H0X0</td><td>Passes zero-sequence current through; lower ferroresonance risk</td><td>Utility pad-mounts on 4-wire multigrounded feeders</td></tr>
+      <tr><td>Delta – delta</td><td class="num">0°</td><td>No</td><td>Three-wire; ungrounded or corner grounded</td><td>Motor loads, older industrial</td></tr>
+      <tr><td>Wye – delta</td><td class="num">30° lag</td><td>No</td><td>Primary neutral normally left floating</td><td>Step-up and generator interconnection</td></tr>
+      <tr><td>Open delta (V–V)</td><td class="num">0°</td><td>Only if center-tapped</td><td>Two units; 57.7% of a full bank's capacity</td><td>Rural overhead banks, temporary service</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>Delta Wye Transformer: The Default for Buildings</h3>
+  <p>A delta wye transformer is the standard building transformer because it makes a brand-new grounded neutral on the secondary and keeps the building's ground faults and triplen harmonics off the utility primary. That new neutral makes the secondary a separately derived system, so bonding and grounding follow NEC 250.30. Nearly every 480 V delta to 208Y/120 V dry type, and most delta-primary pad-mounts, use this connection.</p>
+
+  <h3>Grounded Wye Transformer Banks (GrdY–GrdY)</h3>
+  <p>A grounded wye transformer on both windings is what many utilities specify on four-wire multigrounded systems, such as <span class="mono">12470GrdY/7200 – 480Y/277</span>. The primary and secondary neutrals are tied (the H0X0 bushing), there's no phase shift, and single-phase switching of cable-fed units is less prone to ferroresonance than with a delta primary. Makers use a five-legged or triplex core in three-phase units to avoid tank heating from unbalanced current. If the utility spec says GrdY–GrdY, a delta-primary unit isn't an equal, however good the price is.</p>
+
+  <h3>Open Delta Transformer Banks</h3>
+  <p>An open delta transformer bank uses two single-phase units to deliver three-phase power, at 57.7% of what a full three-unit bank would carry, or 86.6% of the two units' combined rating. Utilities use it on rural overhead lines where the three-phase load is small, and as an emergency bank when one unit of a delta–delta set fails. If you're quoted open delta for a growing load, ask what the third unit costs now rather than later.</p>
+</section>
+
+<section id="phase-shift">
+  <span class="kicker">08 · Phase shift</span>
+  <h2>Transformer Vector Group and Phase Shift: ANSI 30° vs Dyn1 and Dyn11</h2>
+  <p>Under IEEE C57.12.00, the low-voltage side of a US delta–wye or wye–delta transformer lags the high-voltage side by 30°. In IEC transformer vector group terms that's <span class="mono">Dyn1</span>. Many imported and IEC-designed units are <span class="mono">Dyn11</span>, where the low side leads by 30°. Both work fine alone. They don't parallel, close-transition, or share a tie breaker with each other.</p>
+  <div class="diagram">
+    <svg viewBox="0 0 900 270" role="img" aria-labelledby="ps-t ps-d" xmlns="http://www.w3.org/2000/svg" font-family="Inter,Arial,sans-serif">
+      <title id="ps-t">ANSI 30 degree phase shift on a delta-wye transformer</title>
+      <desc id="ps-d">Phasor diagram. The high-voltage H1 phasor points straight up. The low-voltage X1 phasor is rotated 30 degrees clockwise, meaning it lags H1 by 30 degrees, which matches IEC vector group Dyn1. A second panel shows Dyn11, where X1 leads H1 by 30 degrees.</desc>
+      <g font-family="Inter,Arial,sans-serif">
+        <text x="220" y="26" font-size="16" font-weight="700" text-anchor="middle" fill="#0b1220">ANSI delta–wye = Dyn1</text>
+        <line x1="220" y1="200" x2="220" y2="60" stroke="#0b1220" stroke-width="4"/>
+        <line x1="220" y1="200" x2="290" y2="79" stroke="#2f7cf6" stroke-width="4"/>
+        <path d="M220 110 A90 90 0 0 1 265 122" fill="none" stroke="#ffb020" stroke-width="3"/>
+        <text x="220" y="50" font-size="14" font-weight="700" text-anchor="middle">H1</text>
+        <text x="300" y="74" font-size="14" font-weight="700" fill="#2f7cf6">X1</text>
+        <text x="210" y="104" font-size="13" fill="#e09400" font-weight="700" text-anchor="end">30° lag</text>
+        <text x="220" y="236" font-size="13" fill="#5b6478" text-anchor="middle">US standard (IEEE C57.12.00)</text>
+        <text x="660" y="26" font-size="16" font-weight="700" text-anchor="middle" fill="#0b1220">IEC alternative = Dyn11</text>
+        <line x1="660" y1="200" x2="660" y2="60" stroke="#0b1220" stroke-width="4"/>
+        <line x1="660" y1="200" x2="590" y2="79" stroke="#dc2626" stroke-width="4"/>
+        <path d="M660 110 A90 90 0 0 0 615 122" fill="none" stroke="#ffb020" stroke-width="3"/>
+        <text x="660" y="50" font-size="14" font-weight="700" text-anchor="middle">H1</text>
+        <text x="560" y="74" font-size="14" font-weight="700" fill="#dc2626">X1</text>
+        <text x="670" y="104" font-size="13" fill="#e09400" font-weight="700">30° lead</text>
+        <text x="660" y="236" font-size="13" fill="#5b6478" text-anchor="middle">Common on IEC-designed units</text>
+      </g>
+    </svg>
+  </div>
+  <div class="note"><b>Before you parallel or close-transition</b>Two transformers can only run in parallel if they have the same phase shift, the same voltage ratio and taps, and impedances within the range your engineer accepts. Check the vector group on the nameplate of a used or imported unit before it goes anywhere near an existing one.</div>
+</section>
+
+<section id="single-phase">
+  <span class="kicker">09 · Single phase</span>
+  <h2>Single Phase Transformer Voltage Configurations</h2>
+  <p>Single phase transformer voltage ratings look like three-phase ones but mean something different: a single-phase primary of <span class="mono">7200/12470Y</span> is one 7,200 V winding meant to sit between a phase and neutral on a 12,470 V wye system. The secondary is nearly always 120/240 V, three-wire.</p>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th>Rating</th><th>What it means</th><th>Typical use</th></tr></thead>
+    <tbody>
+      <tr><td class="mono">7200/12470Y</td><td>7,200 V winding, phase-to-neutral on a 12,470 V wye system, or phase-to-phase on a 7,200 V delta system</td><td>Pole and pad-mount services</td></tr>
+      <tr><td class="mono">12470GrdY/7200</td><td>7,200 V winding with reduced insulation at the neutral end; grounded-wye systems only</td><td>Single-bushing pole units</td></tr>
+      <tr><td class="mono">120/240</td><td>Two 120 V sections: series for 120/240 V three-wire, or parallel for 120 V two-wire</td><td>Residential and small commercial secondaries</td></tr>
+      <tr><td class="mono">240/120</td><td>240 V winding with a 120 V mid-tap of limited capacity</td><td>Control and older services; check the tap rating</td></tr>
+      <tr><td class="mono">240×480</td><td>Two 240 V sections: parallel for 240 V, series for 480 V</td><td>Single-phase dry-type primaries</td></tr>
+    </tbody>
+  </table></div>
+  <p>Polarity matters when you bank single-phase units. Under IEEE C57.12.00, single-phase units of 200 kVA and below with a high-voltage rating of 8,660 V and below are additive; larger or higher-voltage units are subtractive. Mixing the two in a bank works only if the connections account for it.</p>
+</section>
+
+<section id="notation">
+  <span class="kicker">10 · Nameplate</span>
+  <h2>How to Read Transformer Voltage Ratings</h2>
+  <p>Every transformer voltage rating follows a notation set by IEEE C57.12.00, and three symbols do most of the work: <strong>Y</strong> means wye, <strong>GrdY</strong> means grounded wye with reduced neutral insulation, and a <strong>slash</strong> separates line-to-line from line-to-neutral. An "×" means the winding reconnects for two voltages. No letter at all means delta.</p>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th>Notation</th><th>Example</th><th>Meaning</th></tr></thead>
+    <tbody>
+      <tr><td class="mono">E</td><td class="mono">480</td><td>Delta winding (3Ø) or a line-to-line winding (1Ø); no neutral</td></tr>
+      <tr><td class="mono">E1Y</td><td class="mono">4160Y</td><td>Wye winding, neutral not brought out</td></tr>
+      <tr><td class="mono">E1Y/E</td><td class="mono">480Y/277</td><td>Wye winding with the neutral brought out to a bushing</td></tr>
+      <tr><td class="mono">E1GrdY/E</td><td class="mono">12470GrdY/7200</td><td>Wye winding with reduced insulation at the neutral; the neutral must be effectively grounded</td></tr>
+      <tr><td class="mono">E/E1Y</td><td class="mono">7200/12470Y</td><td>1Ø winding usable delta on E or wye on E1</td></tr>
+      <tr><td class="mono">E/E1 (3Ø)</td><td class="mono">240/120</td><td>Delta with a mid-tap on one winding: four-wire high leg delta</td></tr>
+      <tr><td class="mono">E × E1</td><td class="mono">240×480 · 24940GrdY/14400×12470GrdY/7200</td><td>Series-multiple or dual-voltage winding, reconnectable</td></tr>
+    </tbody>
+  </table></div>
+  <figure>
+    <img src="https://kva-transformer-quotes.com/assets/img/transformer-voltage-configurations-nameplate.webp" alt="Transformer voltage configurations: Stainless steel transformer nameplate showing high voltage 12470GrdY/7200, low voltage 480Y/277, tap positions, impedance and a delta-wye vector diagram" width="1376" height="768" loading="lazy">
+    <figcaption>The nameplate's voltage line and vector diagram answer every configuration question on this page. Photograph it before the old unit leaves site.</figcaption>
+  </figure>
+
+  <h3>Nameplate Voltage Decoder</h3>
+  <p>Type any voltage string from a nameplate, drawing or quote and the decoder explains it. Try one of the examples if you don't have a unit in front of you.</p>
+  <div class="tool" id="decoder">
+    <div class="th"><span class="tag">TOOL</span><strong>Transformer voltage rating decoder</strong></div>
+    <div class="fields">
+      <div><label for="d-in">Voltage string</label><input id="d-in" type="text" value="12470GrdY/7200" autocomplete="off" spellcheck="false"></div>
+    </div>
+    <div class="chips" aria-label="Examples">
+      <button class="chip" type="button">12470GrdY/7200</button>
+      <button class="chip" type="button">480Y/277</button>
+      <button class="chip" type="button">208Y/120</button>
+      <button class="chip" type="button">240/120</button>
+      <button class="chip" type="button">120/240</button>
+      <button class="chip" type="button">480</button>
+      <button class="chip" type="button">7200/12470Y</button>
+      <button class="chip" type="button">240x480</button>
+      <button class="chip" type="button">24940GrdY/14400x12470GrdY/7200</button>
+    </div>
+    <div class="dec" id="d-out" aria-live="polite"></div>
+    <p class="fine">Decodes the common IEEE C57.12.00 forms. Unusual or metric ratings may need a person; send a photo of the nameplate with your quote request.</p>
+  </div>
+</section>
+
+<section id="picker">
+  <span class="kicker">11 · Tool</span>
+  <h2>Transformer Configuration Picker</h2>
+  <p>Choose your primary, secondary and kVA, and the picker returns the transformer configuration you'd specify: the winding connection, phase shift, full-load amps on both sides, availability and the code points to check. When it looks right, send it to the quote form in one click.</p>
+  <div class="tool">
+    <div class="th"><span class="tag">TOOL</span><strong>Transformer configuration picker</strong></div>
+    <div class="fields">
+      <div><label for="p-pri">Primary (what you have)</label><select id="p-pri"><option value="p480">480 V delta (dry type)</option><option value="p208">208 V (step-up)</option><option value="p600">600 V delta</option><option value="p4160">4160 V delta</option><option value="p12470" selected>12470GrdY/7200</option><option value="p13200y">13200GrdY/7620</option><option value="p13200d">13200 or 13800 V delta</option><option value="p24940">24940GrdY/14400</option><option value="p34500">34500GrdY/19920</option></select></div>
+      <div><label for="p-sec">Secondary (what you need)</label><select id="p-sec"><option value="s120240">120/240 1Ø</option><option value="s208">208Y/120</option><option value="s480y" selected>480Y/277</option><option value="s240hl">240/120 Δ 4W</option><option value="s240d">240 Δ</option><option value="s480d">480 Δ</option><option value="s600y">600Y/347</option></select></div>
+      <div><label for="p-kva">kVA</label><select id="p-kva"></select></div>
+    </div>
+    <div class="out">
+      <div class="o"><div class="v" id="p-o1">—</div><div class="l">Winding connection</div></div>
+      <div class="o"><div class="v" id="p-o2">—</div><div class="l">Phase shift</div></div>
+      <div class="o"><div class="v" id="p-o3">—</div><div class="l">Primary full-load amps</div></div>
+      <div class="o"><div class="v" id="p-o4">—</div><div class="l">Secondary full-load amps</div></div>
+      <div class="o"><div class="v" id="p-o5">—</div><div class="l">Availability</div></div>
+    </div>
+    <ul class="notes" id="p-notes"></ul>
+    <button class="btn add" type="button" id="p-add">Send This Configuration to My Quote →</button>
+    <p class="fine">Amps are I = kVA × 1000 ÷ (1.732 × V) for three-phase and kVA × 1000 ÷ V for single-phase, at nameplate voltage. Availability is our Dec 2026 market read. Your engineer of record and the utility have the final word on the configuration, and they tend to have opinions.</p>
+  </div>
+</section>
+
+<section id="taps">
+  <span class="kicker">12 · Taps</span>
+  <h2>Transformer Taps and Nameplate vs System Voltage</h2>
+  <p>Standard transformer taps are two 2.5% steps above and two below nominal on the primary, set de-energized. Many low-voltage dry types add a third and fourth step below. Taps fix a steady utility voltage that runs high or low; they don't fix voltage drop that changes with load.</p>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th>Tap</th><th class="num">12,470 V primary</th><th class="num">480 V primary</th><th class="num">Effect on a 480Y/277 secondary</th></tr></thead>
+    <tbody>
+      <tr><td>+5% (A)</td><td class="num">13,094 V</td><td class="num">504 V</td><td class="num">≈ 457 V if supply sits at nominal</td></tr>
+      <tr><td>+2.5% (B)</td><td class="num">12,782 V</td><td class="num">492 V</td><td class="num">≈ 468 V</td></tr>
+      <tr class="hl"><td>Nominal (C)</td><td class="num">12,470 V</td><td class="num">480 V</td><td class="num">480 V</td></tr>
+      <tr><td>−2.5% (D)</td><td class="num">12,158 V</td><td class="num">468 V</td><td class="num">≈ 492 V</td></tr>
+      <tr><td>−5% (E)</td><td class="num">11,847 V</td><td class="num">456 V</td><td class="num">≈ 505 V</td></tr>
+    </tbody>
+  </table></div>
+  <p>System voltage and equipment voltage aren't the same number, and ANSI C84.1 explains the gap. A 480 V system feeds 460 V motors, a 208 V system feeds 200 V motors and a 240 V system feeds 230 V motors, leaving room for drop. The classic mistake runs the other way: a 240 V heater on a 208Y/120 secondary delivers about 75% of its rated heat, because output follows voltage squared.</p>
+</section>
+
+<section id="reverse">
+  <span class="kicker">13 · Step-up</span>
+  <h2>Reverse Feeding a Transformer for Step-Up Service</h2>
+  <p>You can often reverse feed a transformer, using a 480Δ–208Y/120 dry type to turn 208 V into 480 V, but check three things first. The maker must allow it in writing; the X0 neutral is normally left unconnected, so the 480 V output is three-wire delta with no 277 V; and inrush current can run much higher than forward feeding, so the primary breaker needs to ride through it under NEC 450.3. Small units with compensated windings also come out a few percent low. A purpose-built step-up unit avoids all of that, and the equipment side is covered in our <a href="/types/#step-up">step-up transformer section</a>.</p>
+</section>
+
+<section id="grounding">
+  <span class="kicker">14 · Code</span>
+  <h2>Transformer Grounding by Configuration: NEC Rules</h2>
+  <p>Transformer grounding follows the secondary configuration, and the NEC section changes with it. This table lists where to look; your engineer and inspector decide how it applies.</p>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th>Secondary configuration</th><th>Grounding</th><th>NEC 2023 reference</th></tr></thead>
+    <tbody>
+      <tr><td>480Y/277, 208Y/120 (from a delta primary)</td><td>Separately derived; neutral bonded and grounded at one point</td><td>250.20(B), 250.30</td></tr>
+      <tr><td>480Y/277, 208Y/120 (wye–wye, common neutral)</td><td>Follow the utility's multigrounded neutral rules on the primary; building side per service rules</td><td>250.24, utility spec</td></tr>
+      <tr><td>240/120 four-wire delta</td><td>Mid-tap neutral grounded; high leg marked orange and on B phase</td><td>250.20(B)(3), 110.15, 230.56, 408.3(E)(1)</td></tr>
+      <tr><td>480 Δ or 240 Δ, ungrounded</td><td>Ground detectors required</td><td>250.21(B)</td></tr>
+      <tr><td>480 Δ or 240 Δ, corner grounded</td><td>One phase conductor grounded and identified</td><td>250.26</td></tr>
+      <tr><td>480Y/277, high-resistance grounded</td><td>Neutral grounded through an impedance; no line-to-neutral loads</td><td>250.36</td></tr>
+      <tr><td>Any secondary conductors</td><td>Overcurrent protection and tap lengths</td><td>240.21(C), 450.3</td></tr>
+    </tbody>
+  </table></div>
+  <div class="big-warn">
+    <h3>Check the high leg before you land a 120 V circuit</h3>
+    <p>On a 240/120 V four-wire delta, the high leg reads about 208 V to neutral. Landing a 120 V branch circuit on it will damage connected equipment. Verify phase-to-neutral voltage with a meter on every replacement or panel change, and confirm the high leg is marked orange per <span class="mono">NEC 110.15</span>.</p>
+  </div>
+</section>
+
+<section id="sizes">
+  <span class="kicker">15 · Sizes</span>
+  <h2>Full-Load Amps by Configuration and kVA</h2>
+  <p>Full-load amps depend on the configuration's voltage as much as on kVA: the same 500 kVA unit draws about 1,388 A at 208 V and about 601 A at 480 V. The table covers common three-phase sizes; the size guides go deeper on each.</p>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th>kVA (3Ø)</th><th class="num">208 V</th><th class="num">480 V</th><th class="num">4,160 V</th><th class="num">12,470 V</th><th class="num">13,200 V</th></tr></thead>
+    <tbody>
+      <tr class="hl"><td>75 kVA</td><td class="num">208 A</td><td class="num">90.2 A</td><td class="num">10.4 A</td><td class="num">3.5 A</td><td class="num">3.3 A</td></tr>
+      <tr><td>150 kVA</td><td class="num">416 A</td><td class="num">180 A</td><td class="num">20.8 A</td><td class="num">6.9 A</td><td class="num">6.6 A</td></tr>
+      <tr><td>300 kVA</td><td class="num">833 A</td><td class="num">361 A</td><td class="num">41.6 A</td><td class="num">13.9 A</td><td class="num">13.1 A</td></tr>
+      <tr class="hl"><td>500 kVA</td><td class="num">1,388 A</td><td class="num">601 A</td><td class="num">69.4 A</td><td class="num">23.1 A</td><td class="num">21.9 A</td></tr>
+      <tr><td>750 kVA</td><td class="num">2,082 A</td><td class="num">902 A</td><td class="num">104 A</td><td class="num">34.7 A</td><td class="num">32.8 A</td></tr>
+      <tr><td>1,000 kVA</td><td class="num">2,776 A</td><td class="num">1,203 A</td><td class="num">139 A</td><td class="num">46.3 A</td><td class="num">43.7 A</td></tr>
+      <tr><td>1,500 kVA</td><td class="num">4,164 A</td><td class="num">1,804 A</td><td class="num">208 A</td><td class="num">69.4 A</td><td class="num">65.6 A</td></tr>
+      <tr class="hl"><td>2,500 kVA</td><td class="num">6,939 A</td><td class="num">3,007 A</td><td class="num">347 A</td><td class="num">116 A</td><td class="num">109 A</td></tr>
+    </tbody>
+  </table></div>
+  <div class="related">
+    <a href="/sizes/75-kva-transformer/">75 kVA transformer<span>480Δ – 208Y/120 · 90 / 208 A</span></a>
+    <a href="/sizes/500-kva-transformer/">500 kVA transformer<span>12470GrdY – 480Y/277 · 601 A</span></a>
+    <a href="/sizes/2500-kva-transformer/">2500 kVA transformer<span>12470GrdY – 480Y/277 · 3,007 A</span></a>
+    <a href="/sizes/">All transformer sizes<span>1 to 5,000 kVA</span></a>
+    <a href="/types/">Transformer types<span>Pad-mount, dry type, pole</span></a>
+  </div>
+</section>
+
+<section id="network">
+  <span class="kicker">16 · The network</span>
+  <h2>One Spec, Every Supplier That Builds or Stocks It</h2>
+  <p>One request reaches manufacturers, stocking distributors, remanufacturers and surplus dealers, so every unit that matches your configuration gets quoted, not just the one a single supplier happens to carry.</p>
+  <h3>Why Choose Us for Transformer Voltage Configurations and Quotes</h3>
+  <p>It's free to you. Suppliers pay us a referral fee, so your price doesn't go up and there's no obligation. Before anyone quotes, we check your primary, secondary, connection, taps and %Z against the utility spec and your loads, so you're comparing units you could actually energize.</p>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th>What you need</th><th>A single supplier</th><th>A quote through us</th></tr></thead>
+    <tbody>
+      <tr><td>Units in your exact configuration</td><td class="meh">~ what they stock</td><td class="yes">✓ new, in stock, recon, surplus</td></tr>
+      <tr><td>Configuration checked against the utility spec</td><td class="meh">~ sometimes</td><td class="yes">✓ before quoting</td></tr>
+      <tr><td>Alternates if your pairing is scarce</td><td class="no">✗ rarely offered</td><td class="yes">✓ flagged with tradeoffs</td></tr>
+      <tr><td>Phase shift and %Z on used units</td><td class="meh">~ on request</td><td class="yes">✓ from the nameplate</td></tr>
+      <tr><td>Cost to you</td><td class="meh">~ one price</td><td class="yes">✓ free, competing prices</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="faq">
+  <span class="kicker">17 · FAQ</span>
+  <h2>Transformer Voltage Configuration Questions, Answered</h2>
+  <div class="faq-group">
+    <h3>Basics</h3>
+      <details class="faq"><summary>What are the most common transformer voltage configurations?</summary><div class="a"><p>In the US, the most common three-phase configurations are a 12470GrdY/7200 or 13200 V primary feeding a 480Y/277 V or 208Y/120 V secondary, and a 480 V delta primary feeding a 208Y/120 V secondary in dry-type units. Single-phase services are almost always 120/240 V. Delta secondaries such as 480 V or 240 V three-wire are used for motor loads that need no neutral.</p></div></details>
+      <details class="faq"><summary>What is the difference between a delta and a wye transformer?</summary><div class="a"><p>A wye winding connects each phase to a common neutral point, so it supplies two voltages, such as 480 V between phases and 277 V to neutral. A delta winding connects each winding between two phases, so it supplies one voltage and no neutral. Wye secondaries suit mixed lighting and receptacle loads; delta secondaries suit motor-only loads.</p></div></details>
+      <details class="faq"><summary>What does 480Y/277 mean on a transformer?</summary><div class="a"><p>480Y/277 means a wye-connected winding with 480 V between any two phases and 277 V from each phase to the neutral, with the neutral brought out to an X0 bushing. It is a four-wire system that runs three-phase motors at 480 V and lighting at 277 V.</p></div></details>
+      <details class="faq"><summary>What does 12470GrdY/7200 mean?</summary><div class="a"><p>12470GrdY/7200 means a grounded-wye winding for a 12,470 V system, with 7,200 V from each phase to neutral. "Grd" means the winding has reduced insulation at the neutral end, so it may only be used on a system whose neutral is effectively grounded, which is typical of US four-wire utility distribution.</p></div></details>
+    </div>
+  <div class="faq-group">
+    <h3>Choosing a configuration</h3>
+      <details class="faq"><summary>Can a 480 V delta transformer supply 277 V lighting?</summary><div class="a"><p>No. A 480 V three-wire delta secondary has no neutral, so there is no 277 V. You need a 480Y/277 V wye secondary, or a separate transformer that derives a neutral. The same applies to 120 V loads on a 240 V delta unless it is a four-wire high leg delta.</p></div></details>
+      <details class="faq"><summary>What is a high leg delta transformer?</summary><div class="a"><p>A high leg delta is a 240/120 V four-wire, three-phase delta with one winding center-tapped to form a neutral. Two phases read 120 V to neutral and the third, the high leg, reads about 208 V. The NEC requires the high leg to be marked orange (110.15) and placed on the B phase in panelboards (408.3(E)(1)).</p></div></details>
+      <details class="faq"><summary>Is 208 V the same as 240 V?</summary><div class="a"><p>No. 208 V comes from a 208Y/120 V wye system and 240 V from a 120/240 V single-phase or 240 V delta system. Equipment rated 240 V runs at reduced output on 208 V: a 240 V resistive heater delivers about 75% of its rated heat at 208 V, because power varies with the square of voltage.</p></div></details>
+      <details class="faq"><summary>Why does a delta-wye transformer have a 30 degree phase shift?</summary><div class="a"><p>Each secondary wye phase is magnetically tied to a primary delta winding that sits between two phases, so its voltage is displaced by 30 degrees. IEEE C57.12.00 standardizes the low-voltage side lagging the high-voltage side by 30 degrees, which matches IEC vector group Dyn1. Transformers with different phase shifts cannot be paralleled.</p></div></details>
+    </div>
+  <div class="faq-group">
+    <h3>Buying and replacing</h3>
+      <details class="faq"><summary>Can I use a step-down transformer as a step-up transformer?</summary><div class="a"><p>Often, but only if the manufacturer allows reverse feeding. When a delta-wye unit is reverse fed, the X0 neutral is normally left unconnected, so the output is three-wire with no neutral, and inrush current can be much higher, so size the primary protection under NEC 450.3. Small units with compensated windings also deliver slightly low voltage.</p></div></details>
+      <details class="faq"><summary>What is the difference between 120/240 and 240/120?</summary><div class="a"><p>120/240 describes a single-phase winding in two 120 V sections that can be connected in series for 120/240 V three-wire service or in parallel for 120 V. 240/120 describes a 240 V winding with a mid-tap of limited capacity, or on a three-phase unit, a four-wire high leg delta.</p></div></details>
+      <details class="faq"><summary>What information do suppliers need to quote a transformer configuration?</summary><div class="a"><p>Give the primary voltage and connection, the secondary voltage, kVA, phase, pad-mount or dry type, the utility specification if there is one, tap and impedance requirements, and your ZIP code for freight. If you are replacing a unit, a clear photo of the old nameplate answers most of these at once.</p></div></details>
+    </div>
+</section>
+
+<section id="sources">
+  <span class="kicker">18 · Sources</span>
+  <h2>Sources and Standards</h2>
+  <p>Ratings, notation and phase-shift conventions on this page follow the standards below. Code references are to the 2023 NEC; check the edition your jurisdiction has adopted.</p>
+  <ol>
+    <li id="s1">IEEE Std C57.12.00, <em>General Requirements for Liquid-Immersed Distribution, Power, and Regulating Transformers</em>: voltage rating designations, angular displacement and polarity.</li>
+    <li id="s2">IEEE Std C57.12.34, <em>Pad-Mounted, Compartmental-Type, Self-Cooled, Three-Phase Distribution Transformers</em>: standard ratings and taps.</li>
+    <li id="s3">ANSI C84.1, <em>Electric Power Systems and Equipment: Voltage Ratings (60 Hz)</em>: nominal system voltages and utilization voltages.</li>
+    <li id="s4">NFPA 70, <em>National Electrical Code</em>, 2023 edition: 110.15, 230.56, 240.21(C), 250.20, 250.21, 250.24, 250.26, 250.30, 250.36, 408.3(E)(1), 450.3.</li>
+    <li id="s5">GE Vernova, <a href="https://www.gevernova.com/grid-solutions/products/brochures/CommercialThreePhasePadMounted.pdf" target="_blank" rel="noopener nofollow">Commercial three-phase pad-mounted transformers brochure</a>: primary voltages and minimum BIL by class.</li>
+    <li id="s6">POWER magazine, <a href="https://www.powermag.com/selecting-the-right-three-phase-transformer-configuration-a-decision-guide-for-power-distribution-systems/" target="_blank" rel="noopener nofollow">Selecting the right three-phase transformer configuration</a>, Jan 2, 2026.</li>
+  </ol>
+</section>
+
+<section id="quote">
+  <div class="quote">
+    <div>
+      <span class="kicker">19 · Free quote</span>
+      <h2>Get Your Configuration Quoted</h2>
+      <p>Send the primary, secondary and kVA, and suppliers who build or stock that configuration respond with price, ship date and test data.</p>
+      <h4>What happens next</h4>
+      <ol>
+        <li>We check the configuration against your utility spec and loads before anyone quotes.</li>
+        <li>Suppliers reply with price, ship date and test reports. Most requests get a reply within one business day.</li>
+        <li>You pick. There's no obligation, and suppliers pay us a referral fee.</li>
+      </ol>
+      <h4>What makes your quote accurate</h4>
+      <p>Primary voltage and connection, secondary voltage, kVA, pad-mount or dry type, the utility spec sheet, taps and %Z limits, and a photo of the old nameplate if you're replacing a unit.</p>
+    </div>
+    <form class="qform" action="/contact.php" method="post" id="contact-form">
+      <input type="hidden" name="source" value="voltages">
+      <!-- honeypot, visually off-screen -->
+      <div class="hp" aria-hidden="true"><label for="q-web">Leave blank</label><input id="q-web" name="website" tabindex="-1" autocomplete="off"></div>
+      <div class="full" id="form-status" hidden></div>
+      <div><label for="q-name">Name *</label><input id="q-name" name="name" required autocomplete="name"></div>
+      <div><label for="q-co">Company</label><input id="q-co" name="company" autocomplete="organization"></div>
+      <div><label for="q-email">Email *</label><input id="q-email" name="email" type="email" required autocomplete="email"></div>
+      <div><label for="q-ph">Phone</label><input id="q-ph" name="phone" type="tel" autocomplete="tel"></div>
+      <div><label for="q-kva">kVA</label><input id="q-kva" name="kva" inputmode="decimal" placeholder="e.g. 500"></div>
+      <div><label for="q-phase">Phase</label><select id="q-phase" name="phase"><option>Three-phase</option><option>Single-phase</option><option>Not sure</option></select></div>
+      <div><label for="q-type">Type</label><select id="q-type" name="type"><option>Pad-mount (liquid-filled)</option><option>Dry type</option><option>Pole-mount</option><option>Substation / unit substation</option><option>Not sure yet</option></select></div>
+      <div><label for="q-cond">Condition</label><select id="q-cond" name="condition"><option>New</option><option>In stock</option><option>Reconditioned</option><option>Surplus</option><option selected>Any</option></select></div>
+      <div><label for="q-pv">Primary voltage</label><input id="q-pv" name="primary_voltage" placeholder="e.g. 12470GrdY/7200"></div>
+      <div><label for="q-sv">Secondary voltage</label><input id="q-sv" name="secondary_voltage" placeholder="e.g. 480Y/277"></div>
+      <div><label for="q-zip">Project ZIP code</label><input id="q-zip" name="zip" inputmode="numeric" autocomplete="postal-code"></div>
+      <div><label for="q-when">Needed by</label><select id="q-when" name="timeline"><option>ASAP</option><option>Within 2 weeks</option><option>Within 1–3 months</option><option>3–12 months</option><option>12+ months</option><option>Budget pricing only</option></select></div>
+      <div class="full"><label for="q-msg">Anything else?</label><textarea id="q-msg" name="message" rows="3" placeholder="Winding connection, utility spec, taps, %Z limit, copper or aluminum, quantity, or the old nameplate details…"></textarea></div>
+      <div class="full"><button class="btn" type="submit">Get Competing Quotes →</button></div>
+      <div class="full"><small>By submitting you agree to our <a href="/privacy-policy.html">Privacy Policy</a>. We only share your request with suppliers quoting it.</small></div>
+    </form>
+  </div>
+</section>
+
+<section class="final">
+  <h6>Get Transformer Voltage Configurations Quoted in One Request</h6>
+  <p>Most jobs come down to four questions: what primary the utility gives you, whether your loads need 480Y/277, 208Y/120 or 120/240, whether the connection is delta–wye or wye–wye, and whether the phase shift has to match anything already on site. Answer those and the rest of the nameplate follows. Common pairings open the door to in-stock, reconditioned and surplus units; unusual ones are worth quoting early. When you're ready, <a href="#quote">send your configuration</a> and compare competing quotes, browse the <a href="/sizes/">size guides</a>, or use the <a href="/contact.html#form">contact form</a>.</p>
+  <p class="disclaimer">Planning information only. The transformer voltage configurations, availability and amps on this page are general guidance as of December 2026, not a design. Equipment selection must follow the current NEC as adopted locally, utility requirements and the engineer of record.</p>
+</section>
+
+  </main>
+</div>
+
+<a class="btn mobile-cta" href="#quote">Quote My Configuration →</a>
+
+<script>
+(function(){
+  const $=id=>document.getElementById(id);
+  const P={"p480": {"id": "p480", "n": "480", "ll": 480, "ln": null, "k": "delta"}, "p208": {"id": "p208", "n": "208", "ll": 208, "ln": null, "k": "delta"}, "p600": {"id": "p600", "n": "600", "ll": 600, "ln": null, "k": "delta"}, "p4160": {"id": "p4160", "n": "4160", "ll": 4160, "ln": null, "k": "delta"}, "p12470": {"id": "p12470", "n": "12470GrdY/7200", "ll": 12470, "ln": 7200, "k": "grdy"}, "p13200y": {"id": "p13200y", "n": "13200GrdY/7620", "ll": 13200, "ln": 7620, "k": "grdy"}, "p13200d": {"id": "p13200d", "n": "13200", "ll": 13200, "ln": null, "k": "delta"}, "p24940": {"id": "p24940", "n": "24940GrdY/14400", "ll": 24940, "ln": 14400, "k": "grdy"}, "p34500": {"id": "p34500", "n": "34500GrdY/19920", "ll": 34500, "ln": 19920, "k": "grdy"}};
+  const S={"s120240": {"id": "s120240", "n": "120/240", "ll": 240, "ln": 120, "ph": 1, "k": "1ph"}, "s208": {"id": "s208", "n": "208Y/120", "ll": 208, "ln": 120, "ph": 3, "k": "wye"}, "s480y": {"id": "s480y", "n": "480Y/277", "ll": 480, "ln": 277, "ph": 3, "k": "wye"}, "s240hl": {"id": "s240hl", "n": "240/120", "ll": 240, "ln": 120, "ph": 3, "k": "hl"}, "s240d": {"id": "s240d", "n": "240", "ll": 240, "ln": null, "ph": 3, "k": "delta"}, "s480d": {"id": "s480d", "n": "480", "ll": 480, "ln": null, "ph": 3, "k": "delta"}, "s600y": {"id": "s600y", "n": "600Y/347", "ll": 600, "ln": 347, "ph": 3, "k": "wye"}};
+  const M={"p480": {"s120240": 1, "s208": 1, "s480y": 2, "s240hl": 2, "s240d": 2, "s480d": 2, "s600y": 3}, "p208": {"s120240": 2, "s208": 3, "s480y": 2, "s240hl": 3, "s240d": 3, "s480d": 2, "s600y": 3}, "p600": {"s120240": 2, "s208": 2, "s480y": 2, "s240hl": 3, "s240d": 3, "s480d": 2, "s600y": 2}, "p4160": {"s120240": 3, "s208": 2, "s480y": 1, "s240hl": 3, "s240d": 3, "s480d": 2, "s600y": 3}, "p12470": {"s120240": 1, "s208": 1, "s480y": 1, "s240hl": 2, "s240d": 3, "s480d": 2, "s600y": 3}, "p13200y": {"s120240": 1, "s208": 1, "s480y": 1, "s240hl": 2, "s240d": 3, "s480d": 2, "s600y": 3}, "p13200d": {"s120240": 2, "s208": 2, "s480y": 1, "s240hl": 3, "s240d": 3, "s480d": 2, "s600y": 3}, "p24940": {"s120240": 2, "s208": 2, "s480y": 2, "s240hl": 3, "s240d": 3, "s480d": 3, "s600y": 3}, "p34500": {"s120240": 3, "s208": 3, "s480y": 2, "s240hl": 0, "s240d": 0, "s480d": 3, "s600y": 3}};
+  const AV=['Not normal','Common','Catalog build','Special order'];
+  const K3=[15,30,45,75,112.5,150,225,300,500,750,1000,1500,2000,2500,3750,5000];
+  const K1=[10,15,25,37.5,50,75,100,167,250,333,500];
+  const SIZES={75:'/sizes/75-kva-transformer/',500:'/sizes/500-kva-transformer/',2500:'/sizes/2500-kva-transformer/'};
+  const f=n=>n>=100?Math.round(n).toLocaleString('en-US')+' A':n.toFixed(1)+' A';
+  let lastPh=0;
+  function fillKva(ph,keep){
+    const list=ph===1?K1:K3,sel=$('p-kva');
+    if(lastPh===ph&&sel.options.length)return;
+    lastPh=ph;
+    sel.innerHTML=list.map(k=>'<option value="'+k+'">'+k+' kVA</option>').join('');
+    const want=keep&&list.indexOf(+keep)>-1?keep:(ph===1?50:500);
+    sel.value=String(want);
+  }
+  function conn(p,s){
+    if(s.ph===1)return p.k==='grdy'?'1Ø, phase to neutral':'1Ø, phase to phase';
+    const pd=p.k!=='grdy';
+    if(s.k==='wye')return pd?'Δ – GrdY':'GrdY – GrdY';
+    return pd?'Δ – Δ':'Y – Δ';
+  }
+  function run(){
+    const p=P[$('p-pri').value],s=S[$('p-sec').value];
+    fillKva(s.ph,$('p-kva').value);
+    const kva=+$('p-kva').value;
+    const c=conn(p,s);
+    $('p-o1').textContent=c;
+    $('p-o2').textContent=s.ph===1?'n/a (1Ø)':(c==='Δ – GrdY'||c==='Y – Δ')?'30° lag':'0°';
+    let ip;
+    if(s.ph===1)ip=kva*1000/(p.k==='grdy'?p.ln:p.ll);else ip=kva*1000/(Math.sqrt(3)*p.ll);
+    const is=s.ph===1?kva*1000/s.ll:kva*1000/(Math.sqrt(3)*s.ll);
+    $('p-o3').textContent=f(ip);
+    $('p-o4').textContent=f(is);
+    const a=M[p.id][s.id];
+    $('p-o5').textContent=AV[a];
+    const n=[];
+    n.push('Nameplate: HV <b>'+p.n+'</b> · LV <b>'+s.n+'</b>'+(s.ph===1?' (single-phase)':''));
+    if(c==='Δ – GrdY')n.push('Secondary is a separately derived system: bond and ground per NEC 250.30.');
+    if(c==='GrdY – GrdY')n.push('Shared H0X0 neutral. Many utilities require this on 4-wire feeders; some accept Δ – GrdY. Check the utility spec.');
+    if(c==='Y – Δ')n.push('Leave the primary neutral floating unless the utility says otherwise; a grounded wye–delta bank becomes a ground source for the feeder.');
+    if(s.k==='delta')n.push('No neutral: no 277 V or 120 V loads. Ungrounded systems need ground detectors (NEC 250.21(B)); corner grounding is under 250.26.');
+    if(s.k==='hl')n.push('High leg (B phase) reads ≈ 208 V to neutral. Mark it orange (NEC 110.15) and keep 120 V loads off it.');
+    if(s.id==='s600y')n.push('347 V lighting and 600 V equipment are mainly Canadian; confirm fixtures and gear are available.');
+    if(p.id==='p208')n.push('Step-up: use a purpose-built unit or confirm the maker allows reverse feeding. See <a href="#reverse">reverse feeding</a>.');
+    if(s.ph===1&&p.k==='grdy')n.push('Single-phase units on grounded-wye systems connect phase to neutral; the HV is often a single bushing with the neutral end grounded.');
+    if(a===0)n.push('This pairing is not normally built. Tell us what the loads are and we\'ll suggest the standard alternative.');
+    if(a===3)n.push('Uncommon pairing: quote it early, and ask suppliers for a standard alternate with a separate step-down.');
+    if(s.ph===3&&SIZES[kva])n.push('Full detail for this size: <a href="'+SIZES[kva]+'">'+kva+' kVA transformer guide</a>.');
+    else n.push('Compare sizes in the <a href="/sizes/">size guides</a>.');
+    $('p-notes').innerHTML=n.map(x=>'<li>'+x+'</li>').join('');
+  }
+  ['p-pri','p-sec','p-kva'].forEach(i=>$(i).addEventListener('change',run));
+  $('p-add').addEventListener('click',()=>{
+    const p=P[$('p-pri').value],s=S[$('p-sec').value];
+    $('q-kva').value=$('p-kva').value;
+    $('q-phase').value=s.ph===1?'Single-phase':'Three-phase';
+    $('q-pv').value=p.n;
+    $('q-sv').value=s.n;
+    const m=$('q-msg');
+    const line='Configuration: '+$('p-o1').textContent+', '+p.n+' to '+s.n+', '+$('p-kva').value+' kVA.';
+    if(m.value.indexOf('Configuration:')<0)m.value=line+(m.value?' '+m.value:'');
+    $('quote').scrollIntoView({behavior:'smooth'});
+    setTimeout(()=>$('q-name').focus({preventScroll:true}),500);
+  });
+  document.querySelectorAll('.mx .cell').forEach(b=>b.addEventListener('click',()=>{
+    $('p-pri').value=b.dataset.p;$('p-sec').value=b.dataset.s;run();
+    $('picker').scrollIntoView({behavior:'smooth'});
+  }));
+  run();
+
+  // Decoder
+  const r3=1.732;
+  const fmt=n=>Number(n).toLocaleString('en-US')+' V';
+  function ratio(a,b){const r=a/b;return Math.abs(r-r3)<0.03;}
+  function one(t){
+    let m;
+    if((m=t.match(/^(\d+)GRDY\/(\d+)$/))){const a=+m[1],b=+m[2];return{c:'Grounded wye (GrdY), neutral brought out',ll:fmt(a),ln:fmt(b),nu:'Yes, H0 or H0X0 bushing',x:'Reduced insulation at the neutral end, so the neutral must be effectively grounded. Only for grounded-wye systems. In a single-phase unit, this is one '+fmt(b)+' winding connected phase to neutral.',w:ratio(a,b)?'':'Check: '+a+' ÷ '+b+' is not √3.'};}
+    if((m=t.match(/^(\d+)Y\/(\d+)$/))){const a=+m[1],b=+m[2];return{c:'Wye, neutral brought out',ll:fmt(a),ln:fmt(b),nu:'Yes, X0 (or H0) bushing',x:a<=600?'A four-wire secondary: three-phase loads at '+fmt(a)+', single-phase loads at '+fmt(b)+'.':'Full insulation at the neutral; can be used on grounded or ungrounded wye systems.',w:ratio(a,b)?'':'Check: '+a+' ÷ '+b+' is not √3.'};}
+    if((m=t.match(/^(\d+)\/(\d+)GRDY$/))){const a=+m[1],b=+m[2];return{c:'Single-phase winding for a grounded-wye system',ll:fmt(b)+' system',ln:fmt(a)+' winding',nu:'Neutral end grounded',x:'One '+fmt(a)+' winding, connected phase to neutral on a '+fmt(b)+' grounded-wye system.',w:ratio(b,a)?'':'Check: '+b+' ÷ '+a+' is not √3.'};}
+    if((m=t.match(/^(\d+)\/(\d+)Y$/))){const a=+m[1],b=+m[2];return{c:'Single-phase winding, delta or wye',ll:fmt(a)+' delta or '+fmt(b)+' wye system',ln:fmt(a)+' winding',nu:'Full insulation',x:'Connect phase to phase on a '+fmt(a)+' delta system, or phase to neutral on a '+fmt(b)+' wye system.',w:ratio(b,a)?'':'Check: '+b+' ÷ '+a+' is not √3.'};}
+    if((m=t.match(/^(\d+)Y$/))){return{c:'Wye, neutral not brought out',ll:fmt(m[1]),ln:'not available',nu:'No',x:'Three-wire wye: no neutral bushing for line-to-neutral loads.',w:''};}
+    if((m=t.match(/^(\d+)\/(\d+)$/))){const a=+m[1],b=+m[2];
+      if(b===2*a)return{c:'Single-phase, two sections (series or parallel)',ll:fmt(b),ln:fmt(a),nu:'Yes, center point',x:'Series gives '+fmt(b)+' three-wire with a '+fmt(a)+' neutral, the standard residential secondary. Parallel gives '+fmt(a)+' two-wire at full kVA.',w:''};
+      if(a===2*b)return{c:'Delta with mid-tap (3Ø four-wire high leg) or 1Ø with mid-tap',ll:fmt(a),ln:fmt(b)+' on two phases',nu:'Yes, mid-tap on one winding',x:'Three-phase: the high leg reads about '+fmt(Math.round(a*0.866))+' to neutral, so mark it orange and keep '+fmt(b)+' loads off it. Single-phase: the mid-tap has limited capacity.',w:''};
+      return{c:'Unrecognized pair',ll:fmt(a),ln:fmt(b),nu:'?',x:'This pair is not a standard ratio. It may be a two-voltage list or a typo.',w:'Send a nameplate photo and we\'ll read it for you.'};}
+    if((m=t.match(/^(\d+)$/))){return{c:'Delta (3Ø) or line-to-line winding (1Ø)',ll:fmt(m[1]),ln:'none',nu:'No',x:'Three-wire, no neutral. Three-phase loads only, unless the system is corner grounded or a separate transformer derives a neutral.',w:''};}
+    return null;
+  }
+  function decode(){
+    let t=$('d-in').value.toUpperCase().replace(/\s+/g,'').replace(/V(?=[\/X×]|$)/g,'').replace(/×/g,'X').replace(/(DELTA|Δ|D)$/,'');
+    const out=$('d-out');
+    if(!t){out.innerHTML='';return;}
+    const parts=t.split('X');
+    const row=(k,v,c)=>'<div class="row"><b>'+k+'</b><span'+(c?' class="warn"':'')+'>'+v+'</span></div>';
+    if(parts.length===2){
+      const a=parts[0],b=parts[1];
+      if(/^\d+$/.test(a)&&/^\d+$/.test(b)&&+b===2*+a){out.innerHTML=row('Connection','Series-multiple winding')+row('Voltages',fmt(a)+' (parallel) or '+fmt(b)+' (series)')+row('Meaning','Two equal sections reconnected by links or a switch. Common on single-phase dry-type primaries. Full kVA in either position.');return;}
+      const d1=one(a),d2=one(b);
+      if(d1&&d2){out.innerHTML=row('Connection','Dual-voltage, reconnectable')+row('Position 1',a+': '+d1.c+', '+d1.ll)+row('Position 2',b+': '+d2.c+', '+d2.ll)+row('Meaning','Set the switch or links for your system before energizing, and confirm the kVA rating holds in both positions.');return;}
+    }
+    const d=one(t);
+    if(!d){out.innerHTML=row('Result','Not a format the decoder knows. Try forms like 480Y/277, 12470GrdY/7200 or 240/120.',1);return;}
+    out.innerHTML=row('Connection',d.c)+row('Line-line',d.ll)+row('Line-neutral',d.ln)+row('Neutral',d.nu)+row('Meaning',d.x)+(d.w?row('Note',d.w,1):'');
+  }
+  $('d-in').addEventListener('input',decode);
+  document.querySelectorAll('#decoder .chip').forEach(c=>c.addEventListener('click',()=>{$('d-in').value=c.textContent;decode();}));
+  decode();
+
+  const links=[...document.querySelectorAll('.toc a')];
+  const obs=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){links.forEach(l=>l.classList.toggle('on',l.getAttribute('href')==='#'+e.target.id));}})},{rootMargin:'-30% 0px -60% 0px'});
+  document.querySelectorAll('main section[id]').forEach(s=>obs.observe(s));
+})();
+</script>
+
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <p>&copy; <span id="year"></span> kVA Transformer Quotes &middot; Independent affiliate of transformer manufacturers and distributors. We may earn referral fees and commissions; see our <a href="/affiliate-disclosure.html">Affiliate Disclosure</a>.</p>
+    <nav class="footer-links" aria-label="Footer">
+      <a href="/">Home</a>
+      <a href="/sizes/">Transformer Sizes</a>
+      <a href="/sizes/75-kva-transformer/">75 kVA Transformer</a>
+      <a href="/sizes/500-kva-transformer/">500 kVA Transformer</a>
+      <a href="/sizes/2500-kva-transformer/">2500 kVA Transformer</a>
+      <a href="/types/">Transformer Types</a>
+      <a href="/voltages/">Voltage Configurations</a>
+      <a href="/faq/">Transformer FAQ</a>
+      <a href="/learn/">Learn</a>
+      <a href="/about.html">About</a>
+      <a href="/contact.html">Contact</a>
+      <a href="/privacy-policy.html">Privacy Policy</a>
+      <a href="/affiliate-disclosure.html">Affiliate Disclosure</a>
+      <a href="/terms.html">Terms &amp; Conditions</a>
+      <a href="/sitemap.html">Sitemap</a>
+    </nav>
+  </div>
+</footer>
+<script src="/assets/script.js"></script>
+</body>
+</html>

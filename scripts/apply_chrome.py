@@ -34,7 +34,7 @@ HEAD_TAGS = (
     '  <!-- site-head:end -->\n')
 FOOTER = [
     ("/", "Home"), ("/sizes/", "Transformer Sizes"), ("/sizes/75-kva-transformer/", "75 kVA Transformer"),
-    ("/sizes/500-kva-transformer/", "500 kVA Transformer"), ("/sizes/2500-kva-transformer/", "2500 kVA Transformer"), ("/faq/", "Transformer FAQ"), ("/learn/", "Learn"), ("/about.html", "About"), ("/contact.html", "Contact"),
+    ("/sizes/500-kva-transformer/", "500 kVA Transformer"), ("/sizes/2500-kva-transformer/", "2500 kVA Transformer"), ("/types/", "Transformer Types"), ("/voltages/", "Voltage Configurations"), ("/faq/", "Transformer FAQ"), ("/learn/", "Learn"), ("/about.html", "About"), ("/contact.html", "Contact"),
     ("/privacy-policy.html", "Privacy Policy"), ("/affiliate-disclosure.html", "Affiliate Disclosure"), ("/terms.html", "Terms &amp; Conditions"), ("/sitemap.html", "Sitemap"),
 ]
 

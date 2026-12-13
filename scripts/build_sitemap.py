@@ -33,6 +33,8 @@ PAGES = [
     ("faq/index.html", "/faq/", "0.7", "monthly", "Transformer FAQ"),
     ("learn/index.html", "/learn/", "0.6", "weekly", "Learn"),
     ("learn/transformer-lead-times/index.html", "/learn/transformer-lead-times/", "0.7", "monthly", "Learn"),
+    ("types/index.html", "/types/", "0.8", "monthly", "Learn"),
+    ("voltages/index.html", "/voltages/", "0.8", "monthly", "Learn"),
     ("contact.html", "/contact.html", "0.7", "monthly", "Company"),
     ("about.html", "/about.html", "0.6", "monthly", "Company"),
     ("sitemap.html", "/sitemap.html", "0.3", "weekly", "Site information"),
@@ -53,13 +55,13 @@ SITEMAPS = [
      "Home, hubs, company and policy pages: the site's core pages, one row each."),
     ("size-sitemap.xml", "Size guides", "Size-by-size transformer guides and their price, type and FAQ pages.", "kVA",
      "Every transformer size guide and its price, type and FAQ pages."),
-    ("post-sitemap.xml", "Guides & articles", "Buying guides from the Learn section: lead times, sourcing and sizing.", "A",
-     "Buying guides and articles from the Learn section."),
+    ("post-sitemap.xml", "Guides & articles", "Buying and reference guides: lead times, transformer types and voltage configurations.", "A",
+     "Buying guides, transformer types and voltage configurations."),
 ]
 
 
 def sitemap_for(file: str, section: str) -> str:
-    if file.startswith("learn/") and file != "learn/index.html":
+    if (file.startswith("learn/") and file != "learn/index.html") or file in ("types/index.html", "voltages/index.html"):
         return "post-sitemap.xml"
     if file.startswith("sizes/"):
         return "size-sitemap.xml"

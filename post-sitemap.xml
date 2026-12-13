@@ -11,4 +11,25 @@
     <image:image><image:loc>https://kva-transformer-quotes.com/assets/img/transformer-lead-times-hero.webp</image:loc></image:image>
     <image:image><image:loc>https://kva-transformer-quotes.com/assets/img/transformer-lead-times-reconditioned-testing.webp</image:loc></image:image>
   </url>
+  <url>
+    <loc>https://kva-transformer-quotes.com/types/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://kva-transformer-quotes.com/assets/img/transformer-types-hero.webp</image:loc></image:image>
+    <image:image><image:loc>https://kva-transformer-quotes.com/assets/img/transformer-types-dry-type-vpi-and-cast-resin.webp</image:loc></image:image>
+    <image:image><image:loc>https://kva-transformer-quotes.com/assets/img/transformer-types-pad-mount-single-and-three-phase.webp</image:loc></image:image>
+    <image:image><image:loc>https://kva-transformer-quotes.com/assets/img/transformer-types-pole-mount-bank.webp</image:loc></image:image>
+    <image:image><image:loc>https://kva-transformer-quotes.com/assets/img/transformer-types-network-vault.webp</image:loc></image:image>
+    <image:image><image:loc>https://kva-transformer-quotes.com/assets/img/transformer-types-specialty-lineup.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://kva-transformer-quotes.com/voltages/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://kva-transformer-quotes.com/assets/img/transformer-voltage-configurations-hero.webp</image:loc></image:image>
+    <image:image><image:loc>https://kva-transformer-quotes.com/assets/img/transformer-voltage-configurations-bushings.webp</image:loc></image:image>
+    <image:image><image:loc>https://kva-transformer-quotes.com/assets/img/transformer-voltage-configurations-nameplate.webp</image:loc></image:image>
+  </url>
 </urlset>

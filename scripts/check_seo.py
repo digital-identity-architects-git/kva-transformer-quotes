@@ -18,6 +18,8 @@ PAGES = {
     "faq/index.html": "kva transformer faq",
     "learn/index.html": "transformer buying guides",
     "learn/transformer-lead-times/index.html": "transformer lead times",
+    "types/index.html": "transformer types",
+    "voltages/index.html": "transformer voltage configurations",
 }
 def txt(x): return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", x))).strip().lower()
 bad = 0

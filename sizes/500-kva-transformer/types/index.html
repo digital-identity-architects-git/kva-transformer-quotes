@@ -248,7 +248,7 @@
   <p>Each type wins somewhere. The trick is matching the win to your site, because the type that's cheapest on the quote can be the most expensive once the room, the crane and the containment are priced in.</p>
   <div class="cards">
     <div class="card"><div class="ico">P</div><h4>Pad-mount</h4><p>Lowest cost per kVA at medium voltage, tamper-resistant, quiet, strong short-time overload capacity and the easiest type to find in stock.</p></div>
-    <div class="card"><div class="ico">D</div><h4>Dry type</h4><p>No oil, no containment and no SPCC paperwork. It goes in the electrical room next to the loads it feeds.</p></div>
+    <div class="card"><div class="ico">D</div><h4>Dry type</h4><p>No oil, no containment and no <a href="https://www.ecfr.gov/current/title-40/chapter-I/subchapter-D/part-112" target="_blank" rel="noopener">SPCC</a> paperwork. It goes in the electrical room next to the loads it feeds.</p></div>
     <div class="card"><div class="ico">C</div><h4>Cast resin</h4><p>Sealed coils shrug off moisture, dust and load cycling, with low fire and smoke risk for hospitals, tunnels and plants.</p></div>
     <div class="card"><div class="ico">|</div><h4>Pole bank</h4><p>No pad, no trench, and if one of three cans fails, the other two can carry about 289 kVA in open delta.</p></div>
     <div class="card"><div class="ico">S</div><h4>Unit substation</h4><p>Primary switch, transformer and 480 V switchboard arrive bolted together, with one footprint and one set of submittals.</p></div>
@@ -266,7 +266,7 @@
       <tr class="hl"><td><a href="#pad-mount">Pad-mount (liquid-filled)</a></td><td>Outdoors on a concrete pad</td><td class="mono">12470GrdY/7200 → 480Y/277</td><td class="num">5,000–7,000 lb</td><td>IEEE C57.12.34, NEC 450.27</td></tr>
       <tr><td><a href="#pole">Pole-mount bank</a></td><td>Overhead, 3 × 167 kVA</td><td class="mono">7200 → 277/480 per unit</td><td class="num">3 cans; quote</td><td>IEEE C57.12.20</td></tr>
       <tr class="hl"><td><a href="#dry">Ventilated dry type (VPI)</a></td><td>Indoors, electrical room</td><td class="mono">480Δ → 208Y/120</td><td class="num">2,450–2,800 lb</td><td>NEC 450.21, UL 1561</td></tr>
-      <tr><td><a href="#cast-resin">Cast resin dry type</a></td><td>Indoors, harsh or wet areas</td><td class="mono">4160–13800 → 480Y/277</td><td class="num">≈ 5,000+ lb</td><td>NEC 450.21, IEEE C57.12.01</td></tr>
+      <tr><td><a href="#cast-resin">Cast resin dry type</a></td><td>Indoors, harsh or wet areas</td><td class="mono">4160–13800 → 480Y/277</td><td class="num">≈ 5,000+ lb</td><td>NEC 450.21, <a href="https://standards.ieee.org/standard/C57_12_01-2020.html" target="_blank" rel="noopener">IEEE C57.12.01</a></td></tr>
       <tr><td><a href="#substation">Substation / unit sub</a></td><td>Close-coupled to switchgear</td><td class="mono">12470 → 480Y/277</td><td class="num">transformer + lineup</td><td>IEEE C57.12.36 (liquid)</td></tr>
       <tr><td><a href="#step">Step-up</a></td><td>Indoors or outdoors</td><td class="mono">208 → 480, 480 → 4160</td><td class="num">as dry or liquid</td><td>NEC 450.3(B)</td></tr>
       <tr><td><a href="#isolation">Isolation / drive isolation</a></td><td>Ahead of large VFDs, sensitive loads</td><td class="mono">480Δ → 480Y/277</td><td class="num">as dry type</td><td>UL 1561, NEC 450</td></tr>
@@ -280,7 +280,7 @@
   <p>Four answers pick the type for most 500 kVA transformers before anyone talks price. "Not sure" is a perfectly good answer to any of them; it just means the quote request carries the question for you.</p>
   <ol class="steps">
     <li><b>What voltage feeds it?</b> 4.16–34.5 kV points to a pad-mount, pole bank, cast resin or substation unit. 480 V points to a dry type.</li>
-    <li><b>Indoors or outdoors?</b> Oil indoors usually means a vault under NEC 450.26. Dry types outdoors need NEMA 3R.</li>
+    <li><b>Indoors or outdoors?</b> Oil indoors usually means a vault under <a href="https://www.nfpa.org/codes-and-standards/nfpa-70-standard-development/70" target="_blank" rel="noopener">NEC 450.26</a>. Dry types outdoors need NEMA 3R.</li>
     <li><b>Who owns it?</b> If the utility owns it, the utility picks the type and you pour the pad. If you own it, the choice and the paperwork are yours.</li>
     <li><b>Is the load unusual?</b> Large VFDs, step-up duty, harmonics or a wet, dusty room each push you toward a specific type.</li>
   </ol>
@@ -307,7 +307,7 @@
   <h2>500 kVA Oil Filled Transformer vs 500 kVA Dry Type Transformer</h2>
   <p>A 500 kVA oil filled transformer is the outdoor, medium-voltage default, and a 500 kVA dry type transformer is the indoor, 480 V default. Every other type on this page is one of these two with a different enclosure, mounting or winding. The oil unit is heavier and needs containment planning; the dry type is lighter but runs hotter and louder and loses a little more energy.</p>
   <div class="vs">
-    <div class="card"><h4>Oil-filled (liquid-immersed)</h4><ul><li>About 200–220 gal of mineral oil or natural ester</li><li>5,000–7,000 lb as a pad-mount</li><li>65 °C rise, quiet, strong overload capacity</li><li>DOE minimum 99.35 % at 50 % load (99.38 % from Apr 23, 2029)</li><li>Outdoors under NEC 450.27; indoors usually a vault (450.26)</li></ul></div>
+    <div class="card"><h4>Oil-filled (liquid-immersed)</h4><ul><li>About 200–220 gal of mineral oil or natural ester</li><li>5,000–7,000 lb as a pad-mount</li><li>65 °C rise, quiet, strong overload capacity</li><li><a href="https://www.energy.gov/cmei/buildings/distribution-transformers" target="_blank" rel="noopener">DOE minimum</a> 99.35 % at 50 % load (99.38 % from Apr 23, 2029)</li><li>Outdoors under NEC 450.27; indoors usually a vault (450.26)</li></ul></div>
     <div class="card"><h4>Dry type (air-cooled)</h4><ul><li>No fluid, no containment, no SPCC count</li><li>2,450–2,800 lb in the 480 V class at 150 °C rise</li><li>80, 115 or 150 °C rise; louder, warmer room</li><li>DOE minimum 99.14 % at 35 % load (99.31 % from Apr 23, 2029)</li><li>Indoors under NEC 450.21; outdoors under 450.22</li></ul></div>
   </div>
   <figure>
@@ -322,7 +322,7 @@
 <section id="pad-mount">
   <span class="kicker">04 · Outdoor, medium voltage</span>
   <h2>500 kVA Pad Mounted Transformer</h2>
-  <p>A 500 kVA pad mounted transformer is a locked, compartmental, oil-filled box on a concrete pad, with medium-voltage elbows behind the left door and 480Y/277 or 208Y/120 V spades behind the right. Every 500 kVA transformer 3 phase pad unit is built to IEEE C57.12.34, which sets the bushing layout so units from different makers land on the same pad and cables. Spec writers call it a pad mount transformer 500 kVA, a padmount or just "the pad", and the standard doesn't care which.</p>
+  <p>A 500 kVA pad mounted transformer is a locked, compartmental, oil-filled box on a concrete pad, with medium-voltage elbows behind the left door and 480Y/277 or 208Y/120 V spades behind the right. Every 500 kVA transformer 3 phase pad unit is built to <a href="https://standards.ieee.org/ieee/C57.12.34/6863/" target="_blank" rel="noopener">IEEE C57.12.34</a>, which sets the bushing layout so units from different makers land on the same pad and cables. Spec writers call it a pad mount transformer 500 kVA, a padmount or just "the pad", and the standard doesn't care which.</p>
   <div class="cards">
     <div class="card"><div class="ico">⇄</div><h4>500 kVA Transformer 3 Phase Pad Layout</h4><p>A 500 kVA transformer 3 phase pad layout puts the primary on the left and the secondary on the right, with the cable window under both. Pour from the maker's drawing.</p></div>
     <div class="card"><div class="ico">✓</div><h4>500 kVA Padmount Transformers in Stock</h4><p>Stocked 500 kVA padmount transformers are mostly 12470GrdY/7200 primaries with 480Y/277 or 208Y/120 secondaries, often with dual-voltage primaries.</p></div>
@@ -372,7 +372,7 @@
   <h3>500 kVA 3 Phase 480V-208Y/120V Delta Wye Dry Type Transformer</h3>
   <p>The 500 kVA 3 phase 480V-208Y/120V delta wye dry type transformer is the most common 500 kVA unit in a commercial building: 601 A in on the 480 V delta, 1,388 A out on the 208Y/120 V wye. The delta primary traps triplen harmonics and the wye secondary gives you a neutral, which makes it a separately derived system under NEC 250.30. Expect a secondary main of 1,600–2,000 A and a stack of parallel sets or a busway; the <a href="/sizes/500-kva-transformer/">500 kVA guide</a> sizes both.</p>
   <h4>Ordering a 500 kVA Transformer 480-120/208V</h4>
-  <p>Catalogs write the same unit as a 500 kVA transformer 480-120/208V, and the order needs four answers: delta or wye primary, 150, 115 or 80 °C rise, aluminum or copper, and whether you need a K-factor rating for nonlinear loads. Lower rise means a bigger, heavier, cooler-running unit; an 80 °C version can weigh about 50 % more than a 150 °C one.</p>
+  <p>Catalogs write the same unit as a 500 kVA transformer 480-120/208V, and the order needs four answers: delta or wye primary, 150, 115 or 80 °C rise, aluminum or copper, and whether you need a K-factor rating for <a href="https://standards.ieee.org/ieee/C57.110/5948/" target="_blank" rel="noopener">nonlinear loads</a>. Lower rise means a bigger, heavier, cooler-running unit; an 80 °C version can weigh about 50 % more than a 150 °C one.</p>
   <h4>500 kVA Transformer 480 208 or 480 240?</h4>
   <p>A 500 kVA transformer 480 208 unit gives you 208Y/120 V for lighting, receptacles and most rooftop units. Pick a 480Δ → 240Δ/120 high-leg secondary only when you're matching existing 240 V equipment, and label the high leg, because the next electrician will assume it isn't there.</p>
 
@@ -399,7 +399,7 @@
       <tr><td>Listing</td><td>UL 1561, CSA C22.2 No. 47</td><td>Ask for the DOE compliance statement</td></tr>
     </tbody>
   </table></div>
-  <p class="caption">10 CFR 431.196 values checked Dec 2026. Impedance and sound are typical, confirm against the submittal.</p>
+  <p class="caption"><a href="https://www.ecfr.gov/current/title-10/section-431.196" target="_blank" rel="noopener">10 CFR 431.196</a> values checked Dec 2026. Impedance and sound are typical, confirm against the submittal.</p>
 </section>
 
 <section id="step">
@@ -441,7 +441,7 @@
   <p>A 500 kVA distribution transformer is what DOE calls every unit on this page: liquid-immersed or dry type, primary 34.5 kV or less, secondary 600 V or less, up to 2,500 kVA today. That's why each one carries a DOE minimum efficiency. Older industry usage drew the line between distribution and power transformers right at 500 kVA, so the same unit can wear either label depending on whose catalog you're reading.</p>
 
   <h3>500 kVA Utility Transformer: Who Owns It?</h3>
-  <p>A 500 kVA utility transformer is one the power company owns, specifies and maintains, usually a pad-mount or pole bank. The utility picks the type, the %Z and the fuses; you pour the pad, run the conduit and wait for an energization date. If you own it instead, you choose the type, and you're also responsible for testing, oil samples and eventual replacement.</p>
+  <p>A 500 kVA utility transformer is one the power company owns, specifies and maintains, usually a pad-mount or pole bank. The utility picks the type, the %Z and the fuses; you pour the pad, run the conduit and wait for an energization date. If you own it instead, you choose the type, and you're also responsible for testing, <a href="https://www.nfpa.org/news-blogs-and-articles/blogs/2023/03/08/nfpa-70b-is-a-critical-tool-for-reliability-and-safety" target="_blank" rel="noopener">oil samples</a> and eventual replacement.</p>
 
   <h3>500 kVA Distribution Transformer Outdoor Installations</h3>
   <p>A 500 kVA distribution transformer outdoor installation is a pad-mount on most commercial sites, a pole bank on rural lines and a NEMA 3R dry type where oil isn't welcome. Each needs the utility's clearance standard and a ground grid bonded to the tank or enclosure.</p>
@@ -453,7 +453,7 @@
 <section id="substation">
   <span class="kicker">11 · Close-coupled</span>
   <h2>500 kVA Substation Transformer</h2>
-  <p>A 500 kVA substation transformer has throat connections instead of cabinet compartments, so it bolts directly to medium-voltage switchgear on one side and a 480 V switchboard on the other. Liquid-filled substation units follow IEEE C57.12.36; dry substation units are usually VPI or cast resin. Surplus listings often call it a 500 kVA transformer substation unit, and the voltages are the same as a pad-mount's.</p>
+  <p>A 500 kVA substation transformer has throat connections instead of cabinet compartments, so it bolts directly to medium-voltage switchgear on one side and a 480 V switchboard on the other. Liquid-filled substation units follow <a href="https://standards.ieee.org/ieee/C57.12.36/11334/" target="_blank" rel="noopener">IEEE C57.12.36</a>; dry substation units are usually VPI or cast resin. Surplus listings often call it a 500 kVA transformer substation unit, and the voltages are the same as a pad-mount's.</p>
   <h3>500 kVA 480V Transformer and Switchgear Combination</h3>
   <p>A 500 kVA 480V transformer and switchgear combination is a secondary unit substation: primary switch, transformer and 480Y/277 V switchboard shipped as one lineup. It saves floor space and field cabling on campuses and plants, and it puts one manufacturer on the hook for the whole assembly. The trade-off is lead time, because the slowest component sets the ship date for all three.</p>
   <h4>500 kVA Substation Dry Type Transformer Price</h4>
@@ -558,8 +558,8 @@
   <ol class="steps">
     <li><b>Oil test or dry type test report</b>: dissolved gas and oil quality for liquid units; insulation resistance for dry types.</li>
     <li><b>TTR and winding resistance</b> with the test date and the tester's name.</li>
-    <li><b>The %Z</b> checked against your short-circuit and arc-flash study.</li>
-    <li><b>PCB status</b> on older oil units: a "Non-PCB" label or lab result.</li>
+    <li><b>The %Z</b> checked against your short-circuit and <a href="https://www.nfpa.org/education-and-research/electrical/learn-more-about-nfpa-70e" target="_blank" rel="noopener">arc-flash</a> study.</li>
+    <li><b><a href="https://www.epa.gov/pcbs/registering-transformers-containing-polychlorinated-biphenyls-pcbs" target="_blank" rel="noopener">PCB</a> status</b> on older oil units: a "Non-PCB" label or lab result.</li>
     <li><b>Photos of the actual nameplate</b>, bushings and gaskets, plus a written warranty.</li>
   </ol>
   <div class="big-warn">

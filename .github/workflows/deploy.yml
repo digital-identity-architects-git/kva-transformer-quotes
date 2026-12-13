@@ -66,6 +66,10 @@ jobs:
         # or added anywhere else still ships with the standard menu, footer, tracking and scripts.
         run: python3 scripts/apply_chrome.py
 
+      - name: Manufacturer logos
+        # Fills each logo slot from assets/img/transformer-brands-logo-*.svg|webp; brands without a file get a text wordmark.
+        run: python3 scripts/brand_logos.py
+
       - name: Build sitemap.xml
         run: python3 scripts/build_sitemap.py
 

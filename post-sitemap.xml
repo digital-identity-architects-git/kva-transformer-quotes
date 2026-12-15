@@ -28,6 +28,21 @@
     <image:image><image:loc>https://kva-transformer-quotes.com/assets/img/what-is-kva-on-a-transformer-nameplate.webp</image:loc></image:image>
   </url>
   <url>
+    <loc>https://kva-transformer-quotes.com/learn/transformer-quotes-by-state/</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://kva-transformer-quotes.com/assets/img/transformer-quotes-by-state-hero.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://kva-transformer-quotes.com/learn/transformer-applications/</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://kva-transformer-quotes.com/assets/img/transformer-applications-hero.webp</image:loc></image:image>
+    <image:image><image:loc>https://kva-transformer-quotes.com/assets/img/transformer-applications-ev-charging-pad-mount.webp</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://kva-transformer-quotes.com/types/</loc>
     <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
@@ -45,6 +60,8 @@
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <image:image><image:loc>https://kva-transformer-quotes.com/assets/img/transformer-brands-hero.webp</image:loc></image:image>
+    <image:image><image:loc>https://kva-transformer-quotes.com/assets/img/transformer-brands-logo-siemens.svg</image:loc></image:image>
+    <image:image><image:loc>https://kva-transformer-quotes.com/assets/img/transformer-brands-logo-abb.svg</image:loc></image:image>
     <image:image><image:loc>https://kva-transformer-quotes.com/assets/img/transformer-brands-factory-floor.webp</image:loc></image:image>
   </url>
   <url>

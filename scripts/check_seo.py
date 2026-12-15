@@ -23,6 +23,10 @@ PAGES = {
     "learn/what-is-kva-on-a-transformer/index.html": "kva on a transformer",
     "learn/how-to-calculate-transformer-kva/index.html": "calculate transformer kva",
     "voltages/index.html": "transformer voltage configurations",
+    "sizes/2000-kva-transformer/index.html": "2000 kva transformer",
+    "sizes/3000-kva-transformer/index.html": "3000 kva transformer",
+    "learn/transformer-quotes-by-state/index.html": "transformer quotes by state",
+    "learn/transformer-applications/index.html": "transformer applications",
 }
 def txt(x): return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", x))).strip().lower()
 bad = 0

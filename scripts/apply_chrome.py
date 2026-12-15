@@ -13,7 +13,9 @@ SIZES_MENU = [  # (URL, label) shown under "Sizes" in the main nav
     ("/sizes/", "All transformer sizes"),
     ("/sizes/75-kva-transformer/", "75 kVA Transformer"),
     ("/sizes/500-kva-transformer/", "500 kVA Transformer"),
+    ("/sizes/2000-kva-transformer/", "2000 kVA Transformer"),
     ("/sizes/2500-kva-transformer/", "2500 kVA Transformer"),
+    ("/sizes/3000-kva-transformer/", "3000 kVA Transformer"),
 ]
 # Self-heal for stale browser caches: the deploy stamps __BUILD__ and writes /version.txt.
 # If a cached page is older than the live site, it reloads once to fetch the new copy.
@@ -34,7 +36,7 @@ HEAD_TAGS = (
     '  <!-- site-head:end -->\n')
 FOOTER = [
     ("/", "Home"), ("/sizes/", "Transformer Sizes"), ("/sizes/75-kva-transformer/", "75 kVA Transformer"),
-    ("/sizes/500-kva-transformer/", "500 kVA Transformer"), ("/sizes/2500-kva-transformer/", "2500 kVA Transformer"), ("/types/", "Transformer Types"), ("/brands/", "Transformer Brands"), ("/voltages/", "Voltage Configurations"), ("/faq/", "Transformer FAQ"), ("/learn/", "Learn"), ("/about.html", "About"), ("/contact.html", "Contact"),
+    ("/sizes/500-kva-transformer/", "500 kVA Transformer"), ("/sizes/2000-kva-transformer/", "2000 kVA Transformer"), ("/sizes/2500-kva-transformer/", "2500 kVA Transformer"), ("/sizes/3000-kva-transformer/", "3000 kVA Transformer"), ("/types/", "Transformer Types"), ("/brands/", "Transformer Brands"), ("/voltages/", "Voltage Configurations"), ("/faq/", "Transformer FAQ"), ("/learn/", "Learn"), ("/about.html", "About"), ("/contact.html", "Contact"),
     ("/privacy-policy.html", "Privacy Policy"), ("/affiliate-disclosure.html", "Affiliate Disclosure"), ("/terms.html", "Terms &amp; Conditions"), ("/sitemap.html", "Sitemap"),
 ]
 

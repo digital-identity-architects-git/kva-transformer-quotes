@@ -77,6 +77,18 @@
     <image:image><image:loc>https://kva-transformer-quotes.com/assets/img/500-kva-transformer-price-reconditioned-shop.webp</image:loc></image:image>
   </url>
   <url>
+    <loc>https://kva-transformer-quotes.com/sizes/2000-kva-transformer/</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <image:image><image:loc>https://kva-transformer-quotes.com/assets/img/2000-kva-pad-mount-transformer-hero.webp</image:loc></image:image>
+    <image:image><image:loc>https://kva-transformer-quotes.com/assets/img/2000-kva-3000a-main-switchboard.webp</image:loc></image:image>
+    <image:image><image:loc>https://kva-transformer-quotes.com/assets/img/2000-kva-oil-immersed-vs-dry-type.webp</image:loc></image:image>
+    <image:image><image:loc>https://kva-transformer-quotes.com/assets/img/2000-kva-pad-mount-dimensions.webp</image:loc></image:image>
+    <image:image><image:loc>https://kva-transformer-quotes.com/assets/img/2000-kva-transformer-crane-delivery.webp</image:loc></image:image>
+    <image:image><image:loc>https://kva-transformer-quotes.com/assets/img/2000-kva-transformer-nameplate.webp</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://kva-transformer-quotes.com/sizes/2500-kva-transformer/</loc>
     <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
@@ -86,5 +98,17 @@
     <image:image><image:loc>https://kva-transformer-quotes.com/assets/img/2500-kva-pad-mount-dimensions.webp</image:loc></image:image>
     <image:image><image:loc>https://kva-transformer-quotes.com/assets/img/2500-kva-transformer-crane-delivery.webp</image:loc></image:image>
     <image:image><image:loc>https://kva-transformer-quotes.com/assets/img/2500-kva-transformer-nameplate.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://kva-transformer-quotes.com/sizes/3000-kva-transformer/</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <image:image><image:loc>https://kva-transformer-quotes.com/assets/img/3000-kva-pad-mount-transformer-hero.webp</image:loc></image:image>
+    <image:image><image:loc>https://kva-transformer-quotes.com/assets/img/3000-kva-transformer-5000a-switchboard.webp</image:loc></image:image>
+    <image:image><image:loc>https://kva-transformer-quotes.com/assets/img/3000-kva-oil-immersed-vs-dry-type.webp</image:loc></image:image>
+    <image:image><image:loc>https://kva-transformer-quotes.com/assets/img/3000-kva-transformer-crane-delivery.webp</image:loc></image:image>
+    <image:image><image:loc>https://kva-transformer-quotes.com/assets/img/3000-kva-pad-mount-dimensions.webp</image:loc></image:image>
+    <image:image><image:loc>https://kva-transformer-quotes.com/assets/img/3000-kva-transformer-nameplate.webp</image:loc></image:image>
   </url>
 </urlset>

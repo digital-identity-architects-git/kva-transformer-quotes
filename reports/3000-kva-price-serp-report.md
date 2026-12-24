@@ -43,6 +43,19 @@ Sellers show one unit at one price, or "request price". Nobody compares the same
 
 Our estimates: every ≈ cell, calculator site costs, cast coil and unit substation ranges, and the $12,000 per four weeks rental placeholder ($8,250 × 3000/2000, rounded). PPI series is the one used on the 500 and 2000 kVA price pages.
 
+## First-page comparison, checked Dec 24, 2026
+
+Queries: "3000 kVA transformer price", "how much does a 3000 kVA transformer cost", "3000 kVA transformer cost guide 2026", "3 MVA transformer price guide". Judged from search results; competitor pages could not be opened. Page one is mostly store pages (Maddox, Giga, Wattum, Bear Power, Larson), Surplus Record, overseas listings (Alibaba, Made-in-China) and overseas makers' guides (Junengda, Daelim, hd-transformer, Kampa, Taishan).
+
+Changes made after the comparison:
+- **Dry type price corrected.** The first draft said about $205,000. Bear Power lists new units at $87,300–$105,000.
+- **New pad-mount floor corrected** from $95,000 to $79,000. Bear Power's category page lists $79,050.72–$107,855.
+- Added Bear Power's liquid-filled substation type, $60,250–$158,500, 12–16 week lead time.
+- Added why overseas guides say $30,000–$65,000 (body and FAQ).
+- Added a lifetime-cost calculator, because general guides discuss total cost of ownership and the draft didn't.
+
+Also verify by hand: all three Bear Power ranges (bearpowersolutions.com, 3000 kVA pad-mount, dry type and substation), and the $0.14/kWh default (EIA Electric Power Monthly table 5.6.A).
+
 ## Found but left off
 
 - **$70,811.55**, Larson 274232, 12470GrdY–480Y/277: less than a third of the same seller's $245,818 unit and possibly a pricing error. If it's real, it is the lowest new price found and belongs on the page.
@@ -50,7 +63,7 @@ Our estimates: every ≈ cell, calculator site costs, cast coil and unit substat
 
 ## Changed on the 3000 kVA guide to match
 
-In-stock "from $80,000" is now "from $91,000". Installed cost was $140,000–$220,000 including a switchboard, which the unit price alone nearly used up; it is now $125,000–$207,000 before contingency, switchgear and utility charges.
+In-stock "from $80,000" is now "from $91,000". Installed cost was $140,000–$220,000 including a switchboard, which the unit price alone nearly used up; it is now $109,000–$207,000 before contingency, switchgear and utility charges.
 
 ## Image prompts
 

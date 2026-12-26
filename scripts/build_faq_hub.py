@@ -11,7 +11,7 @@ SITE = "https://kva-transformer-quotes.com"
 GROUPS = [  # (key, heading, intro, note shown while the group is empty or still growing)
     ("size", "FAQs by Transformer Size",
      "Questions about one specific kVA rating: its amps, protection, conductors, weight, price and lead time.",
-     "More sizes are on the way: 75, 150, 112.5 and 2,500 kVA are next."),
+     "More sizes are on the way: 112.5, 150, 1,000 and 1,500 kVA are next."),
     ("type", "FAQs by Transformer Type",
      "Questions that depend on what kind of transformer it is rather than its size.",
      "Pad-mount, dry-type, pole-mount and step-up FAQs will appear here as each guide is built."),
@@ -20,6 +20,18 @@ FAQ_PAGES = [  # group, sort key, label, URL, title, description, source file
     ("size", 500, "500 kVA", "/sizes/500-kva-transformer/faq/", "500 kVA Transformer Questions",
      "Amps, kW, dimensions, weight, oil volume, impedance, losses, fuses, breakers, cable and grounding sizes, price and lead time.",
      "sizes/500-kva-transformer/faq/index.html"),
+    ("size", 75, "75 kVA", "/sizes/75-kva-transformer/faq/", "75 kVA Transformer Questions",
+     "Amps, panel size, breaker, wire and ground sizes, weight, clearances, heat, noise, price and lead time.",
+     "sizes/75-kva-transformer/faq/index.html"),
+    ("size", 2000, "2000 kVA", "/sizes/2000-kva-transformer/faq/", "2000 kVA Transformer Questions",
+     "Amps, 3,000 A main, cable and ground sizes, weight, oil volume, fault current, losses, price and lead time.",
+     "sizes/2000-kva-transformer/faq/index.html"),
+    ("size", 2500, "2500 kVA", "/sizes/2500-kva-transformer/faq/", "2500 kVA Transformer Questions",
+     "Amps, 4,000 A main, cable and ground sizes, weight, oil volume, fault current, losses, price and lead time.",
+     "sizes/2500-kva-transformer/faq/index.html"),
+    ("size", 3000, "3000 kVA", "/sizes/3000-kva-transformer/faq/", "3000 kVA Transformer Questions",
+     "Amps, 4,000 or 5,000 A main, 3000 vs 3750 kVA, weight, oil volume, fault current, DOE rules, price and lead time.",
+     "sizes/3000-kva-transformer/faq/index.html"),
 ]
 
 def count(src):

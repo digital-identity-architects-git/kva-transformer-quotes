@@ -25,15 +25,19 @@ PAGES = [
     ("sizes/75-kva-transformer/index.html", "/sizes/75-kva-transformer/", "0.9", "monthly", "Transformer sizes"),
     ("sizes/75-kva-transformer/price/index.html", "/sizes/75-kva-transformer/price/", "0.8", "monthly", "Transformer sizes"),
     ("sizes/75-kva-transformer/brands/index.html", "/sizes/75-kva-transformer/brands/", "0.8", "monthly", "Transformer sizes"),
+    ("sizes/75-kva-transformer/faq/index.html", "/sizes/75-kva-transformer/faq/", "0.7", "monthly", "Transformer sizes"),
     ("sizes/500-kva-transformer/index.html", "/sizes/500-kva-transformer/", "0.9", "monthly", "Transformer sizes"),
     ("sizes/500-kva-transformer/faq/index.html", "/sizes/500-kva-transformer/faq/", "0.7", "monthly", "Transformer sizes"),
     ("sizes/500-kva-transformer/types/index.html", "/sizes/500-kva-transformer/types/", "0.8", "monthly", "Transformer sizes"),
     ("sizes/500-kva-transformer/price/index.html", "/sizes/500-kva-transformer/price/", "0.8", "monthly", "Transformer sizes"),
     ("sizes/2000-kva-transformer/index.html", "/sizes/2000-kva-transformer/", "0.9", "monthly", "Transformer sizes"),
     ("sizes/2000-kva-transformer/price/index.html", "/sizes/2000-kva-transformer/price/", "0.8", "monthly", "Transformer sizes"),
+    ("sizes/2000-kva-transformer/faq/index.html", "/sizes/2000-kva-transformer/faq/", "0.7", "monthly", "Transformer sizes"),
     ("sizes/2500-kva-transformer/index.html", "/sizes/2500-kva-transformer/", "0.9", "monthly", "Transformer sizes"),
+    ("sizes/2500-kva-transformer/faq/index.html", "/sizes/2500-kva-transformer/faq/", "0.7", "monthly", "Transformer sizes"),
     ("sizes/3000-kva-transformer/index.html", "/sizes/3000-kva-transformer/", "0.9", "monthly", "Transformer sizes"),
     ("sizes/3000-kva-transformer/price/index.html", "/sizes/3000-kva-transformer/price/", "0.8", "monthly", "Transformer sizes"),
+    ("sizes/3000-kva-transformer/faq/index.html", "/sizes/3000-kva-transformer/faq/", "0.7", "monthly", "Transformer sizes"),
     ("faq/index.html", "/faq/", "0.7", "monthly", "Transformer FAQ"),
     ("learn/index.html", "/learn/", "0.6", "weekly", "Learn"),
     ("learn/transformer-lead-times/index.html", "/learn/transformer-lead-times/", "0.7", "monthly", "Learn"),
@@ -41,6 +45,7 @@ PAGES = [
     ("learn/what-is-kva-on-a-transformer/index.html", "/learn/what-is-kva-on-a-transformer/", "0.7", "monthly", "Learn"),
     ("learn/transformer-quotes-by-state/index.html", "/learn/transformer-quotes-by-state/", "0.8", "monthly", "Learn"),
     ("learn/transformer-applications/index.html", "/learn/transformer-applications/", "0.8", "monthly", "Learn"),
+    ("used-transformers/index.html", "/used-transformers/", "0.8", "monthly", "Learn"),
     ("types/index.html", "/types/", "0.8", "monthly", "Learn"),
     ("brands/index.html", "/brands/", "0.8", "monthly", "Learn"),
     ("voltages/index.html", "/voltages/", "0.8", "monthly", "Learn"),
@@ -70,7 +75,7 @@ SITEMAPS = [
 
 
 def sitemap_for(file: str, section: str) -> str:
-    if (file.startswith("learn/") and file != "learn/index.html") or file in ("types/index.html", "voltages/index.html", "brands/index.html"):
+    if (file.startswith("learn/") and file != "learn/index.html") or file in ("used-transformers/index.html", "types/index.html", "voltages/index.html", "brands/index.html"):
         return "post-sitemap.xml"
     if file.startswith("sizes/"):
         return "size-sitemap.xml"

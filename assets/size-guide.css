@@ -188,3 +188,12 @@ h6{font-size:24px;letter-spacing:-.01em;margin:0 0 12px;color:var(--ink);font-we
 .big-warn p{color:#ffd3d3}
 .big-warn .mono{color:#ffb020}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+
+/* Price citations: numbered by scripts/build_price_sources.py */
+.cite{font-size:.68em;line-height:0;font-weight:600;margin-left:1px;white-space:nowrap}
+.cite a{text-decoration:none;padding:0 1px}
+.cite a:hover,.cite a:focus-visible{text-decoration:underline}
+.src-list{font-size:14.5px;line-height:1.5;padding-left:26px;margin:14px 0 20px}
+.src-list li{margin:0 0 8px;overflow-wrap:anywhere;scroll-margin-top:96px}
+.src-list li:target{background:rgba(245,166,35,.16);outline:4px solid rgba(245,166,35,.16);border-radius:2px}
+.src-date{margin-top:0}

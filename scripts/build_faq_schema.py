@@ -8,6 +8,7 @@ import html, json, re
 from pathlib import Path
 
 def text(s):
+    s = re.sub(r'<sup class="cite".*?</sup>', "", s, flags=re.S)  # citation numbers are not answer text
     return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", "", s))).strip()
 
 for p in sorted(Path(".").rglob("*.html")):

@@ -12,6 +12,7 @@ from pathlib import Path
 SIZES_MENU = [  # (URL, label) shown under "Sizes" in the main nav
     ("/sizes/", "All transformer sizes"),
     ("/sizes/75-kva-transformer/", "75 kVA Transformer"),
+    ("/sizes/150-kva-transformer/", "150 kVA Transformer"),
     ("/sizes/500-kva-transformer/", "500 kVA Transformer"),
     ("/sizes/2000-kva-transformer/", "2000 kVA Transformer"),
     ("/sizes/2500-kva-transformer/", "2500 kVA Transformer"),
@@ -36,7 +37,7 @@ HEAD_TAGS = (
     '  <!-- site-head:end -->\n')
 FOOTER = [
     ("/", "Home"), ("/sizes/", "Transformer Sizes"), ("/sizes/75-kva-transformer/", "75 kVA Transformer"),
-    ("/sizes/500-kva-transformer/", "500 kVA Transformer"), ("/sizes/2000-kva-transformer/", "2000 kVA Transformer"), ("/sizes/2500-kva-transformer/", "2500 kVA Transformer"), ("/sizes/3000-kva-transformer/", "3000 kVA Transformer"), ("/used-transformers/", "Used Transformers"), ("/types/", "Transformer Types"), ("/brands/", "Transformer Brands"), ("/voltages/", "Voltage Configurations"), ("/faq/", "Transformer FAQ"), ("/learn/", "Learn"), ("/about.html", "About"), ("/contact.html", "Contact"),
+    ("/sizes/150-kva-transformer/", "150 kVA Transformer"), ("/sizes/500-kva-transformer/", "500 kVA Transformer"), ("/sizes/2000-kva-transformer/", "2000 kVA Transformer"), ("/sizes/2500-kva-transformer/", "2500 kVA Transformer"), ("/sizes/3000-kva-transformer/", "3000 kVA Transformer"), ("/used-transformers/", "Used Transformers"), ("/types/", "Transformer Types"), ("/brands/", "Transformer Brands"), ("/voltages/", "Voltage Configurations"), ("/faq/", "Transformer FAQ"), ("/learn/", "Learn"), ("/about.html", "About"), ("/contact.html", "Contact"),
     ("/privacy-policy.html", "Privacy Policy"), ("/affiliate-disclosure.html", "Affiliate Disclosure"), ("/terms.html", "Terms &amp; Conditions"), ("/sitemap.html", "Sitemap"),
 ]
 
@@ -53,7 +54,7 @@ def pages():
         yield p
 
 # Sub-pages listed under each size guide in the Sizes menu, found automatically when the folder exists.
-SIZE_CHILDREN = [("price/", "Price"), ("brands/", "Brands"), ("types/", "Types"), ("faq/", "FAQ")]
+SIZE_CHILDREN = [("price/", "Price"), ("brands/", "Brands"), ("types/", "Types"), ("pad-mount/", "Pad-Mount"), ("faq/", "FAQ")]
 def size_children(u):
     if u == "/sizes/": return []
     return [(u + c, l) for c, l in SIZE_CHILDREN if Path(u.strip("/"), c, "index.html").exists()]

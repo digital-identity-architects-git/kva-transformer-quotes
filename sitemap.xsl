@@ -21,10 +21,12 @@
       <xsl:when test="$loc='https://kva-transformer-quotes.com/sizes/75-kva-transformer/price/'">75 kVA Transformer Price: US National Guide (Dec 2026)</xsl:when>
       <xsl:when test="$loc='https://kva-transformer-quotes.com/sizes/75-kva-transformer/brands/'">75 kVA Transformer Brands Compared: Cross-Reference (2026)</xsl:when>
       <xsl:when test="$loc='https://kva-transformer-quotes.com/sizes/75-kva-transformer/faq/'">75 kVA Transformer Questions: 24 Answers (Amps, Weight, Oil, Price)</xsl:when>
+      <xsl:when test="$loc='https://kva-transformer-quotes.com/sizes/150-kva-transformer/'">150 kVA Transformer: Amps, Breaker &amp; Wire Size, Weight, Price</xsl:when>
       <xsl:when test="$loc='https://kva-transformer-quotes.com/sizes/500-kva-transformer/'">500 kVA Transformer: Amps, Breaker &amp; Cable Size, Weight, Dimensions &amp; Price (2026)</xsl:when>
       <xsl:when test="$loc='https://kva-transformer-quotes.com/sizes/500-kva-transformer/faq/'">500 kVA Transformer Questions: 24 Answers (Amps, Weight, Oil, Price)</xsl:when>
       <xsl:when test="$loc='https://kva-transformer-quotes.com/sizes/500-kva-transformer/types/'">500 kVA Transformer Types: Pad-Mount, Dry, Oil &amp; Pole</xsl:when>
       <xsl:when test="$loc='https://kva-transformer-quotes.com/sizes/500-kva-transformer/price/'">500 kVA Transformer Price: US National Guide (Dec 2026)</xsl:when>
+      <xsl:when test="$loc='https://kva-transformer-quotes.com/sizes/500-kva-transformer/pad-mount/'">500 kVA Pad Mounted Transformer: Specs, Pad, Clearances, Price</xsl:when>
       <xsl:when test="$loc='https://kva-transformer-quotes.com/sizes/2000-kva-transformer/'">2000 kVA Transformer: Amps, Breaker Size, Weight &amp; Price</xsl:when>
       <xsl:when test="$loc='https://kva-transformer-quotes.com/sizes/2000-kva-transformer/price/'">2000 kVA Transformer Price: US National Guide (Dec 2026)</xsl:when>
       <xsl:when test="$loc='https://kva-transformer-quotes.com/sizes/2000-kva-transformer/faq/'">2000 kVA Transformer Questions: 23 Answers (Amps, Weight, Oil, Price)</xsl:when>
@@ -62,10 +64,12 @@
       <xsl:when test="$loc='https://kva-transformer-quotes.com/sizes/75-kva-transformer/price/'">75 kVA transformer price, US national guide, Dec 2026: 45 dated list prices, new vs refurbished vs used, rental rates, an installed-cost calculator and a buy-vs-rent tool.</xsl:when>
       <xsl:when test="$loc='https://kva-transformer-quotes.com/sizes/75-kva-transformer/brands/'">75 kVA transformer brands compared: Square D, Eaton, Siemens, Acme and Hammond specs, footprints, Dec 2026 prices and a catalog-number cross-reference.</xsl:when>
       <xsl:when test="$loc='https://kva-transformer-quotes.com/sizes/75-kva-transformer/faq/'">75 kVA transformer questions answered: amps, kW, breaker and wire size, weight, dimensions, heat, noise, impedance, price, lead time and used units.</xsl:when>
+      <xsl:when test="$loc='https://kva-transformer-quotes.com/sizes/150-kva-transformer/'">150 kVA transformer guide: 180.4 A at 480 V, 416.4 A at 208 V, NEC breaker and wire sizes, wiring diagram, fault current, dimensions and Dec 2026 prices.</xsl:when>
       <xsl:when test="$loc='https://kva-transformer-quotes.com/sizes/500-kva-transformer/'">The complete 500 kVA transformer guide: 601 A at 480 V and 1,388 A at 208 V, NEC breaker, cable and bonding sizes, padmount vs dry-type, datasheet weights and dimensions, impedance and fault current, 2026 prices, lead times and free quotes.</xsl:when>
       <xsl:when test="$loc='https://kva-transformer-quotes.com/sizes/500-kva-transformer/faq/'">500 kVA transformer questions answered: amps, kW, size, weight, oil, impedance, losses, fuse, breaker, cable and ground sizes, price and lead time.</xsl:when>
       <xsl:when test="$loc='https://kva-transformer-quotes.com/sizes/500-kva-transformer/types/'">Compare 500 kVA transformer types: pad-mount, pole-mount, dry type, cast resin, oil-filled, substation, step-up and NEMA 3R, with Dec 2026 weights and prices.</xsl:when>
       <xsl:when test="$loc='https://kva-transformer-quotes.com/sizes/500-kva-transformer/price/'">500 kVA transformer price, US national guide, Dec 2026: dated matrix by type, condition and voltage class, installed-cost calculator, cost drivers and quarterly price history.</xsl:when>
+      <xsl:when test="$loc='https://kva-transformer-quotes.com/sizes/500-kva-transformer/pad-mount/'">500 kVA pad mounted transformer guide: dimensions, weight, oil, fuses, loop vs radial, pad size, utility clearances, 2026 prices and a free spec builder.</xsl:when>
       <xsl:when test="$loc='https://kva-transformer-quotes.com/sizes/2000-kva-transformer/'">2000 kVA transformer guide: 2,406 A at 480 V, a 3,000 A main breaker, 41.8 kA at 5.75 %Z, wire size, weight, oil, DOE minimums and Dec 2026 prices. Free quotes.</xsl:when>
       <xsl:when test="$loc='https://kva-transformer-quotes.com/sizes/2000-kva-transformer/price/'">2000 kVA transformer price, US national guide, Dec 2026: matrix by type and voltage class, 16 cited listings, installed-cost and rent-or-buy calculators.</xsl:when>
       <xsl:when test="$loc='https://kva-transformer-quotes.com/sizes/2000-kva-transformer/faq/'">2000 kVA transformer questions answered: amps, kW, breaker and cable size, weight, oil, impedance, fault current, losses, price, lead time and used units.</xsl:when>
@@ -106,8 +110,8 @@
       <xsl:when test="$loc='https://kva-transformer-quotes.com/size-sitemap.xml' and $field='name'">Size guides</xsl:when>
       <xsl:when test="$loc='https://kva-transformer-quotes.com/size-sitemap.xml' and $field='desc'">Size-by-size transformer guides and their price, type and FAQ pages.</xsl:when>
       <xsl:when test="$loc='https://kva-transformer-quotes.com/size-sitemap.xml' and $field='icon'">kVA</xsl:when>
-      <xsl:when test="$loc='https://kva-transformer-quotes.com/size-sitemap.xml' and $field='urls'">17</xsl:when>
-      <xsl:when test="$loc='https://kva-transformer-quotes.com/size-sitemap.xml' and $field='images'">50</xsl:when>
+      <xsl:when test="$loc='https://kva-transformer-quotes.com/size-sitemap.xml' and $field='urls'">19</xsl:when>
+      <xsl:when test="$loc='https://kva-transformer-quotes.com/size-sitemap.xml' and $field='images'">60</xsl:when>
       <xsl:when test="$loc='https://kva-transformer-quotes.com/post-sitemap.xml' and $field='name'">Guides &amp; articles</xsl:when>
       <xsl:when test="$loc='https://kva-transformer-quotes.com/post-sitemap.xml' and $field='desc'">Buying and reference guides: lead times, transformer types and voltage configurations.</xsl:when>
       <xsl:when test="$loc='https://kva-transformer-quotes.com/post-sitemap.xml' and $field='icon'">A</xsl:when>
@@ -128,7 +132,7 @@
     </xsl:variable>
     <xsl:variable name="lede">
       <xsl:choose>
-      <xsl:when test="$kind='index'">35 pages split into 3 sitemaps by type. Open one to see every page it lists.</xsl:when>
+      <xsl:when test="$kind='index'">37 pages split into 3 sitemaps by type. Open one to see every page it lists.</xsl:when>
       <xsl:when test="$kind='page-sitemap.xml'">Home, hubs, company and policy pages: the site&#x27;s core pages, one row each.</xsl:when>
       <xsl:when test="$kind='size-sitemap.xml'">Every transformer size guide and its price, type and FAQ pages.</xsl:when>
       <xsl:when test="$kind='post-sitemap.xml'">Buying guides, transformer types and voltage configurations.</xsl:when>
@@ -175,7 +179,7 @@
             <nav class="xs-tabs" aria-label="Sitemaps">
               <a class="xs-tab" href="/sitemap_index.xml"><xsl:if test="$kind='index'"><xsl:attribute name="aria-current">page</xsl:attribute></xsl:if>All sitemaps</a>
               <a class="xs-tab" href="/page-sitemap.xml"><xsl:if test="$kind='page-sitemap.xml'"><xsl:attribute name="aria-current">page</xsl:attribute></xsl:if>Pages <span>9</span></a>
-              <a class="xs-tab" href="/size-sitemap.xml"><xsl:if test="$kind='size-sitemap.xml'"><xsl:attribute name="aria-current">page</xsl:attribute></xsl:if>Size guides <span>17</span></a>
+              <a class="xs-tab" href="/size-sitemap.xml"><xsl:if test="$kind='size-sitemap.xml'"><xsl:attribute name="aria-current">page</xsl:attribute></xsl:if>Size guides <span>19</span></a>
               <a class="xs-tab" href="/post-sitemap.xml"><xsl:if test="$kind='post-sitemap.xml'"><xsl:attribute name="aria-current">page</xsl:attribute></xsl:if>Guides &amp; articles <span>9</span></a>
             </nav>
           </div>
@@ -186,8 +190,8 @@
             <xsl:choose>
               <xsl:when test="$isIndex">
                 <div class="sm-stat"><strong><xsl:value-of select="count(s:sitemapindex/s:sitemap)"/></strong><span>Sitemaps</span></div>
-                <div class="sm-stat"><strong>35</strong><span>URLs listed</span></div>
-                <div class="sm-stat"><strong>78</strong><span>Images listed</span></div>
+                <div class="sm-stat"><strong>37</strong><span>URLs listed</span></div>
+                <div class="sm-stat"><strong>88</strong><span>Images listed</span></div>
                 <div class="sm-stat"><strong class="xs-date" data-date="2026-12-26">2026-12-26</strong><span>Latest change</span></div>
               </xsl:when>
               <xsl:otherwise>

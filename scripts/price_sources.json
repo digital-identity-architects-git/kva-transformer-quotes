@@ -63,5 +63,20 @@
  "rent-larson": ["Larson Electronics (Texas)", "https://www.larsonelectronics.com/category/926/Power-Distribution-Rentals", "power distribution rentals", "75 kVA temporary-power skid, $425 a week or $1,000 a month."],
  "rent-me": ["State of Maine", "", "United Rentals contract, 2017–2020", "75 kVA three-phase transformer: $244 a day, $460 a week, $1,463 per four weeks. Expired contract, shown for comparison."],
  "rent-wt": ["Whiting-Turner rental hub", "https://thehub.whiting-turner.com/product/transformer-2000-kva-25-kv/", "2000 kVA, 25 kV transformer", "Contractor rate card: $875 a day, $2,825 a week, $8,250 per four weeks."],
- "zoro-list": ["Zoro", "https://www.zoro.com/", "list prices from our December 2026 export", "45 kVA autotransformer $2,896; 120 kVA drive isolation $6,322; buck-boost $1,948; 15 kVA NEMA 3R $3,813; 25 kVA zone power center $4,361. Search the catalog number on the site."]
+ "zoro-list": ["Zoro", "https://www.zoro.com/", "list prices from our December 2026 export", "45 kVA autotransformer $2,896; 120 kVA drive isolation $6,322; buck-boost $1,948; 15 kVA NEMA 3R $3,813; 25 kVA zone power center $4,361. Search the catalog number on the site."],
+ "larson-500": ["Larson Electronics (Texas)", "https://www.larsonelectronics.com/product/150806/500-kva-pad-mount-transformer-12470y-7200-grounded-wye-primary-480y-277-wye-secondary-knan-bell-green", "500 kVA pad-mount, 12470Y/7200–480Y/277, and two sister listings", "New, natural ester: 12470Δ $94,383; 12470GrdY/7200 $112,769; 13800Δ $138,025."],
+ "ea-150": ["Energy Avenue", "https://www.energyavenue.com/product/detail/3594797/hammond-sg3a0150kb", "Hammond SG3A0150KB, 150 kVA", "New, aluminum, $5,798.65."],
+ "home-150": ["HomElectrical", "https://www.homelectrical.com/electric-transformers/hammond-hps-sg3a0150kb.1.html", "Hammond SG3A0150KB, 150 kVA", "New, aluminum, $8,787.52."],
+ "mro-150h": ["MRO Supply", "https://www.mrosupply.com/electrical/2839121_sg3a0150kb_hammond-power-solutions/", "Hammond SG3A0150KB, 150 kVA", "New, aluminum, $9,950."],
+ "mro-150k": ["MRO Supply", "https://www.mrosupply.com/electrical/2937145_t3150k0013bk13s_acme/", "Acme T3150K0013BK13S, 150 kVA, K-13", "New, $10,564.85."],
+ "loeb-150": ["Loeb Electric", "https://shop.loebelectric.com/buy/product/c-h-v48m28t4916-150kva-vntd-tfm/237189", "Eaton V48M28T4916, 150 kVA", "New, aluminum, $7,420.99."],
+ "bo-150": ["Breaker Outlet", "https://breakeroutlet.com/products/exn150t3h-150-kva-transformer-480v-to-208y-120v-square-d", "Square D EXN150T3H, 150 kVA", "New, aluminum, $9,631.99."],
+ "bo-150u": ["Breaker Outlet", "https://breakeroutlet.com/transformers/150-kva-square-d-transformer-480-to-208y120/", "Square D 150 kVA, 480Δ–208Y/120", "Refurbished, $1,775."],
+ "cap-150": ["Capital Electric", "https://www.capitalelectricsupply.com/product/detail/1503693/SQUARE-D-SCHNEIDER-EXN150T3H", "Square D EXN150T3H, 150 kVA", "New, aluminum, $14,649.39."],
+ "platt-150cu": ["Platt Electric Supply", "https://www.platt.com/p/0282976/eaton/transformer-dry-type-dt-3-480-208y-120vac-150kva-cu-winding-150c-rise/786680192098/cutv48m28t4916cu", "Eaton V48M28T4916CU, 150 kVA", "New, copper, $21,302.35."],
+ "sqd-150l": ["Schneider Electric", "https://www.se.com/us/en/product/EXN150T65H/transformer-dry-type-doe-2016-150kva-3-phase-600v-delta-primary-208y-120v-secondary-22m-150c-rise/", "Square D 150 kVA list prices", "Manufacturer's list: EXN150T65H (600Δ–208Y/120) $13,996; EE150T3HB (80 °C rise) $33,758.17."],
+ "et-150": ["Electrical Trader", "https://electricaltrader.com/products/square-d-150-kva-3-phase-transformer-480v-delta-to-208y-120v", "Square D 150 kVA, 480Δ–208Y/120", "Used, fair condition, on consignment, $1,850."],
+ "bear-150": ["Bear Power Solutions (Mississippi)", "https://bearpowersolutions.com/product/150-kva-three-phase-pad-mount-transformer/", "150 kVA three-phase pad-mount", "New, $19,329–$24,961, 12–16 week lead time."],
+ "maddox-150": ["Maddox", "https://store.maddox.com/products/150-kva-padmount-transformer", "150 kVA pad-mount store page", "New, starting at $31,841; 3,426 lb."],
+ "rent-star": ["Star Rentals (Washington)", "https://www.starrentals.com/product/transformer-150kva/105723", "150 kVA transformer rental", "Published Seattle rate: $190 a day, $510 a week, $860 a month."]
 }

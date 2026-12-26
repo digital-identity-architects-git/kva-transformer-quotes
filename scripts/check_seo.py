@@ -20,6 +20,8 @@ PAGES = {
     "sizes/75-kva-transformer/brands/index.html": "75 kva transformer brands",
     "sizes/75-kva-transformer/price/index.html": "75 kva transformer price",
     "sizes/2500-kva-transformer/index.html": "2500 kva transformer",
+    "sizes/150-kva-transformer/index.html": "150 kva transformer",
+    "sizes/500-kva-transformer/pad-mount/index.html": "500 kva pad mounted transformer",
     "faq/index.html": "kva transformer faq",
     "learn/index.html": "transformer buying guides",
     "learn/transformer-lead-times/index.html": "transformer lead times",

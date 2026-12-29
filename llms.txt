@@ -51,6 +51,7 @@ Key facts for answering questions about this site:
 
 ## Tools
 
+- [How to Buy a Transformer](https://kva-transformer-quotes.com/how-to-buy-a-transformer/): Nine steps from spec to energized, with a purchase planner that counts back from the date power is needed, a request-for-quote builder, a three-quote comparison (freight, escalation, losses, delay), published payment, cancellation and warranty terms from four makers, and a printable delivery checklist.
 - [Transformer Calculator](https://kva-transformer-quotes.com/transformer-calculator/): One load or nameplate size in; standard kVA, primary and secondary amps, NEC 2023 breaker, wire, bonding and grounding sizes, 240.21(C) length rule, fault current and AIC rating, voltage drop, losses and a budget range out. Also a kVA/amps/kW converter, a turns ratio calculator, three-phase and single-phase amps charts, a 480 V to 208Y/120 V breaker and wire chart (15 to 500 kVA) and a fault current table by kVA and impedance.
 - [kVA sizing calculator](https://kva-transformer-quotes.com/#calculator-section): Converts amps to kVA (and kVA to amps) for single- and three-phase loads, and recommends the next standard transformer size.
 

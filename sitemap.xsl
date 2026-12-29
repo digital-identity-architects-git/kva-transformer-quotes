@@ -16,6 +16,7 @@
     <xsl:param name="loc"/>
     <xsl:choose>
       <xsl:when test="$loc='https://kva-transformer-quotes.com/'">kVA Transformer Quotes</xsl:when>
+      <xsl:when test="$loc='https://kva-transformer-quotes.com/how-to-buy-a-transformer/'">How to Buy a Transformer: Spec to Energized (2026 Guide)</xsl:when>
       <xsl:when test="$loc='https://kva-transformer-quotes.com/transformer-calculator/'">Transformer Calculator: kVA, Amps, Breaker, Wire, Fault</xsl:when>
       <xsl:when test="$loc='https://kva-transformer-quotes.com/sizes/'">kVA Transformer Sizes: Chart of Standard Ratings, Amps &amp; Uses</xsl:when>
       <xsl:when test="$loc='https://kva-transformer-quotes.com/sizes/75-kva-transformer/'">75 kVA Transformer: Amps, Breaker &amp; Wire Size, Wiring Diagram, Weight &amp; Price (2026)</xsl:when>
@@ -58,6 +59,7 @@
     <xsl:param name="loc"/>
     <xsl:choose>
       <xsl:when test="$loc='https://kva-transformer-quotes.com/'">Get kVA transformer quotes from a network of manufacturers, stocking distributors and remanufacturers. One request, competing prices and lead times on dry-type, pad-mount and pole-mount units, 1 to 5,000 kVA. Free to you.</xsl:when>
+      <xsl:when test="$loc='https://kva-transformer-quotes.com/how-to-buy-a-transformer/'">How to buy a transformer in 9 steps: who owns it, the spec, a request-for-quote builder, a quote comparison tool, real contract terms, delivery and startup checks.</xsl:when>
       <xsl:when test="$loc='https://kva-transformer-quotes.com/transformer-calculator/'">Free transformer calculator: enter one load and get kVA, amps, NEC breaker and wire sizes, grounding, fault current, voltage drop, heat loss and a printable sheet.</xsl:when>
       <xsl:when test="$loc='https://kva-transformer-quotes.com/sizes/'">kVA transformer sizes chart: every standard three-phase and single-phase rating with full-load amps at 208, 240 and 480 V and typical uses. Get quotes on any size.</xsl:when>
       <xsl:when test="$loc='https://kva-transformer-quotes.com/sizes/75-kva-transformer/'">Everything about the 75 kVA transformer in one place: 90.2 A / 208.2 A at 480–208Y/120 V, NEC breaker, wire and ground sizes, wiring diagram, datasheet dimensions and weights, heat load, efficiency, 2026 prices and free quotes.</xsl:when>
@@ -103,8 +105,8 @@
       <xsl:when test="$loc='https://kva-transformer-quotes.com/page-sitemap.xml' and $field='name'">Pages</xsl:when>
       <xsl:when test="$loc='https://kva-transformer-quotes.com/page-sitemap.xml' and $field='desc'">Home, hubs, the FAQ, the Learn index, company and policy pages.</xsl:when>
       <xsl:when test="$loc='https://kva-transformer-quotes.com/page-sitemap.xml' and $field='icon'">P</xsl:when>
-      <xsl:when test="$loc='https://kva-transformer-quotes.com/page-sitemap.xml' and $field='urls'">10</xsl:when>
-      <xsl:when test="$loc='https://kva-transformer-quotes.com/page-sitemap.xml' and $field='images'">6</xsl:when>
+      <xsl:when test="$loc='https://kva-transformer-quotes.com/page-sitemap.xml' and $field='urls'">11</xsl:when>
+      <xsl:when test="$loc='https://kva-transformer-quotes.com/page-sitemap.xml' and $field='images'">10</xsl:when>
       <xsl:when test="$loc='https://kva-transformer-quotes.com/size-sitemap.xml' and $field='name'">Size guides</xsl:when>
       <xsl:when test="$loc='https://kva-transformer-quotes.com/size-sitemap.xml' and $field='desc'">Size-by-size transformer guides and their price, type and FAQ pages.</xsl:when>
       <xsl:when test="$loc='https://kva-transformer-quotes.com/size-sitemap.xml' and $field='icon'">kVA</xsl:when>
@@ -130,7 +132,7 @@
     </xsl:variable>
     <xsl:variable name="lede">
       <xsl:choose>
-      <xsl:when test="$kind='index'">36 pages split into 3 sitemaps by type. Open one to see every page it lists.</xsl:when>
+      <xsl:when test="$kind='index'">37 pages split into 3 sitemaps by type. Open one to see every page it lists.</xsl:when>
       <xsl:when test="$kind='page-sitemap.xml'">Home, hubs, company and policy pages: the site&#x27;s core pages, one row each.</xsl:when>
       <xsl:when test="$kind='size-sitemap.xml'">Every transformer size guide and its price, type and FAQ pages.</xsl:when>
       <xsl:when test="$kind='post-sitemap.xml'">Buying guides, transformer types and voltage configurations.</xsl:when>
@@ -176,7 +178,7 @@
             <p><xsl:value-of select="$lede"/></p>
             <nav class="xs-tabs" aria-label="Sitemaps">
               <a class="xs-tab" href="/sitemap_index.xml"><xsl:if test="$kind='index'"><xsl:attribute name="aria-current">page</xsl:attribute></xsl:if>All sitemaps</a>
-              <a class="xs-tab" href="/page-sitemap.xml"><xsl:if test="$kind='page-sitemap.xml'"><xsl:attribute name="aria-current">page</xsl:attribute></xsl:if>Pages <span>10</span></a>
+              <a class="xs-tab" href="/page-sitemap.xml"><xsl:if test="$kind='page-sitemap.xml'"><xsl:attribute name="aria-current">page</xsl:attribute></xsl:if>Pages <span>11</span></a>
               <a class="xs-tab" href="/size-sitemap.xml"><xsl:if test="$kind='size-sitemap.xml'"><xsl:attribute name="aria-current">page</xsl:attribute></xsl:if>Size guides <span>17</span></a>
               <a class="xs-tab" href="/post-sitemap.xml"><xsl:if test="$kind='post-sitemap.xml'"><xsl:attribute name="aria-current">page</xsl:attribute></xsl:if>Guides &amp; articles <span>9</span></a>
             </nav>
@@ -188,8 +190,8 @@
             <xsl:choose>
               <xsl:when test="$isIndex">
                 <div class="sm-stat"><strong><xsl:value-of select="count(s:sitemapindex/s:sitemap)"/></strong><span>Sitemaps</span></div>
-                <div class="sm-stat"><strong>36</strong><span>URLs listed</span></div>
-                <div class="sm-stat"><strong>82</strong><span>Images listed</span></div>
+                <div class="sm-stat"><strong>37</strong><span>URLs listed</span></div>
+                <div class="sm-stat"><strong>86</strong><span>Images listed</span></div>
                 <div class="sm-stat"><strong class="xs-date" data-date="2026-12-29">2026-12-29</strong><span>Latest change</span></div>
               </xsl:when>
               <xsl:otherwise>

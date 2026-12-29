@@ -21,6 +21,7 @@ SITE = "https://kva-transformer-quotes.com"
 # file, URL path, priority, change frequency, section. Order = order shown.
 PAGES = [
     ("index.html", "/", "1.0", "weekly", "Start here"),
+    ("how-to-buy-a-transformer/index.html", "/how-to-buy-a-transformer/", "0.9", "monthly", "Start here"),
     ("transformer-calculator/index.html", "/transformer-calculator/", "0.9", "monthly", "Start here"),
     ("sizes/index.html", "/sizes/", "0.9", "monthly", "Transformer sizes"),
     ("sizes/75-kva-transformer/index.html", "/sizes/75-kva-transformer/", "0.9", "monthly", "Transformer sizes"),

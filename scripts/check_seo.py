@@ -33,6 +33,7 @@ PAGES = {
     "sizes/3000-kva-transformer/index.html": "3000 kva transformer",
     "sizes/3000-kva-transformer/price/index.html": "3000 kva transformer price",
     "learn/transformer-quotes-by-state/index.html": "transformer quotes by state",
+    "how-to-buy-a-transformer/index.html": "how to buy a transformer",
     "transformer-calculator/index.html": "transformer calculator",
     "learn/transformer-applications/index.html": "transformer applications",
 }

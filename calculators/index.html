@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+  <!-- site-head:start -->
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TBL6HNBX"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+  <!-- site-head:end -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Transformer Calculators: kVA, Amps, Breaker, Wire, Fault</title>
+<meta name="description" content="Free transformer calculators: size kVA from a load, then get full-load amps, NEC breaker and wire sizes, voltage drop and fault current for the same unit.">
+<link rel="canonical" href="https://kva-transformer-quotes.com/calculators/">
+<meta name="theme-color" content="#0b1220">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="KVA Transformer Quotes">
+<meta property="og:title" content="Transformer Calculators: kVA, Amps, Breaker, Wire, Fault">
+<meta property="og:description" content="Free transformer calculators: size kVA from a load, then get full-load amps, NEC breaker and wire sizes, voltage drop and fault current for the same unit.">
+<meta property="og:image" content="https://kva-transformer-quotes.com/assets/og-image.webp">
+<meta property="og:url" content="https://kva-transformer-quotes.com/calculators/">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/size-guide.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://kva-transformer-quotes.com/#org",
+   "name": "KVA Transformer Quotes",
+   "url": "https://kva-transformer-quotes.com/",
+   "logo": "https://kva-transformer-quotes.com/assets/logo-mark.png"
+  },
+  {
+   "@type": "WebPage",
+   "@id": "https://kva-transformer-quotes.com/calculators/#webpage",
+   "url": "https://kva-transformer-quotes.com/calculators/",
+   "name": "Transformer Calculators: kVA, Amps, Breaker, Wire, Fault",
+   "description": "Free transformer calculators: size kVA from a load, then get full-load amps, NEC breaker and wire sizes, voltage drop and fault current for the same unit.",
+   "inLanguage": "en-US",
+   "isPartOf": {
+    "@type": "WebSite",
+    "@id": "https://kva-transformer-quotes.com/#website",
+    "url": "https://kva-transformer-quotes.com/",
+    "name": "KVA Transformer Quotes",
+    "publisher": {
+     "@id": "https://kva-transformer-quotes.com/#org"
+    }
+   },
+   "breadcrumb": {
+    "@id": "https://kva-transformer-quotes.com/calculators/#breadcrumb"
+   },
+   "mainEntity": {
+    "@id": "https://kva-transformer-quotes.com/calculators/#app"
+   },
+   "dateModified": "2026-12-29"
+  },
+  {
+   "@type": "BreadcrumbList",
+   "@id": "https://kva-transformer-quotes.com/calculators/#breadcrumb",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://kva-transformer-quotes.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Transformer Calculators",
+     "item": "https://kva-transformer-quotes.com/calculators/"
+    }
+   ]
+  },
+  {
+   "@type": "WebApplication",
+   "@id": "https://kva-transformer-quotes.com/calculators/#app",
+   "name": "Transformer Calculators",
+   "url": "https://kva-transformer-quotes.com/calculators/",
+   "applicationCategory": "UtilitiesApplication",
+   "operatingSystem": "Any",
+   "browserRequirements": "Requires JavaScript",
+   "isAccessibleForFree": true,
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+   },
+   "featureList": [
+    "Load to transformer kVA",
+    "Full-load amps, primary and secondary",
+    "NEC 450.3 breaker and fuse limits",
+    "Conductor, grounding and bonding sizes with voltage drop",
+    "Available fault current at the transformer and at the panel"
+   ],
+   "publisher": {
+    "@id": "https://kva-transformer-quotes.com/#org"
+   }
+  },
+  {
+   "@type": "FAQPage",
+   "@id": "https://kva-transformer-quotes.com/calculators/#faq",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "How do you calculate transformer kVA?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "For three-phase, multiply volts by amps by 1.732 and divide by 1,000. For single-phase, leave out the 1.732. A 150 A load at 208 V three-phase is 54 kVA. If the load runs three hours or more, multiply by 1.25, then round up to the next standard size, which is 75 kVA here."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How many amps is a 75 kVA transformer?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "A three-phase 75 kVA transformer carries 90.2 A at 480 V and 208.2 A at 208 V. A single-phase 75 kVA unit carries 312.5 A at 240 V. The 75 kVA guide lists every common voltage."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can I use these transformer calculators for single-phase units?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. Set the phase to single-phase in tool 2 and enter the line-to-line voltage, such as 240 V for a 120/240 V secondary. The amps, breaker, wire and fault tools all switch to the single-phase formulas."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What size breaker does a transformer need?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "At 1,000 V and below, start with 125% of the primary full-load amps and go up to the next standard size if it falls between two. If the secondary has its own main at 125%, the primary can go up to 250%, without rounding up. Over 1,000 V, NEC Table 450.3(A) sets different limits."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Why does the calculator show two secondary breaker sizes?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "One is the typical pick: the largest standard breaker that stays at or under 125% and still carries full-load amps. The other is the most the code table allows after rounding up. For 75 kVA at 208 V they are 250 A and 300 A. The larger breaker needs larger wire."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Does a primary breaker protect the secondary wire?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Usually not. NEC 240.4(F) allows it only for single-phase two-wire secondaries and three-phase, three-wire delta-delta units, within limits. A 480 V delta to 208Y/120 V transformer needs protection for its secondary conductors under 240.21(C)."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Why does my transformer trip the breaker when I turn it on?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "That is inrush, a short surge that can reach 12 times full-load current or more. A breaker with an adjustable instantaneous trip, set above the maker's inrush figure, usually fixes it. Protecting both sides also lets you use a larger primary breaker, with wire to match."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How do you calculate transformer fault current?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Divide the secondary full-load amps by the impedance as a decimal. A 1,000 kVA unit at 480 V carries 1,203 A, so at 5.75% impedance it can deliver about 20.9 kA at its terminals. That assumes an unlimited utility source and leaves out motors."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What if I don't know the impedance?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Read it from the nameplate, where it appears as %Z or %IZ. For planning, 5.75% is typical for three-phase pad-mounts from 750 to 3,750 kVA, and many 75 kVA dry types land between 3% and 5%. Use the lower end when you check breaker ratings, because lower impedance means more fault current."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Are these calculators good enough for a permit?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "They are for planning and quotes. They leave out ambient heat, conduit fill, harmonics, motor contribution and local amendments. Your engineer of record and inspector decide the final sizes."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can a calculator tell me what a transformer costs?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Only roughly, because voltage, winding metal, efficiency and stock move the price more than kVA does. The table above gives December 2026 ranges by size. For a firm number, send the results to several suppliers and compare what comes back."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+<style id="page-css">
+.oneline{background:#0f1729;border:1px solid var(--line-d);border-radius:18px;padding:18px 18px 12px;box-shadow:0 30px 80px -20px rgba(0,0,0,.7)}
+.oneline svg{display:block;width:100%;height:auto}
+.oneline p{margin:6px 0 0;font-size:13.5px;color:var(--muted-d)}
+.presets{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+.chip{font:600 14px var(--sans);padding:9px 13px;border-radius:99px;border:1px solid #33456c;background:var(--ink3);color:#fff;cursor:pointer;min-height:44px}
+.chip[aria-pressed="true"]{background:var(--amber);color:#111;border-color:var(--amber)}
+.chip:focus-visible,.tool .btn:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.tool .fields{grid-template-columns:repeat(auto-fit,minmax(165px,1fr));align-items:end}
+.tool input,.tool select{min-height:44px}
+.fields>div[hidden]{display:none}
+.tool .fields:empty{display:none}
+.tool .using{font-size:14px;color:var(--muted-d);margin:0 0 14px}
+.tool .using b{color:#fff;font-weight:600}
+.tool .using a{color:var(--amber);display:inline-block;padding:4px}
+.tool .out .o .v{overflow-wrap:anywhere}
+.tool .verdict{margin:12px 0 0;padding:12px 14px;border-radius:10px;background:var(--ink3);color:#fff;font-size:15.5px}
+.tool .verdict b{color:var(--amber)}
+.tool .btn.sm{margin-top:12px;min-height:44px}
+#wire .out{grid-template-columns:repeat(3,1fr)}
+.tool .th .tag{white-space:nowrap}
+@media(max-width:640px){.tool .out,#wire .out{grid-template-columns:1fr 1fr}.tool .out .o{padding:10px}.tool .out .o .v{font-size:18px}}
+#s-copy{min-width:180px;justify-content:center}
+</style>
+<link rel="stylesheet" href="/assets/chrome.css">
+  <script data-fresh>(function(){var b="__BUILD__";if(b.charAt(0)==="_"||!window.fetch)return;fetch("/version.txt",{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(v){v=v.trim();var k="kvaReload"+v;if(v&&v!==b&&!sessionStorage.getItem(k)){sessionStorage.setItem(k,"1");location.reload();}}).catch(function(){})})();</script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="logo" href="/">
+      <img src="/assets/logo-mark.png" width="50" height="56" alt="">
+      <span class="logo-text"><strong>KVA</strong><span>Transformer Quotes</span></span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="/">Home</a>
+      <div class="dropdown">
+        <button class="dropdown-toggle" aria-expanded="false" aria-haspopup="true">Sizes</button>
+        <div class="dropdown-menu">
+          <a href="/sizes/">All transformer sizes</a>
+          <a href="/sizes/75-kva-transformer/">75 kVA Transformer</a>
+          <a class="sub" href="/sizes/75-kva-transformer/price/">75 kVA Price</a>
+          <a class="sub" href="/sizes/75-kva-transformer/brands/">75 kVA Brands</a>
+          <a class="sub" href="/sizes/75-kva-transformer/faq/">75 kVA FAQ</a>
+          <a href="/sizes/500-kva-transformer/">500 kVA Transformer</a>
+          <a class="sub" href="/sizes/500-kva-transformer/price/">500 kVA Price</a>
+          <a class="sub" href="/sizes/500-kva-transformer/types/">500 kVA Types</a>
+          <a class="sub" href="/sizes/500-kva-transformer/faq/">500 kVA FAQ</a>
+          <a href="/sizes/2000-kva-transformer/">2000 kVA Transformer</a>
+          <a class="sub" href="/sizes/2000-kva-transformer/price/">2000 kVA Price</a>
+          <a class="sub" href="/sizes/2000-kva-transformer/faq/">2000 kVA FAQ</a>
+          <a href="/sizes/2500-kva-transformer/">2500 kVA Transformer</a>
+          <a class="sub" href="/sizes/2500-kva-transformer/faq/">2500 kVA FAQ</a>
+          <a href="/sizes/3000-kva-transformer/">3000 kVA Transformer</a>
+          <a class="sub" href="/sizes/3000-kva-transformer/price/">3000 kVA Price</a>
+          <a class="sub" href="/sizes/3000-kva-transformer/faq/">3000 kVA FAQ</a>
+        </div>
+      </div>
+      <a href="/faq/">FAQ</a>
+      <a href="/learn/">Learn</a>
+      <a href="/about.html">About</a>
+      <a href="/contact.html">Contact</a>
+      <a class="btn btn-small" href="#quote">Get a Quote</a>
+    </nav>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <span>Transformer Calculators</span></nav>
+    <div class="hero-grid">
+      <div>
+        <span class="eyebrow">Free tools · Updated Dec 2026</span>
+        <h1><span>Transformer Calculators:</span> kVA, Amps, Breaker, Wire and Fault Current</h1>
+        <p class="lede"><strong>Transformer calculators</strong>, all in one place, with a link to the full guide for each. Start with your load or your nameplate. Enter the transformer once and every tool below uses it, so the breaker matches the amps and the wire matches the breaker.</p>
+        <div class="hero-cta">
+          <a class="btn" href="#kva">Size From a Load →</a>
+          <a class="btn ghost" href="#amps">I know my kVA</a>
+        </div>
+        <div class="trust"><span>5 linked tools</span><span>NEC 2023 tables</span><span>Formulas shown</span><span>No sign-up</span></div>
+      </div>
+      <div class="oneline">
+        <svg viewBox="76 14 424 400" role="img" aria-labelledby="d-t d-dd" xmlns="http://www.w3.org/2000/svg" font-family="Inter,Arial,sans-serif">
+          <title id="d-t">One-line diagram of the transformer in the calculators</title><desc id="d-dd">Supply, primary protection, transformer, secondary main and panel, with values that update as you use the calculators.</desc>
+          <g stroke="#ffb020" stroke-width="3" fill="none"><path d="M150 40V92M150 132V170M150 268V298M150 338V382"/><rect x="132" y="92" width="36" height="40" rx="4"/><rect x="132" y="298" width="36" height="40" rx="4"/><circle cx="150" cy="199" r="29"/><circle cx="150" cy="239" r="29"/><path d="M90 40H210M90 382H210" stroke-width="6"/></g>
+          <g fill="#9aa6bf" font-size="13"><text x="236" y="38">Primary supply</text><text x="236" y="104">Primary protection</text><text x="236" y="198">Transformer</text><text x="236" y="310">Secondary main</text><text x="236" y="378">Secondary · fault current</text></g>
+          <g fill="#fff" font-family="JetBrains Mono,monospace" font-weight="700" font-size="19"><text x="236" y="60"><tspan id="d-pv">480 V</tspan><tspan fill="#ffb020" dx="14" id="d-pa">90.2 A</tspan></text><text x="236" y="127" id="d-pb">125 A</text><text x="236" y="222"><tspan id="d-k">75 kVA</tspan><tspan fill="#ffb020" dx="14" id="d-z">4.5% Z</tspan></text><text x="236" y="333" id="d-sb">250 A main</text><text x="236" y="401"><tspan id="d-sv">208 V</tspan><tspan fill="#ffb020" dx="14" id="d-sa">208 A</tspan><tspan fill="#ff8a8a" dx="14" id="d-f">4.6 kA</tspan></text></g>
+        </svg>
+        <p>This drawing updates as you use the tools.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="wrap answer">
+  <div class="answer-card">
+    <div>
+      <h2>The short answer</h2>
+      <p>Three-phase amps are <strong>kVA × 1,000 ÷ (volts × 1.732)</strong>. The primary breaker is usually <strong>125%</strong> of that, rounded up to a standard size. Fault current is full-load amps divided by impedance. For a 75 kVA, 480 V to 208 V unit at 4.5% impedance, that gives the numbers shown here.</p>
+    </div>
+    <div class="kpis">
+      <div class="kpi"><div class="v">90.2 A</div><div class="l">Primary at 480 V</div></div>
+      <div class="kpi"><div class="v">208.2 A</div><div class="l">Secondary at 208 V</div></div>
+      <div class="kpi"><div class="v">125 A</div><div class="l">Primary breaker</div></div>
+      <div class="kpi"><div class="v">250 A</div><div class="l">Secondary main</div></div>
+      <div class="kpi"><div class="v">250 kcmil</div><div class="l">Secondary copper</div></div>
+      <div class="kpi"><div class="v">4.6 kA</div><div class="l">Fault current</div></div>
+    </div>
+  </div>
+</div>
+
+<div class="wrap layout">
+  <aside class="toc" aria-label="On this page">
+    <div class="t">On this page</div>
+    <ol>
+      <li><a href="#choose">Which one to use</a></li>
+      <li><a href="#benefits">Benefits</a></li>
+      <li><a href="#kva">1. kVA from a load</a></li>
+      <li><a href="#amps">2. Full-load amps</a></li>
+      <li><a href="#breaker">3. Breaker and fuse</a></li>
+      <li><a href="#wire">4. Wire and ground</a></li>
+      <li><a href="#fault">5. Fault current</a></li>
+      <li><a href="#options">All calculators</a></li>
+      <li><a href="#price">Prices and lead times</a></li>
+      <li><a href="#why">Why us</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a href="#price-sources">Price sources</a></li>
+      <li><a href="#sources">Code sources</a></li>
+      <li><a href="#quote">Get quotes</a></li>
+    </ol>
+    <a class="btn" href="#quote" data-quote>Quote This Unit</a>
+  </aside>
+
+  <main>
+<section id="choose">
+  <span class="kicker">01 · Start here</span>
+  <h2>How to Choose the Right Calculator</h2>
+  <p>Start with what you already know. Each tool feeds the next, so you can stop as soon as you have your answer.</p>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th>What you have</th><th>Start with</th><th>What you get</th></tr></thead>
+    <tbody>
+      <tr><td>A load in amps, kW or kVA</td><td><a href="#kva">Tool 1: kVA</a></td><td>The standard transformer size to order</td></tr>
+      <tr><td>A nameplate or a drawing</td><td><a href="#amps">Tool 2: Amps</a></td><td>Current on both sides</td></tr>
+      <tr><td>A panel schedule to fill in</td><td><a href="#breaker">Tool 3: Breaker</a></td><td>Primary and secondary protection, with the code limit</td></tr>
+      <tr><td>A conduit run to price</td><td><a href="#wire">Tool 4: Wire</a></td><td>Phase conductors, grounds and voltage drop</td></tr>
+      <tr><td>Gear to order, or an AIC question</td><td><a href="#fault">Tool 5: Fault current</a></td><td>kA at the transformer and at the panel</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="benefits">
+  <span class="kicker">02 · Why bother</span>
+  <h2>Benefits of Using One Set of Transformer Calculators</h2>
+  <div class="cards">
+    <div class="card"><div class="ico">1×</div><h4>Enter it once</h4><p>Five separate websites give you five chances to type 208 where you meant 480.</p></div>
+    <div class="card"><div class="ico">§</div><h4>See the code section</h4><p>Each result names the NEC table behind it, so you can check it and cite it.</p></div>
+    <div class="card"><div class="ico">kA</div><h4>Catch the AIC problem early</h4><p>Fault current shows up before you order a 10 kAIC panel, not at inspection.</p></div>
+    <div class="card"><div class="ico">$</div><h4>Get a quote that fits</h4><p>Your results fill in the quote form, so suppliers price the unit you worked out.</p></div>
+  </div>
+</section>
+
+<section id="kva">
+  <span class="kicker">03 · Size</span>
+  <h2>kVA Calculator: From Load to Transformer Size</h2>
+  <p>This tool turns amps, kW or kVA into the next standard transformer size. Use demand load, not the sum of every nameplate in the building.</p>
+  <div class="tool">
+    <div class="th"><span class="tag">TOOL 1</span><strong>Load to transformer kVA</strong></div>
+
+    <div class="fields"><div><label for="k-unit">Load entered as</label><select id="k-unit"><option value="amps">Amps</option><option value="kw">kW</option><option value="kva">kVA</option></select></div><div><label for="k-x">Load</label><input id="k-x" type="number" inputmode="decimal" min="0" step="any" value="150"></div><div id="k-v-w"><label for="k-v">Voltage (L-L)</label><input id="k-v" type="number" inputmode="decimal" min="0" step="any" value="208"></div><div id="k-pf-w" hidden><label for="k-pf">Power factor</label><input id="k-pf" type="number" inputmode="decimal" min="0" step="any" value="0.85"></div><div><label for="k-ph">Phase</label><select id="k-ph"><option value="3">Three-phase</option><option value="1">Single-phase</option></select></div><div><label for="k-c">Continuous (3 h or more)?</label><select id="k-c"><option value="1.25">Yes, at 125%</option><option value="1">No, or already in</option></select></div><div><label for="k-g">Growth %</label><input id="k-g" type="number" inputmode="decimal" min="0" step="any" value="0"></div></div>
+    <div class="out" aria-live="polite"><div class="o"><div class="v" id="k-o1">—</div><div class="l" id="k-l1">Your load</div></div><div class="o"><div class="v" id="k-o2">—</div><div class="l" id="k-l2">With continuous and growth factors</div></div><div class="o"><div class="v" id="k-o3">—</div><div class="l" id="k-l3">Next standard size</div></div><div class="o"><div class="v" id="k-o4">—</div><div class="l" id="k-l4">Load as % of that size</div></div></div>
+    <p class="verdict" id="k-v1"></p>
+    <button type="button" class="btn sm" id="k-use">Use this size in the tools below ↓</button>
+    <p class="fine">Three-phase kVA = volts × amps × 1.732 ÷ 1,000. Single-phase leaves out the 1.732. kVA = kW ÷ power factor.</p>
+  </div>
+  <p>Do you have motors, high altitude or heavy electronics? The <a href="/learn/how-to-calculate-transformer-kva/">transformer kVA guide</a> covers those, with a motor-start check and six worked examples.</p>
+</section>
+
+<section id="amps">
+  <span class="kicker">04 · Current</span>
+  <h2>Transformer Amps Calculator: Primary and Secondary</h2>
+  <p>Enter the transformer here. Tools 3, 4 and 5 read these same fields.</p>
+  <div class="tool">
+    <div class="th"><span class="tag">TOOL 2</span><strong>Your transformer and its full-load amps</strong></div>
+    <div class="presets" role="group" aria-label="Common transformers"><button type="button" class="chip" aria-pressed="false" data-kva="75" data-ph="3" data-pv="480" data-sv="208" data-z="4.5">75 kVA · 480 to 208</button><button type="button" class="chip" aria-pressed="false" data-kva="500" data-ph="3" data-pv="480" data-sv="208" data-z="5">500 kVA · 480 to 208</button><button type="button" class="chip" aria-pressed="false" data-kva="1000" data-ph="3" data-pv="12470" data-sv="480" data-z="5.75">1,000 kVA · 12,470 to 480</button><button type="button" class="chip" aria-pressed="false" data-kva="2500" data-ph="3" data-pv="12470" data-sv="480" data-z="5.75">2,500 kVA · 12,470 to 480</button><button type="button" class="chip" aria-pressed="false" data-kva="25" data-ph="1" data-pv="480" data-sv="240" data-z="3">25 kVA 1Ø · 480 to 240</button></div>
+    <div class="fields"><div><label for="t-kva">kVA</label><input id="t-kva" type="number" inputmode="decimal" min="0" step="any" value="75"></div><div><label for="t-ph">Phase</label><select id="t-ph"><option value="3">Three-phase</option><option value="1">Single-phase</option></select></div><div><label for="t-pv">Primary volts (L‑L)</label><input id="t-pv" type="number" inputmode="decimal" min="0" step="any" value="480"></div><div><label for="t-sv">Secondary volts (L‑L)</label><input id="t-sv" type="number" inputmode="decimal" min="0" step="any" value="208"></div><div><label for="t-z">Impedance %Z</label><input id="t-z" type="number" inputmode="decimal" min="0" step="any" value="4.5"></div></div>
+    <div class="out" aria-live="polite"><div class="o"><div class="v" data-r id="a-o1">—</div><div class="l" id="a-l1">Primary full-load amps</div></div><div class="o"><div class="v" data-r id="a-o2">—</div><div class="l" id="a-l2">Secondary full-load amps</div></div><div class="o"><div class="v" data-r id="a-o3">—</div><div class="l" id="a-l3">Voltage ratio</div></div><div class="o"><div class="v" data-r id="a-o4">—</div><div class="l" id="a-l4">Real power at 0.8 PF</div></div></div>
+    
+    <button type="button" class="btn sm" id="s-copy">Copy these results</button>
+    <p class="fine">Three-phase amps = kVA × 1,000 ÷ (volts × 1.732). Single-phase amps = kVA × 1,000 ÷ volts. Use the base kVA, not the fan-cooled rating.</p>
+  </div>
+  <p>For amps at every standard rating without typing, use the <a href="/sizes/">transformer size chart</a>. Not sure what 480Y/277 or 12470GrdY means? See <a href="/voltages/">voltage configurations</a>.</p>
+</section>
+
+<section id="breaker">
+  <span class="kicker">05 · Protection</span>
+  <h2>Transformer Breaker Size Calculator (NEC 450.3)</h2>
+  <p>The calculator picks the right code table from your voltages. Table 450.3(B) covers transformers at 1,000 V and below. Table 450.3(A) covers anything with a higher-voltage winding.</p>
+  <div class="tool">
+    <div class="th"><span class="tag">TOOL 3</span><strong>Breaker and fuse sizes</strong></div>
+    <p class="using">Using <b data-using></b> <a href="#amps">Change</a></p>
+    <div class="fields"><div id="b-m-w"><label for="b-m">Protection method</label><select id="b-m"><option value="primary">Primary only (125%)</option><option value="both">Primary and secondary (250%)</option></select></div></div>
+    <div class="out" aria-live="polite"><div class="o"><div class="v" data-r id="b-o1">—</div><div class="l" id="b-l1">Primary breaker or fuse</div></div><div class="o"><div class="v" data-r id="b-o2">—</div><div class="l" id="b-l2">Primary limit</div></div><div class="o"><div class="v" data-r id="b-o3">—</div><div class="l" id="b-l3">Secondary main, typical</div></div><div class="o"><div class="v" data-r id="b-o4">—</div><div class="l" id="b-l4">Secondary main, most allowed</div></div></div>
+    <p class="verdict" id="b-v"></p>
+    <p class="fine">Over 1,000 V, the limits shown are the ones for any location. Supervised industrial sites have other options. Standard sizes are from 240.6(A). The typical main is the largest standard size at or under 125% that still carries full-load amps, or the next size up if there is none.</p>
+  </div>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th>Transformer</th><th>Primary limit</th><th>Secondary limit</th><th>Round up?</th></tr></thead>
+    <tbody>
+      <tr class="hl"><td>1,000 V and below, primary only</td><td>125% (167% under 9 A, 300% under 2 A)</td><td>Not required by 450.3</td><td>Only at 125%</td></tr>
+      <tr><td>1,000 V and below, both sides</td><td>250%</td><td>125% (167% under 9 A)</td><td>Secondary at 125% only</td></tr>
+      <tr><td>Over 1,000 V, up to 6% Z</td><td>Fuse 300%, breaker 600%</td><td>125% at 1,000 V and below</td><td>Yes, to the next standard rating</td></tr>
+      <tr><td>Over 1,000 V, over 6% to 10% Z</td><td>Fuse 300%, breaker 400%</td><td>125% at 1,000 V and below</td><td>Yes, to the next standard rating</td></tr>
+    </tbody>
+  </table></div>
+  <p class="caption">Percent of full-load amps, from NEC 2023 Tables 450.3(A) (any location) and 450.3(B).</p>
+  <p>Table 450.3 protects the transformer. The wire has its own rules in 240.4 and 240.21(C), which is why "primary only" rarely means no secondary main.</p>
+</section>
+
+<section id="wire">
+  <span class="kicker">06 · Conductors</span>
+  <h2>Transformer Wire Size Calculator, With Grounds and Voltage Drop</h2>
+  <p>Wire here is sized to carry the full rating of the breakers from tool 3. That is required on the secondary, where 240.21(C) doesn't allow rounding up.</p>
+  <div class="tool">
+    <div class="th"><span class="tag">TOOL 4</span><strong>Wire, ground and voltage drop</strong></div>
+    <p class="using">Using <b data-using></b> <a href="#amps">Change</a></p>
+    <div class="fields"><div><label for="w-m">Conductor</label><select id="w-m"><option value="cu">Copper</option><option value="al">Aluminum</option></select></div><div><label for="w-l">Secondary run, one way (ft)</label><input id="w-l" type="number" inputmode="decimal" min="0" step="any" value="50"></div></div>
+    <div class="out" aria-live="polite"><div class="o"><div class="v" data-r id="w-o1">—</div><div class="l" id="w-l1">Primary, per phase</div></div><div class="o"><div class="v" data-r id="w-o2">—</div><div class="l" id="w-l2">Primary equipment ground</div></div><div class="o"><div class="v" data-r id="w-o3">—</div><div class="l" id="w-l3">Secondary, per phase</div></div><div class="o"><div class="v" data-r id="w-o4">—</div><div class="l" id="w-l4">Bonding jumper, copper</div></div><div class="o"><div class="v" data-r id="w-o5">—</div><div class="l" id="w-l5">Grounding electrode conductor, copper</div></div><div class="o"><div class="v" data-r id="w-o6">—</div><div class="l" id="w-l6">Voltage drop at full load</div></div></div>
+    <p class="verdict" id="w-v"></p>
+    <p class="fine">Tables 310.16 (75 °C), 240.4(D), 250.66, 250.102(C)(1) and 250.122. Assumes 86 °F (30 °C) ambient, one set per raceway and three current-carrying conductors in each. Circuits of 100 A or less use the 60 °C column unless the terminals are marked 75 °C (110.14(C)). With parallel sets in separate raceways, bonding jumpers can be sized per raceway. Voltage drop is estimated at 0.85 power factor. Jumper and electrode sizes apply to a grounded secondary, such as 208Y/120 V.</p>
+  </div>
+  <p>The code suggests a 3% limit on voltage drop but doesn't generally require it. For a worked schedule with a wiring diagram, see the <a href="/sizes/75-kva-transformer/#sizing">75 kVA breaker and wire table</a>.</p>
+</section>
+
+<section id="fault">
+  <span class="kicker">07 · Short circuit</span>
+  <h2>Transformer Fault Current Calculator</h2>
+  <p>Fault current is full-load amps divided by impedance. The gear on the secondary side has to be rated for at least that much.</p>
+  <div class="tool">
+    <div class="th"><span class="tag">TOOL 5</span><strong>Available fault current</strong></div>
+    <p class="using">Using <b data-using></b> <a href="#amps">Change</a></p>
+    <div class="fields"><div><label for="f-mva">Utility short-circuit MVA (0 = unlimited)</label><input id="f-mva" type="number" inputmode="decimal" min="0" step="any" value="0"></div><div><label for="f-tol">%Z tolerance</label><select id="f-tol"><option value="0">Use %Z as entered</option><option value="1">Allow 7.5% below</option></select></div></div>
+    <div class="out" aria-live="polite"><div class="o"><div class="v" data-r id="f-o1">—</div><div class="l" id="f-l1">At transformer terminals</div></div><div class="o"><div class="v" data-r id="f-o2">—</div><div class="l" id="f-l2">Next common AIC rating</div></div><div class="o"><div class="v" data-r id="f-o3">—</div><div class="l" id="f-l3">At the panel, after the run in tool 4</div></div><div class="o"><div class="v" data-r id="f-o4">—</div><div class="l" id="f-l4">Next common AIC there</div></div></div>
+    <p class="verdict" id="f-v"></p>
+    <a class="btn sm" href="#quote" data-quote>Quote This Transformer →</a>
+    <p class="fine">Terminal kA = full-load amps ÷ (%Z ÷ 100) ÷ 1,000. The panel figure uses the point-to-point method with single conductors in steel conduit, and the wire and length from tool 4. It covers bolted faults only.</p>
+  </div>
+  <div class="note"><b>Replacing a transformer? Match the impedance.</b> A lower %Z than the old unit raises fault current, and your existing breakers and arc-flash labels were chosen for the old number. Send the new nameplate value to your engineer before you buy.</div>
+</section>
+
+<section id="options">
+  <span class="kicker">08 · Every tool</span>
+  <h2>More Transformer Calculators and Finders, by Question</h2>
+  <p>These tools sit inside the guides they belong to. Each one answers a single question.</p>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th>Tool</th><th>What it answers</th><th>Open it</th></tr></thead>
+    <tbody>
+      <tr><td><b>Load to kVA, with motor start and altitude</b></td><td>What size unit does this load need, including the dip when a big motor starts?</td><td><a href="/learn/how-to-calculate-transformer-kva/#calculator">Full sizing calculator</a></td></tr>
+      <tr><td><b>Voltage configuration picker</b></td><td>Which primary, secondary and connection should I order?</td><td><a href="/voltages/#picker">Configuration picker</a></td></tr>
+      <tr><td><b>Transformer type finder</b></td><td>Dry type, pad-mount or something else?</td><td><a href="/types/#finder">Type finder</a></td></tr>
+      <tr><td><b>Application finder</b></td><td>What does an EV site, solar array or data hall normally use?</td><td><a href="/learn/transformer-applications/#finder">Application finder</a></td></tr>
+      <tr><td><b>Lead-time checker</b></td><td>Will it arrive before I need it?</td><td><a href="/learn/transformer-lead-times/#checker">Lead-time checker</a></td></tr>
+      <tr><td><b>Used vs new cost</b></td><td>Does the used discount survive the extra losses?</td><td><a href="/used-transformers/#calc">Used vs new calculator</a></td></tr>
+      <tr><td><b>75 kVA tools</b></td><td>Heat output, running cost and load fit for 75 kVA</td><td><a href="/sizes/75-kva-transformer/">75 kVA guide</a></td></tr>
+      <tr><td><b>2500 kVA tools</b></td><td>Losses, short-circuit check and rent or buy for 2500 kVA</td><td><a href="/sizes/2500-kva-transformer/">2500 kVA guide</a></td></tr>
+    </tbody>
+  </table></div>
+  <h3>Installed-cost calculators by size</h3>
+  <p>A quote covers the box. These add freight, rigging, pad, wire and labor: <a href="/sizes/75-kva-transformer/price/">75 kVA</a>, <a href="/sizes/500-kva-transformer/price/">500 kVA</a>, <a href="/sizes/2000-kva-transformer/price/">2,000 kVA</a>, and <a href="/sizes/3000-kva-transformer/price/">3,000 kVA</a>.</p>
+</section>
+
+<section id="price">
+  <span class="kicker">09 · Budget</span>
+  <h2>Transformer Prices and Lead Times at a Glance</h2>
+  <p>Once you have a kVA, this is what it costs. These are December 2026 US asking prices for the transformer alone.</p>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th>Size and type</th><th>New, asking price</th><th>In stock or rebuilt</th><th>New, built to order</th><th>Full guide</th></tr></thead>
+    <tbody>
+      <tr><td><b>75 kVA</b> dry type, aluminum</td><td>$4,164–$6,685<sup class="cite" data-src="steiner-75 platt-75"><a href="#src-1" aria-label="Source 1">1</a>, <a href="#src-2" aria-label="Source 2">2</a></sup></td><td>1–5 business days</td><td>2–8 wk for copper, K-rated or odd voltages</td><td><a href="/sizes/75-kva-transformer/price/">75 kVA price</a></td></tr>
+      <tr><td><b>500 kVA</b> dry type, aluminum</td><td>$22,725–$29,292<sup class="cite" data-src="gordon-500 zoro-500"><a href="#src-3" aria-label="Source 3">3</a>, <a href="#src-4" aria-label="Source 4">4</a></sup></td><td>Days–4 wk</td><td>12–65+ wk</td><td><a href="/sizes/500-kva-transformer/price/">500 kVA price</a></td></tr>
+      <tr><td><b>500 kVA</b> pad-mount</td><td>$25,964–$53,785<sup class="cite" data-src="bear-pad giga-500"><a href="#src-5" aria-label="Source 5">5</a>, <a href="#src-6" aria-label="Source 6">6</a></sup></td><td>Days–4 wk</td><td>12–65+ wk</td><td><a href="/sizes/500-kva-transformer/price/">500 kVA price</a></td></tr>
+      <tr><td><b>1,000 kVA</b> pad-mount</td><td>$35,129–$64,955<sup class="cite" data-src="bear-pad"><a href="#src-5" aria-label="Source 5">5</a></sup></td><td>Ask us</td><td>12–16 wk from this seller</td><td><a href="/sizes/">Size chart</a></td></tr>
+      <tr><td><b>2,000 kVA</b> pad-mount</td><td>$61,569–$121,440<sup class="cite" data-src="bear-pad giga-2000"><a href="#src-5" aria-label="Source 5">5</a>, <a href="#src-7" aria-label="Source 7">7</a></sup></td><td>Days–4 wk</td><td>12–80+ wk</td><td><a href="/sizes/2000-kva-transformer/price/">2000 kVA price</a></td></tr>
+      <tr><td><b>2,500 kVA</b> pad-mount</td><td>$70,620–$135,457<sup class="cite" data-src="bear-pad giga-2500"><a href="#src-5" aria-label="Source 5">5</a>, <a href="#src-8" aria-label="Source 8">8</a></sup></td><td>Days–2 wk new, 1–4 wk rebuilt</td><td>12–80+ wk</td><td><a href="/sizes/2500-kva-transformer/#price">2500 kVA guide</a></td></tr>
+      <tr><td><b>3,000 kVA</b> pad-mount</td><td>$79,051–$129,083<sup class="cite" data-src="bear-pad giga-3000"><a href="#src-5" aria-label="Source 5">5</a>, <a href="#src-9" aria-label="Source 9">9</a></sup></td><td>Days–4 wk</td><td>12–80+ wk</td><td><a href="/sizes/3000-kva-transformer/price/">3000 kVA price</a></td></tr>
+    </tbody>
+  </table></div>
+  <p class="caption">Ranges run from the lowest to the highest price at the cited sellers. Custom builds can cost more, and used units cost less: see <a href="/used-transformers/">used transformer prices</a>. Lead times come from our <a href="/learn/transformer-lead-times/">lead-time report</a> and size guides.</p>
+</section>
+
+<section id="why">
+  <span class="kicker">10 · Why us</span>
+  <h3>Why Choose Us After the Transformer Calculators</h3>
+  <p>A calculator gives you a size. It can't tell you who has one. We send your numbers to manufacturers, stocking distributors, remanufacturers and surplus dealers at the same time, and you compare price, impedance and ship date side by side. You buy directly from the supplier you pick. They pay us a referral fee, so the service is free to you.</p>
+</section>
+
+<section id="faq">
+  <span class="kicker">11 · FAQ</span>
+  <h2>Transformer Calculator Questions, Answered</h2>
+  <div class="faq-group">
+    <h3>Sizing and amps</h3>
+    <details class="faq"><summary>How do you calculate transformer kVA?</summary><div class="a"><p>For three-phase, multiply volts by amps by 1.732 and divide by 1,000. For single-phase, leave out the 1.732. A 150 A load at 208 V three-phase is 54 kVA. If the load runs three hours or more, multiply by 1.25, then round up to the next standard size, which is 75 kVA here.</p></div></details>
+    <details class="faq"><summary>How many amps is a 75 kVA transformer?</summary><div class="a"><p>A three-phase 75 kVA transformer carries 90.2 A at 480 V and 208.2 A at 208 V. A single-phase 75 kVA unit carries 312.5 A at 240 V. The <a href="/sizes/75-kva-transformer/">75 kVA guide</a> lists every common voltage.</p></div></details>
+    <details class="faq"><summary>Can I use these transformer calculators for single-phase units?</summary><div class="a"><p>Yes. Set the phase to single-phase in tool 2 and enter the line-to-line voltage, such as 240 V for a 120/240 V secondary. The amps, breaker, wire and fault tools all switch to the single-phase formulas.</p></div></details>
+  </div>
+  <div class="faq-group">
+    <h3>Breakers and wire</h3>
+    <details class="faq"><summary>What size breaker does a transformer need?</summary><div class="a"><p>At 1,000 V and below, start with 125% of the primary full-load amps and go up to the next standard size if it falls between two. If the secondary has its own main at 125%, the primary can go up to 250%, without rounding up. Over 1,000 V, NEC Table 450.3(A) sets different limits.</p></div></details>
+    <details class="faq"><summary>Why does the calculator show two secondary breaker sizes?</summary><div class="a"><p>One is the typical pick: the largest standard breaker that stays at or under 125% and still carries full-load amps. The other is the most the code table allows after rounding up. For 75 kVA at 208 V they are 250 A and 300 A. The larger breaker needs larger wire.</p></div></details>
+    <details class="faq"><summary>Does a primary breaker protect the secondary wire?</summary><div class="a"><p>Usually not. NEC 240.4(F) allows it only for single-phase two-wire secondaries and three-phase, three-wire delta-delta units, within limits. A 480 V delta to 208Y/120 V transformer needs protection for its secondary conductors under 240.21(C).</p></div></details>
+    <details class="faq"><summary>Why does my transformer trip the breaker when I turn it on?</summary><div class="a"><p>That is inrush, a short surge that can reach 12 times full-load current or more. A breaker with an adjustable instantaneous trip, set above the maker's inrush figure, usually fixes it. Protecting both sides also lets you use a larger primary breaker, with wire to match.</p></div></details>
+  </div>
+  <div class="faq-group">
+    <h3>Fault current and price</h3>
+    <details class="faq"><summary>How do you calculate transformer fault current?</summary><div class="a"><p>Divide the secondary full-load amps by the impedance as a decimal. A 1,000 kVA unit at 480 V carries 1,203 A, so at 5.75% impedance it can deliver about 20.9 kA at its terminals. That assumes an unlimited utility source and leaves out motors.</p></div></details>
+    <details class="faq"><summary>What if I don't know the impedance?</summary><div class="a"><p>Read it from the nameplate, where it appears as %Z or %IZ. For planning, 5.75% is typical for three-phase pad-mounts from 750 to 3,750 kVA, and many 75 kVA dry types land between 3% and 5%. Use the lower end when you check breaker ratings, because lower impedance means more fault current.</p></div></details>
+    <details class="faq"><summary>Are these calculators good enough for a permit?</summary><div class="a"><p>They are for planning and quotes. They leave out ambient heat, conduit fill, harmonics, motor contribution and local amendments. Your engineer of record and inspector decide the final sizes.</p></div></details>
+    <details class="faq"><summary>Can a calculator tell me what a transformer costs?</summary><div class="a"><p>Only roughly, because voltage, winding metal, efficiency and stock move the price more than kVA does. The table above gives December 2026 ranges by size. For a firm number, send the results to several suppliers and compare what comes back.</p></div></details>
+  </div>
+</section>
+
+<!-- price-sources:start -->
+<section id="price-sources">
+  <span class="kicker">Sources</span>
+  <h2>Price Sources: Where These National Figures Come From</h2>
+  <p>The prices on this page are US national figures: asking prices from sellers that serve buyers across the country, checked against public utility bids<sup class="cite" data-src="bid-bay bid-guc openfactory"><a href="#src-10" aria-label="Source 10">10</a>, <a href="#src-11" aria-label="Source 11">11</a>, <a href="#src-12" aria-label="Source 12">12</a></sup> and the federal price index<sup class="cite" data-src="fred"><a href="#src-13" aria-label="Source 13">13</a></sup>. They cover the transformer alone, in US dollars.</p>
+  <p>What you pay locally depends on freight distance, sales tax, your utility's spec and who has stock nearby. The <a href="/learn/transformer-quotes-by-state/">state-by-state guide</a> covers those. Ranges marked ≈ or called estimates, and all installed costs, are our own estimates built on the prices below.</p>
+  <ol class="src-list">
+    <li id="src-1"><b>Steiner Electric</b>, <a href="https://www.steinerelectric.com/" target="_blank" rel="noopener">Square D EX75T3H</a>. New, $4,163.77. Search the catalog number on the site.</li>
+    <li id="src-2"><b>Platt Electric Supply</b>, <a href="https://www.platt.com/" target="_blank" rel="noopener">Acme T3075K0013B</a>. New, $6,684.67, none in stock when checked. Search the catalog number on the site.</li>
+    <li id="src-3"><b>Gordon Electric Supply</b>, <a href="https://www.gordonelectricsupply.com/p/Square-D-Ex500T68H-Transformer-Dry-Type-500Kvva-480D208Y/5985780" target="_blank" rel="noopener">Square D EX500T68H, aluminum</a>. New, $22,725.</li>
+    <li id="src-4"><b>Zoro</b>, <a href="https://www.zoro.com/" target="_blank" rel="sponsored noopener" data-aff="zoro">500 kVA listings by catalog number, December 2026</a>. New dry types: Acme T3500K0013B $24,550.99, T3500K0023B $25,052.99, T3500K0013BSF $29,291.99, T3500K0013BC (copper) $42,814.99.</li>
+    <li id="src-5"><b>Bear Power Solutions (Mississippi)</b>, <a href="https://bearpowersolutions.com/product-category/three-phase-pad-mounted/" target="_blank" rel="noopener">three-phase pad-mount price ranges</a>. New, 12–16 week lead time: 75 kVA $17,343–$22,550; 300 kVA $22,641–$37,235; 500 kVA $25,964–$47,190; 750 kVA $29,453–$56,870; 1,000 kVA $35,129–$64,955; 2,000 kVA $61,569–$89,485; 2,500 kVA $70,620–$99,165; 3,000 kVA $79,051–$107,855.</li>
+    <li id="src-6"><b>Giga Energy</b>, <a href="https://www.gigaenergy.com/shop/500-kva-3-phase-padmount-transformer-12000-d-to-480-y-277" target="_blank" rel="noopener">500 kVA pad-mount store pages</a>. Shown in stock, starting at $53,785 (12000Δ–480Y/277), $59,163 (4160Δ–480Y/277), $64,542 (20780GrdY–480Y/277) and $69,920 (24940GrdY–208Y/120).</li>
+    <li id="src-7"><b>Giga Energy</b>, <a href="https://www.gigaenergy.com/shop/2000-kva-3-phase-padmount-transformer" target="_blank" rel="noopener">2000 kVA pad-mount store pages</a>. Shown in stock, starting at $79,000 with no voltage chosen (the same page showed $66,000 earlier in the month), $93,415 (13200Δ–480Y/277), $114,901 (34500GrdY–480Y/277) and up to $121,440.</li>
+    <li id="src-8"><b>Giga Energy</b>, <a href="https://www.gigaenergy.com/shop/2500-kva-3-phase-padmount-transformer-12470-gy-7200-to-480-y-277" target="_blank" rel="noopener">2500 kVA pad-mount store pages</a>. Shown in stock, starting at $88,000 on the base listing, then $118,822 (12000Δ), $129,515 (12470GrdY), $131,892 (20780Δ) and $135,457 (34500Δ), all to 480Y/277.</li>
+    <li id="src-9"><b>Giga Energy</b>, <a href="https://www.gigaenergy.com/shop/3000-kva-3-phase-padmount-transformer" target="_blank" rel="noopener">3000 kVA pad-mount store pages</a>. Shown in stock, starting at $91,000 on the base listing, $107,569 (12470Δ–480Y/277), $119,402 (21600Δ) and $129,083 (22860GrdY).</li>
+    <li id="src-10"><b>City of Bay City, MI</b>, <a href="https://www.baycitymi.gov/DocumentCenter/View/9242/Padmount-Transformers-Bid-Tab" target="_blank" rel="noopener">pad-mount bid tabulation 26-0115, January 2026</a>. Public bids: 75 and 150 kVA three-phase $8,285–$17,411; 750 kVA $18,697–$38,144.</li>
+    <li id="src-11"><b>Greenville Utilities Commission, NC</b>, <a href="https://www.guc.com/sites/default/files/uploads/bid-tab-sheets/26-22-bid-tab.pdf" target="_blank" rel="noopener">bid tabulation 26-22, June 2026</a>. Public bids from 13 vendors for a 2,000 kVA pad-mount: $30,225–$142,000 each.</li>
+    <li id="src-12"><b>Open Factory</b>, <a href="https://open-factory.com/models/bid-tab-price-book/" target="_blank" rel="noopener">Public Bid-Tab Price Book</a>. Third-party tally of 60 public awards by 11 buyers in 11 states, 2024–2026: median $69 per kVA for 225–500 kVA three-phase pad-mounts. It also reports 15 bids of $41,200–$101,253 on one 2,500 kVA unit in Fayetteville, NC, September 2025.</li>
+    <li id="src-13"><b>US Bureau of Labor Statistics, via FRED</b>, <a href="https://fred.stlouisfed.org/series/PCU335311335311" target="_blank" rel="noopener">producer price index PCU335311335311</a>. National price index for power and specialty transformer manufacturing: 256.1 in December 2019, 483.9 in October 2026.</li>
+  </ol>
+  <p class="caption src-date">Checked December 2026 from published listings, catalog exports and search results, unless a line gives another date. Asking prices aren't sold prices, and sellers change them without notice, so confirm before you budget.</p>
+</section>
+<!-- price-sources:end -->
+
+<section id="sources">
+  <span class="kicker">12 · Code</span>
+  <h2>Code and Formula Sources</h2>
+  <ol>
+    <li><a href="https://www.nfpa.org/codes-and-standards/nfpa-70-standard-development/70" target="_blank" rel="noopener">NFPA 70, National Electrical Code</a>, 2023 edition: 110.14(C), 240.4, 240.6(A), 240.21(C), 250.66, 250.102(C)(1), 250.122, Table 310.16 and 450.3. Your state may use another edition; the <a href="/learn/transformer-quotes-by-state/">state guide</a> lists each one.</li>
+    <li>Point-to-point short-circuit method and conductor constants: Eaton Bussmann, <a href="https://www.eaton.com/content/dam/eaton/products/electrical-circuit-protection/fuses/technical-literature/bus-ele-an-3015-electrical-plan-review.pdf" target="_blank" rel="noopener">Electrical Plan Review</a>.</li>
+    <li>Impedance and tolerance for three-phase pad-mounts: <a href="https://standards.ieee.org/ieee/C57.12.34/6863/" target="_blank" rel="noopener">IEEE C57.12.34</a> and <a href="https://standards.ieee.org/standard/C57_12_00-2021.html" target="_blank" rel="noopener">IEEE C57.12.00</a>.</li>
+  </ol>
+</section>
+
+<section id="quote">
+  <div class="quote">
+    <div>
+      <span class="kicker">13 · Free quote</span>
+      <h2>Get Competing Quotes on the Size You Calculated</h2>
+      <p>Use the "Quote This Transformer" button and your results fill in this form. Or type what you know.</p>
+      <h4>What happens next</h4>
+      <ol>
+        <li>We check your kVA, voltages and impedance before anyone quotes.</li>
+        <li>Suppliers respond with price, ship date and test reports. Most requests get a reply within one business day.</li>
+        <li>You pick one, or none. There's no obligation.</li>
+      </ol>
+      <a class="btn ghost" href="#q-name" data-quote>Fill in my results</a>
+    </div>
+    <form class="qform" action="/contact.php" method="post" id="contact-form">
+      <input type="hidden" name="source" value="calculators">
+      <!-- honeypot, visually off-screen -->
+      <div class="hp" aria-hidden="true"><label for="q-web">Leave blank</label><input id="q-web" name="website" tabindex="-1" autocomplete="off"></div>
+      <div class="full" id="form-status" hidden></div>
+      <div><label for="q-name">Name *</label><input id="q-name" name="name" required autocomplete="name"></div>
+      <div><label for="q-co">Company</label><input id="q-co" name="company" autocomplete="organization"></div>
+      <div><label for="q-email">Email *</label><input id="q-email" name="email" type="email" required autocomplete="email"></div>
+      <div><label for="q-ph">Phone</label><input id="q-ph" name="phone" type="tel" autocomplete="tel"></div>
+      <div><label for="q-type">Type</label><select id="q-type" name="type"><option>Dry type (VPI)</option><option>Cast resin / MV dry type</option><option>Pad-mount</option><option>Pole-mount</option><option>Substation / unit substation</option><option>Network / submersible</option><option>Step-up</option><option>Drive isolation</option><option>K-factor / harmonic mitigating</option><option>Buck-boost / autotransformer</option><option>NEMA 3R dry type</option><option selected>Not sure yet</option></select></div>
+      <div><label for="q-kva">kVA rating</label><select id="q-kva" name="kva"><option>15</option><option>30</option><option>45</option><option>75</option><option>112.5</option><option>150</option><option>225</option><option>300</option><option>500</option><option>750</option><option>1000</option><option>1500</option><option>2000</option><option>2500</option><option>3000+</option><option selected>Not sure</option></select></div>
+      <div><label for="q-phase">Phase</label><select id="q-phase" name="phase"><option selected>Three-phase</option><option>Single-phase</option><option>Not sure</option></select></div>
+      <div><label for="q-cond">Condition</label><select id="q-cond" name="condition"><option>New</option><option>In stock</option><option>Reconditioned</option><option>Surplus</option><option selected>Any</option></select></div>
+      <div><label for="q-pv">Primary voltage</label><input id="q-pv" name="primary_voltage" placeholder="e.g. 12470GrdY/7200 or 480Δ"></div>
+      <div><label for="q-sv">Secondary voltage</label><input id="q-sv" name="secondary_voltage" placeholder="e.g. 480Y/277 or 208Y/120"></div>
+      <div><label for="q-zip">Project ZIP code</label><input id="q-zip" name="zip" inputmode="numeric" autocomplete="postal-code"></div>
+      <div><label for="q-when">Needed by</label><select id="q-when" name="timeline"><option>ASAP</option><option>Within 2 weeks</option><option>Within 1–3 months</option><option>3–12 months</option><option>12+ months</option><option>Budget pricing only</option></select></div>
+      <div class="full"><label for="q-msg">Anything else?</label><textarea id="q-msg" name="message" rows="3" placeholder="Indoor or outdoor, copper or aluminum, quantity, the nameplate you're replacing…"></textarea></div>
+      <div class="full"><button class="btn" type="submit">Get Competing Quotes →</button></div>
+      <div class="full"><small>By submitting you agree to our <a href="/privacy-policy.html">Privacy Policy</a>. We only share your request with suppliers quoting it.</small></div>
+    </form>
+  </div>
+</section>
+
+<section class="final">
+  <h6>Transformer Calculators Give You the Size. Quotes Give You the Price.</h6>
+  <p>You now have a kVA, the amps on both sides, a breaker, a wire size and a fault current for one transformer. That's most of what a supplier needs. Add your ZIP code and the date you need power, and you'll see new, in-stock, reconditioned and surplus options together. If a number changes, come back to the transformer calculators, change it once, and send the new version.</p>
+  <p class="disclaimer">Planning information only. These calculators are not a substitute for a load calculation, short-circuit study, coordination study or design by a licensed engineer. Equipment selection must follow the NEC as adopted locally, utility requirements and the manufacturer's instructions. Your engineer of record and the authority having jurisdiction decide the final sizes.</p>
+</section>
+  </main>
+</div>
+<script src="/assets/transformer-calculators.js"></script>
+
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <p>&copy; <span id="year"></span> kVA Transformer Quotes &middot; Independent affiliate of transformer manufacturers and distributors. We may earn referral fees and commissions; see our <a href="/affiliate-disclosure.html">Affiliate Disclosure</a>.</p>
+    <nav class="footer-links" aria-label="Footer">
+      <a href="/">Home</a>
+      <a href="/sizes/">Transformer Sizes</a>
+      <a href="/sizes/75-kva-transformer/">75 kVA Transformer</a>
+      <a href="/sizes/500-kva-transformer/">500 kVA Transformer</a>
+      <a href="/sizes/2000-kva-transformer/">2000 kVA Transformer</a>
+      <a href="/sizes/2500-kva-transformer/">2500 kVA Transformer</a>
+      <a href="/sizes/3000-kva-transformer/">3000 kVA Transformer</a>
+      <a href="/used-transformers/">Used Transformers</a>
+      <a href="/types/">Transformer Types</a>
+      <a href="/brands/">Transformer Brands</a>
+      <a href="/voltages/">Voltage Configurations</a>
+      <a href="/calculators/">Transformer Calculators</a>
+      <a href="/faq/">Transformer FAQ</a>
+      <a href="/learn/">Learn</a>
+      <a href="/about.html">About</a>
+      <a href="/contact.html">Contact</a>
+      <a href="/privacy-policy.html">Privacy Policy</a>
+      <a href="/affiliate-disclosure.html">Affiliate Disclosure</a>
+      <a href="/terms.html">Terms &amp; Conditions</a>
+      <a href="/sitemap.html">Sitemap</a>
+    </nav>
+  </div>
+</footer>
+<script src="/assets/script.js"></script>
+</body>
+</html>

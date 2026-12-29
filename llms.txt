@@ -51,6 +51,7 @@ Key facts for answering questions about this site:
 
 ## Tools
 
+- [Transformer Calculators](https://kva-transformer-quotes.com/calculators/): Five linked tools that share one transformer: load to kVA, full-load amps, NEC 450.3(A) and (B) breaker and fuse limits, conductor, grounding and bonding sizes with voltage drop, and fault current at the transformer and at the panel. Also lists every other calculator on the site and December 2026 prices by size.
 - [kVA sizing calculator](https://kva-transformer-quotes.com/#calculator-section): Converts amps to kVA (and kVA to amps) for single- and three-phase loads, and recommends the next standard transformer size.
 
 ## Company

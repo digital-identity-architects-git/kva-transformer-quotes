@@ -27,6 +27,7 @@ PAGES = {
     "brands/index.html": "transformer brands",
     "learn/what-is-kva-on-a-transformer/index.html": "kva on a transformer",
     "learn/how-to-calculate-transformer-kva/index.html": "calculate transformer kva",
+    "calculators/index.html": "transformer calculator",
     "voltages/index.html": "transformer voltage configurations",
     "sizes/2000-kva-transformer/index.html": "2000 kva transformer",
     "sizes/2000-kva-transformer/price/index.html": "2000 kva transformer price",

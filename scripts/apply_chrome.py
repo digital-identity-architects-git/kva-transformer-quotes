@@ -36,7 +36,7 @@ HEAD_TAGS = (
     '  <!-- site-head:end -->\n')
 FOOTER = [
     ("/", "Home"), ("/sizes/", "Transformer Sizes"), ("/sizes/75-kva-transformer/", "75 kVA Transformer"),
-    ("/sizes/500-kva-transformer/", "500 kVA Transformer"), ("/sizes/2000-kva-transformer/", "2000 kVA Transformer"), ("/sizes/2500-kva-transformer/", "2500 kVA Transformer"), ("/sizes/3000-kva-transformer/", "3000 kVA Transformer"), ("/used-transformers/", "Used Transformers"), ("/types/", "Transformer Types"), ("/brands/", "Transformer Brands"), ("/voltages/", "Voltage Configurations"), ("/faq/", "Transformer FAQ"), ("/learn/", "Learn"), ("/about.html", "About"), ("/contact.html", "Contact"),
+    ("/sizes/500-kva-transformer/", "500 kVA Transformer"), ("/sizes/2000-kva-transformer/", "2000 kVA Transformer"), ("/sizes/2500-kva-transformer/", "2500 kVA Transformer"), ("/sizes/3000-kva-transformer/", "3000 kVA Transformer"), ("/used-transformers/", "Used Transformers"), ("/types/", "Transformer Types"), ("/brands/", "Transformer Brands"), ("/voltages/", "Voltage Configurations"), ("/transformer-calculator/", "Transformer Calculator"), ("/faq/", "Transformer FAQ"), ("/learn/", "Learn"), ("/about.html", "About"), ("/contact.html", "Contact"),
     ("/privacy-policy.html", "Privacy Policy"), ("/affiliate-disclosure.html", "Affiliate Disclosure"), ("/terms.html", "Terms &amp; Conditions"), ("/sitemap.html", "Sitemap"),
 ]
 
@@ -58,7 +58,7 @@ def size_children(u):
     if u == "/sizes/": return []
     return [(u + c, l) for c, l in SIZE_CHILDREN if Path(u.strip("/"), c, "index.html").exists()]
 
-MAIN_NAV = [("/", "Home"), ("SIZES", None), ("/faq/", "FAQ"), ("/learn/", "Learn"), ("/about.html", "About"), ("/contact.html", "Contact")]
+MAIN_NAV = [("/", "Home"), ("SIZES", None), ("/transformer-calculator/", "Calculator"), ("/faq/", "FAQ"), ("/learn/", "Learn"), ("/about.html", "About"), ("/contact.html", "Contact")]
 
 def quote_target(src, me):
     """The header's Get a Quote button jumps to the page's own quote form when it has one."""
